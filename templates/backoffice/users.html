@@ -1,0 +1,65 @@
+{% extends "layouts/admin.html" %}
+{% load i18n savoir_tags %}
+{% block title %}{% translate "Gestion des utilisateurs" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <span class="eyebrow">{% translate "Espace administrateur" %}</span>
+  <h1>{% translate "Gestion des utilisateurs" %}</h1>
+  <p>{% translate "Gérez les accès et retrouvez le parcours de chaque apprenant." %}</p>
+</div><a class="btn primary" href="{% url 'backoffice:user_invite' %}">{% icon "plus" "sm" %} {% translate "Inviter" %}</a></div>
+<form method="get" class="row flexwrap mb-2">
+  <input type="search" name="q" value="{{ q }}" placeholder="{% translate 'Rechercher un nom ou un e-mail…' %}" style="max-width:300px" aria-label="{% translate 'Nom ou e-mail' %}">
+  <select name="role" style="max-width:190px" data-autosubmit aria-label="{% translate 'Rôle' %}"><option value="">{% translate "Tous les rôles" %}</option>{% for v, l in roles %}<option value="{{ v }}"{% if role == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <select name="etat" style="max-width:190px" data-autosubmit aria-label="{% translate 'Statut' %}"><option value="">{% translate "Tous les statuts" %}</option><option value="actif"{% if state == 'actif' %} selected{% endif %}>{% translate "Actif" %}</option><option value="desactive"{% if state == 'desactive' %} selected{% endif %}>{% translate "Désactivé" %}</option><option value="invite"{% if state == 'invite' %} selected{% endif %}>{% translate "Invitation en attente" %}</option></select>
+  <button class="btn" type="submit">{% icon "search" "sm" %} {% translate "Rechercher" %}</button>
+</form>
+<div class="split">
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>{% translate "Nom / e-mail" %}</th><th>{% translate "Rôle" %}</th><th>{% translate "Statut" %}</th><th>{% translate "Activité" %}</th></tr></thead>
+      <tbody>
+        {% for u in page %}
+        <tr class="{% if selected and u.pk == selected.pk %}selected{% endif %}">
+          <td><a class="strong" href="?{% qs u=u.pk %}">{{ u.full_name }}</a><br><span class="muted small">{{ u.email }}</span></td>
+          <td>{{ u.get_role_display }}</td>
+          <td>{% if u.is_active %}<span class="badge success">{% translate "Actif" %}</span>{% elif u.is_pending_invitation %}<span class="badge warning">{% translate "Invité" %}</span>{% else %}<span class="badge danger">{% translate "Désactivé" %}{% if u.deactivated_at %} {{ u.deactivated_at|date:"j M" }}{% endif %}</span>{% endif %}</td>
+          <td class="nowrap muted">{% if u.last_login %}{{ u.last_login|dayname }}{% else %}—{% endif %}</td>
+        </tr>
+        {% empty %}<tr><td colspan="4" class="muted">{% translate "Aucun compte ne correspond." %}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+    {% include "partials/pagination.html" %}
+  </div>
+  {% if selected %}
+  <aside class="card detail-panel">
+    <div class="row">{% include "partials/avatar.html" with u=selected %}<div><strong>{{ selected.full_name }}</strong><br><span class="muted small">{{ selected.get_role_display }}{% if selected.profile_line %} · {{ selected.profile_line }}{% endif %}</span></div></div>
+    <dl class="kv mt-2">
+      <dt>{% translate "Inscrit le" %}</dt><dd>{{ selected.created_at|date:"j M Y" }}</dd>
+      <dt>{% translate "Dernière connexion" %}</dt><dd>{% if selected.last_login %}{{ selected.last_login|ago }}{% else %}—{% endif %}</dd>
+      {% if selected.role == 'learner' %}
+      <dt>{% translate "Cours tentés" %}</dt><dd>{{ selected_stats.courses }}</dd>
+      <dt>{% translate "Cours ouverts" %}</dt><dd>{{ selected_stats.readings }}</dd>
+      <dt>{% translate "Tentatives" %}</dt><dd>{{ selected_stats.attempts }}</dd>
+      <dt>{% translate "Score moyen" %}</dt><dd>{{ selected_stats.average|pct0 }}</dd>
+      <dt>{% translate "Certifications" %}</dt><dd>{{ selected_stats.certifications }}</dd>
+      {% endif %}
+      {% if selected.terms_accepted_at %}<dt>{% translate "Conditions acceptées" %}</dt><dd>{{ selected.terms_accepted_at|date:"j M Y" }}</dd>{% endif %}
+    </dl>
+    {% if selected.pk != user.pk %}
+    <div class="stack mt-2">
+      <a class="btn block" href="{% url 'backoffice:user_edit' selected.pk %}">{% icon "edit" "sm" %} {% translate "Modifier le compte" %}</a>
+      {% if selected.is_pending_invitation %}
+        <form method="post" action="{% url 'backoffice:user_reinvite' selected.pk %}">{% csrf_token %}<button class="btn block" type="submit">{% icon "mail" "sm" %} {% translate "Renvoyer l’invitation" %}</button></form>
+      {% else %}
+      <form method="post" action="{% url 'backoffice:user_toggle' selected.pk %}">{% csrf_token %}
+        {% if selected.is_active %}<button class="btn danger-ghost block" type="submit" data-confirm="{% translate 'Désactiver ce compte ? La personne ne pourra plus se connecter. Ses résultats seront conservés.' %}">{% translate "Désactiver ce compte" %}</button>
+        {% else %}<button class="btn primary block" type="submit">{% translate "Réactiver ce compte" %}</button>{% endif %}
+      </form>
+      {% endif %}
+      <p class="muted small mb-0">{% translate "Ses résultats seront conservés." %}</p>
+    </div>
+    {% else %}<p class="muted small mt-2">{% translate "C’est votre compte : modifiez-le depuis « Mon profil »." %}</p>{% endif %}
+  </aside>
+  {% endif %}
+</div>
+{% endblock %}

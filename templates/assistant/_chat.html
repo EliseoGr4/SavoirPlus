@@ -1,0 +1,41 @@
+{% load i18n savoir_tags %}
+<div class="chat" data-chat data-send="{% url 'assistant:send' %}" data-conversation="{{ current.pk|default:'' }}" data-course="{{ course.pk|default:'' }}"
+  data-error="{% translate 'Une erreur est survenue. Réessayez dans un instant.' %}" data-who="{% translate 'Savoir+ · Assistant pédagogique' %}" data-sources-label="{% translate 'Source' %}">
+  <div class="chat-head">
+    <h2 data-chat-title>{% if current %}{{ current.title }}{% else %}{% translate "Nouvelle conversation" %}{% endif %}</h2>
+    <div class="row">
+      <span class="badge">{% if course %}{% translate "Source : cours et corrections" %}{% else %}{% translate "Source : tous vos cours" %}{% endif %}</span>
+      {% if drawer %}<button class="icon-btn" type="button" data-close-drawer aria-label="{% translate 'Fermer' %}">{% icon "x" %}</button>{% endif %}
+    </div>
+  </div>
+  <div class="chat-body" data-chat-body aria-live="polite">
+    {% for m in thread %}
+      {% if m.role == 'user' %}<div class="msg user">{{ m.content|linebreaksbr }}</div>
+      {% else %}<div class="msg assistant"><div class="who">{% translate "Savoir+ · Assistant pédagogique" %}</div><div class="text">{{ m.html|safe }}</div>
+        {% if m.sources %}<div class="sources">{% for s in m.sources %}<a href="{{ s.url }}">{% icon "arrow-up-right" "sm" %} [{{ s.n }}] {{ s.title }} · {{ s.label }}</a>{% endfor %}</div>{% endif %}</div>
+      {% endif %}
+    {% empty %}
+      <div class="msg assistant" data-welcome><div class="who">{% translate "Savoir+ · Assistant pédagogique" %}</div>
+        <div class="text"><p class="serif" style="font-size:1.35rem;color:var(--ink)">{% translate "Une question ? Un déclic." %}</p>
+        <p class="muted">{% if course %}{% blocktranslate trimmed with title=course.title %}Je réponds à partir du cours « {{ title }} » et de ses corrections.{% endblocktranslate %}{% else %}{% translate "Je réponds à partir des cours de la plateforme et de leurs corrections." %}{% endif %}</p></div></div>
+    {% endfor %}
+    <span id="fin"></span>
+  </div>
+  <div class="quick" data-quick>
+    {% if thread %}
+      <button type="button" data-ask="{% translate 'Donne-moi un autre exemple.' %}">{% translate "Un autre exemple" %}</button>
+      <button type="button" data-ask="{% translate 'Résume ta réponse en 3 points.' %}">{% translate "Résumer" %}</button>
+    {% else %}
+      {% for e in examples %}<button type="button" data-ask="{{ e }}">{{ e }}</button>{% endfor %}
+    {% endif %}
+    {% if course and not drawer %}<a href="{% url 'catalog:course' course.id %}">{% translate "Retour au cours" %}</a>{% endif %}
+  </div>
+  <form class="chat-form" method="post" action="{% url 'assistant:send' %}" data-chat-form>{% csrf_token %}
+    <input type="hidden" name="conversation" value="{{ current.pk|default:'' }}">
+    <input type="hidden" name="course" value="{{ course.pk|default:'' }}">
+    <label class="sr-only" for="chat-input{{ drawer|yesno:'-d,' }}">{% translate "Votre question" %}</label>
+    <textarea id="chat-input{{ drawer|yesno:'-d,' }}" name="message" rows="1" maxlength="1200" required placeholder="{% if course %}{% translate 'Posez une question sur ce cours…' %}{% else %}{% translate 'Posez votre question…' %}{% endif %}"></textarea>
+    <button class="btn primary" type="submit">{% translate "Envoyer" %} {% icon "arrow-up" "sm" %}</button>
+  </form>
+  <p class="chat-note">{% if provider == 'local' %}{% translate "Mode sans connexion à un modèle de langage : l’assistant cite les passages pertinents de vos cours." %}{% else %}{% translate "Réponses générées automatiquement à partir des cours : vérifiez-les dans la source citée." %}{% endif %}{% if quota_left is not None %} · <span data-quota>{% blocktranslate trimmed count n=quota_left %}{{ n }} question restante aujourd’hui{% plural %}{{ n }} questions restantes aujourd’hui{% endblocktranslate %}</span>{% endif %}</p>
+</div>

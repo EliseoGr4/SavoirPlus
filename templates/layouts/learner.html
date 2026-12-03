@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load i18n savoir_tags %}
+{% block body %}
+<div class="app">
+  <aside class="sidebar" id="sidebar" aria-label="{% translate 'Navigation principale' %}">
+    <a class="brand" href="{% url 'learning:dashboard' %}">savoir <span>+</span></a>
+    <div class="space-label">{% translate "Votre espace apprenant" %}</div>
+    <nav class="sidenav">
+      <a href="{% url 'learning:dashboard' %}" class="{% if nav == 'dashboard' %}active{% endif %}">{% icon "home" %}{% translate "Tableau de bord" %}</a>
+      <a href="{% url 'catalog:browse' %}" class="{% if nav == 'explore' %}active{% endif %}">{% icon "grid" %}{% translate "Explorer" %}</a>
+      <a href="{% url 'learning:my_courses' %}" class="{% if nav == 'courses' %}active{% endif %}">{% icon "book" %}{% translate "Mes cours" %}</a>
+      <a href="{% url 'learning:progress' %}" class="{% if nav == 'progress' %}active{% endif %}">{% icon "chart" %}{% translate "Progression" %}</a>
+      <a href="{% url 'learning:certifications' %}" class="{% if nav == 'certifications' %}active{% endif %}">{% icon "award" %}{% translate "Certifications" %}</a>
+      <a href="{% url 'assistant:home' %}" class="{% if nav == 'assistant' %}active{% endif %}">{% icon "chat" %}{% translate "Assistant IA" %}<span class="badge accent">{% translate "IA" %}</span></a>
+      <a href="{% url 'accounts:profile' %}" class="{% if nav == 'profile' %}active{% endif %}">{% icon "user" %}{% translate "Mon profil" %}</a>
+      {% if user.is_admin_role %}<a href="{% url 'backoffice:dashboard' %}">{% icon "lock" %}{% translate "Administration" %}</a>{% endif %}
+    </nav>
+    <div class="help-card">
+      {% icon "chat" "lg" %}
+      <h3>{% translate "Un doute ? On est là." %}</h3>
+      <p>{% translate "Une explication, un exemple, un déclic." %}</p>
+      <a class="btn sm white block" href="{% url 'assistant:home' %}">{% translate "Parler à l’assistant" %} {% icon "arrow-up-right" "sm" %}</a>
+    </div>
+    <div class="sidebar-foot">
+      <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button type="submit">{% icon "logout" %}{% translate "Se déconnecter" %}</button></form>
+      <div class="usercard"><strong>{{ user.full_name }}</strong><span>{{ user.profile_line|default:user.get_role_display }}</span></div>
+    </div>
+  </aside>
+  <div class="backdrop" id="sidebar-backdrop" hidden></div>
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" type="button" data-sidebar-toggle aria-controls="sidebar" aria-label="{% translate 'Menu' %}">{% icon "menu" %}</button>
+      <form class="search" role="search" action="{% url 'catalog:search' %}" method="get">
+        {% icon "search" %}
+        <label class="sr-only" for="global-search">{% translate "Rechercher" %}</label>
+        <input id="global-search" type="search" name="q" value="{{ search_q|default:'' }}" placeholder="{% translate 'Rechercher un cours, une matière…' %}">
+      </form>
+      {% include "partials/topbar_tools.html" %}
+    </header>
+    <main class="content" id="contenu" tabindex="-1">
+      {% include "partials/messages.html" %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="app-footer"><span>{{ SITE_NAME }} · <a href="{% url 'pages:help' %}">{% translate "Aide" %}</a> · <a href="{% url 'pages:privacy' %}">{% translate "Confidentialité" %}</a></span><span>{% translate "Apprendre avec confiance." %} {% translate "Progresser à son rythme." %}</span></footer>
+  </div>
+</div>
+<nav class="bottom-nav" aria-label="{% translate 'Navigation mobile' %}">
+  <a href="{% url 'learning:dashboard' %}" class="{% if nav == 'dashboard' %}active{% endif %}">{% icon "home" %}{% translate "Accueil" %}</a>
+  <a href="{% url 'learning:my_courses' %}" class="{% if nav == 'courses' or nav == 'explore' %}active{% endif %}">{% icon "book" %}{% translate "Cours" context "pluriel" %}</a>
+  <a href="{% url 'assistant:home' %}" class="{% if nav == 'assistant' %}active{% endif %}">{% icon "chat" %}{% translate "Assistant" %}</a>
+  <a href="{% url 'accounts:profile' %}" class="{% if nav == 'profile' or nav == 'progress' or nav == 'certifications' %}active{% endif %}">{% icon "user" %}{% translate "Profil" %}</a>
+</nav>
+{% endblock %}

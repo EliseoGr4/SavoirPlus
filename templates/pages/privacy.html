@@ -1,0 +1,25 @@
+{% extends "layouts/public.html" %}
+{% load i18n %}
+{% block title %}{% translate "Confidentialité" %}{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap prose">
+  <span class="eyebrow">{% translate "Informations légales" %}</span>
+  <h1>{% translate "Politique de confidentialité" %}</h1>
+  <p class="muted">{% translate "Modèle à compléter par l’établissement qui exploite la plateforme (responsable du traitement, contact, durée de conservation)." %}</p>
+  <h2>{% translate "Données collectées" %}</h2>
+  <ul>
+    <li>{% translate "Compte : prénom, nom, adresse e-mail, mot de passe (stocké sous forme chiffrée), rôle, langue, date d’acceptation des conditions." %}</li>
+    <li>{% translate "Profil facultatif : photo, niveau d’études, filière." %}</li>
+    <li>{% translate "Activité pédagogique : pages de cours consultées, réponses et scores aux quiz, certifications, avis sur les cours." %}</li>
+    <li>{% translate "Assistant : questions posées et réponses, conservées dans l’historique de vos conversations." %}</li>
+  </ul>
+  <h2>{% translate "Finalités" %}</h2>
+  <p>{% translate "Ces données servent uniquement à fournir le service : suivi de votre progression, correction des quiz, délivrance des certificats, notifications que vous avez choisies et amélioration des contenus (statistiques agrégées pour les administrateurs)." %}</p>
+  <h2>{% translate "Assistant pédagogique" %}</h2>
+  <p>{% translate "Lorsque l’assistant utilise un service de modèle de langage externe, votre question et des extraits du cours concerné lui sont transmis pour produire la réponse. Votre nom et votre adresse e-mail ne sont pas transmis." %}</p>
+  <h2>{% translate "Cookies" %}</h2>
+  <p>{% translate "La plateforme utilise uniquement des cookies techniques : session de connexion, protection contre la falsification de requêtes et langue choisie. Le mode sombre est mémorisé dans votre navigateur." %}</p>
+  <h2>{% translate "Vos droits" %}</h2>
+  <p>{% translate "Vous pouvez consulter et modifier vos informations depuis votre profil. Pour toute demande d’accès, de rectification ou de suppression, contactez l’administrateur de la plateforme." %}</p>
+</div></section>
+{% endblock %}

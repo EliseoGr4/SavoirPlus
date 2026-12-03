@@ -1,0 +1,6 @@
+{% load i18n %}<svg class="chart" viewBox="{{ chart.vb }}" role="img" aria-label="{% translate 'Évolution du score moyen sur 7 semaines' %}">
+  {% for g in chart.grid %}<line class="grid-line" x1="{{ chart.x0 }}" x2="{{ chart.width }}" y1="{{ g.y }}" y2="{{ g.y }}"/><text class="axis" x="0" y="{{ g.ty }}">{{ g.label }}</text>{% endfor %}
+  {% if chart.area %}<path class="area" d="{{ chart.area }}"/>{% endif %}
+  {% if chart.path %}<path class="line" d="{{ chart.path }}"/>{% endif %}
+  {% for p in chart.points %}{% if p.y %}<circle class="pt" cx="{{ p.x }}" cy="{{ p.y }}" r="4"><title>{{ p.label }} : {{ p.v|floatformat:0 }} %</title></circle>{% endif %}<text class="axis" x="{{ p.x }}" y="{{ chart.base }}" text-anchor="middle">{{ p.label }}</text>{% endfor %}
+</svg>

@@ -1,0 +1,22 @@
+{% extends "layouts/auth.html" %}
+{% load i18n savoir_tags %}
+{% block title %}{% translate "Activer mon compte" %}{% endblock %}
+{% block content %}
+{% if valid %}
+<h2>{% blocktranslate trimmed with name=invited.first_name %}Bienvenue, {{ name }} !{% endblocktranslate %}</h2>
+<p class="muted">{% blocktranslate trimmed with email=invited.email %}Choisissez le mot de passe de votre compte {{ email }}.{% endblocktranslate %}</p>
+<form method="post" novalidate>{% csrf_token %}
+  {% include "partials/field.html" with field=form.new_password1 %}
+  {% include "partials/field.html" with field=form.new_password2 %}
+  <div class="field{% if form.accept_terms.errors %} has-error{% endif %}">
+    <label class="check">{{ form.accept_terms }} <span>{% translate "J’accepte les" %} <a href="{% url 'pages:terms' %}" target="_blank" rel="noopener">{% translate "conditions d’utilisation" %}</a>.</span></label>
+    {% for e in form.accept_terms.errors %}<p class="error">{{ e }}</p>{% endfor %}
+  </div>
+  <button class="btn primary block lg" type="submit">{% translate "Activer mon compte" %}</button>
+</form>
+{% else %}
+<h2>{% translate "Invitation expirée" %}</h2>
+<div class="alert error">{% translate "Ce lien d’activation n’est plus valide. Demandez une nouvelle invitation à un administrateur." %}</div>
+<a class="btn block" href="{% url 'accounts:login' %}">{% translate "Retour à la connexion" %}</a>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,12 @@
+{% load i18n %}{% autoescape off %}{% blocktranslate trimmed with name=user.first_name %}Bonjour {{ name }},{% endblocktranslate %}
+
+{% blocktranslate trimmed with inviter=inviter.full_name %}{{ inviter }} vous invite à rejoindre Savoir+, la plateforme d’apprentissage en ligne.{% endblocktranslate %}
+
+{% translate "Activez votre compte et choisissez votre mot de passe :" %}
+
+{{ link }}
+
+{% translate "Ce lien est valable 3 jours." %}
+
+{% translate "L’équipe Savoir+" %}
+{% endautoescape %}

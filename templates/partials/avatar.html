@@ -1,0 +1,1 @@
+{% load savoir_tags %}{% avatar_url u as src %}<span class="avatar{% if size %} {{ size }}{% endif %}" title="{{ u.full_name }}">{{ u.initials }}{% if src %}<img src="{{ src }}" alt="" loading="lazy">{% endif %}</span>

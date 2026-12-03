@@ -1,0 +1,11 @@
+{% extends "layouts/admin.html" %}
+{% load i18n %}
+{% block title %}{% translate "Créer un quiz" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% translate "Quiz et questions" %}</span><h1>{% translate "Créer un quiz" %}</h1></div></div>
+<form method="post" class="card" style="max-width:640px" novalidate>{% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert error">{{ form.non_field_errors.0 }}</div>{% endif %}
+  {% include "backoffice/_quiz_fields.html" %}
+  <div class="btn-row"><button class="btn primary" type="submit">{% translate "Créer le quiz" %}</button><a class="btn" href="{% url 'backoffice:quizzes' %}">{% translate "Annuler" %}</a></div>
+</form>
+{% endblock %}

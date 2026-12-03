@@ -1,0 +1,46 @@
+{% extends "layouts/learner.html" %}
+{% load i18n static savoir_tags %}
+{% block title %}{% translate "Assistant IA" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <span class="eyebrow">{% translate "Apprendre, un peu chaque jour" %}</span>
+  <h1>{% translate "Un coup de pouce pour comprendre" %}</h1>
+  <p>{% translate "Votre assistant pédagogique, ancré dans vos cours et corrections." %}</p>
+</div></div>
+<div class="chat-layout">
+  <aside class="card" style="display:flex;flex-direction:column;gap:1rem">
+    <form method="get" action="{% url 'assistant:home' %}">
+      <input type="hidden" name="nouvelle" value="1">
+      {% if course %}<input type="hidden" name="cours" value="{{ course.id }}">{% endif %}
+      <button class="btn accent block" type="submit">{% icon "plus" "sm" %} {% translate "Nouvelle conversation" %}</button>
+    </form>
+    <div>
+      <p class="eyebrow" style="color:var(--ink)">{% translate "Vos conversations" %}</p>
+      <ul class="conv-list">
+        {% for c in conversations %}<li><a href="?c={{ c.pk }}" class="{% if current and c.pk == current.pk %}active{% endif %}">{{ c.title|truncatechars:40 }}<time>{{ c.updated_at|dayname }}</time></a></li>
+        {% empty %}<li class="muted small">{% translate "Aucune conversation pour le moment." %}</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="card soft tight" style="margin-top:auto">
+      <p class="eyebrow">{% translate "Votre contexte" %}</p>
+      {% if current %}
+        {% if course %}<strong>{{ course.subject.name }}</strong><p class="mb-0">{{ course.title }}</p>{% else %}<p class="mb-0">{% translate "Tous vos cours" %}</p>{% endif %}
+      {% else %}
+      <form method="get" action="{% url 'assistant:home' %}">
+        <input type="hidden" name="nouvelle" value="1">
+        <label class="label" for="ctx-course">{% translate "Cours de référence" %}</label>
+        <select id="ctx-course" name="cours" data-autosubmit>
+          <option value="">{% translate "Tous les cours" %}</option>
+          {% for c in courses %}<option value="{{ c.id }}"{% if course and c.id == course.id %} selected{% endif %}>{{ c.subject.name }} · {{ c.title }}</option>{% endfor %}
+        </select>
+      </form>
+      {% endif %}
+      {% if last_attempt %}<p class="small mt-1 mb-1">{% translate "Dernier quiz :" %} {{ last_attempt.quiz.get_difficulty_display }} · {{ last_attempt.score|points }}/{{ last_attempt.total|points }}</p>{% endif %}
+      <span class="badge mt-1">{% translate "Réponses basées sur le cours" %}</span>
+      {% if current %}<form method="post" action="{% url 'assistant:delete' current.pk %}" class="mt-2">{% csrf_token %}<button class="link danger small" type="submit" data-confirm="{% translate 'Supprimer cette conversation ?' %}">{% icon "trash" "sm" %} {% translate "Supprimer la conversation" %}</button></form>{% endif %}
+    </div>
+  </aside>
+  {% include "assistant/_chat.html" %}
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/assistant.js' %}" defer></script>{% endblock %}

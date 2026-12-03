@@ -1,0 +1,34 @@
+{% load i18n savoir_tags %}{% get_current_language as LANG %}{% get_available_languages as LANGS %}
+<div class="tools">
+  <form class="lang-form" action="{% url 'set_language' %}" method="post">{% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <label class="sr-only" for="lang-select">{% translate "Langue" %}</label>
+    <select id="lang-select" name="language" data-autosubmit>
+      {% for code, name in LANGS %}<option value="{{ code }}"{% if code == LANG %} selected{% endif %}>{{ name }}</option>{% endfor %}
+    </select>
+    <noscript><button class="btn sm" type="submit">OK</button></noscript>
+  </form>
+  <button class="icon-btn theme-toggle" type="button" data-theme-toggle title="{% translate 'Mode sombre / clair' %}" aria-label="{% translate 'Basculer le mode sombre' %}">
+    <span class="moon">{% icon "moon" %}</span><span class="sun">{% icon "sun" %}</span>
+  </button>
+  {% if user.is_authenticated %}
+  <div class="dropdown">
+    <button class="icon-btn" type="button" data-dropdown="#notif-panel" aria-expanded="false" aria-controls="notif-panel" aria-label="{% translate 'Notifications' %}{% if notif_unread %} ({{ notif_unread }}){% endif %}">
+      {% icon "bell" %}{% if notif_unread %}<span class="dot">{{ notif_unread }}</span>{% endif %}
+    </button>
+    <div class="dropdown-panel" id="notif-panel" hidden>
+      <header><strong>{% translate "Notifications" %}</strong>
+        {% if notif_unread %}<form method="post" action="{% url 'activity:read_all' %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="link" type="submit">{% translate "Tout marquer comme lu" %}</button></form>{% endif %}
+      </header>
+      <ul class="notif-list">
+        {% for n in notif_recent %}
+        <li class="{% if not n.read_at %}unread{% endif %}"><a href="{% url 'activity:open' n.pk %}"><strong>{{ n.title }}</strong>{% if n.body %}<br><span class="muted">{{ n.body|truncatechars:90 }}</span>{% endif %}<time>{{ n.created_at|ago }}</time></a></li>
+        {% empty %}<li><p class="empty small">{% translate "Aucune notification pour le moment." %}</p></li>{% endfor %}
+      </ul>
+      <footer><a href="{% url 'activity:list' %}">{% translate "Voir toutes les notifications" %}</a></footer>
+    </div>
+  </div>
+  {% block who %}{% endblock %}
+  <a href="{% url 'accounts:profile' %}" title="{% translate 'Mon profil' %}">{% include "partials/avatar.html" with u=user %}</a>
+  {% endif %}
+</div>

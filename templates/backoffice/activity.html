@@ -1,0 +1,17 @@
+{% extends "layouts/admin.html" %}
+{% load i18n savoir_tags %}
+{% block title %}{% translate "Journal d’activités" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <span class="eyebrow">{% translate "Espace administrateur" %}</span>
+  <h1>{% translate "Journal d’activités" %}</h1>
+  <p>{% translate "Publications, imports, comptes et connexions administrateur : l’historique de la plateforme." %}</p>
+</div>
+<form method="get" class="row"><label class="sr-only" for="kind">{% translate "Type" %}</label>
+  <select id="kind" name="type" data-autosubmit><option value="">{% translate "Toutes les activités" %}</option>{% for v, l in kinds %}<option value="{{ v }}"{% if v == kind %} selected{% endif %}>{{ l }}</option>{% endfor %}</select></form>
+</div>
+<div class="table-wrap">
+  {% with activities=page.object_list %}{% include "backoffice/_activity_list.html" %}{% endwith %}
+  {% include "partials/pagination.html" %}
+</div>
+{% endblock %}

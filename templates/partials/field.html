@@ -1,0 +1,11 @@
+{% load i18n savoir_tags %}<div class="field{% if field.errors %} has-error{% endif %}">
+  {% if field.field.widget.input_type == "checkbox" %}
+  <label class="check">{{ field }} {{ field.label }}</label>
+  {% else %}
+  <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+  {% if field.field.widget.input_type == "password" %}<div class="password-wrap">{{ field }}<button type="button" class="password-toggle" data-password-toggle aria-label="{% translate 'Afficher ou masquer le mot de passe' %}">{% icon "eye" %}</button></div>
+  {% else %}{{ field }}{% endif %}
+  {% endif %}
+  {% if field.help_text %}<p class="hint">{{ field.help_text }}</p>{% endif %}
+  {% for e in field.errors %}<p class="error">{{ e }}</p>{% endfor %}
+</div>

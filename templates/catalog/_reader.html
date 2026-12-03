@@ -1,0 +1,20 @@
+{% load i18n static savoir_tags %}
+<div class="reader" data-reader
+  data-url="{% url 'catalog:course_file' course.id kind %}"
+  data-worker="{% static 'vendor/pdfjs/pdf.worker.min.mjs' %}"
+  data-lib="{% static 'vendor/pdfjs/pdf.min.mjs' %}"
+  data-start="{{ start_page }}"
+  {% if record %}data-record="{% url 'catalog:reading' course.id %}" data-seen="{{ reading.pages_seen|default:'' }}"{% endif %}>
+  <div class="reader-bar">
+    {% icon "file" "sm" %}
+    <strong>{% if kind == 'resume' %}{% translate "Résumé" %}{% else %}{% translate "Cours" %}{% endif %}</strong>
+    <span class="muted" data-page-info>{% translate "Chargement…" %}</span>
+    {% if record %}<span class="muted" style="margin-left:auto">{% translate "Lu :" %} <strong data-reading-label>{{ reading.percent|default:0 }} %</strong></span><div class="meter"><i data-reading-meter style="width:{{ reading.percent|default:0 }}%"></i></div>{% endif %}
+  </div>
+  <div class="reader-pages" data-pages tabindex="0" aria-label="{% translate 'Pages du document' %}"></div>
+  <noscript><iframe class="pdf-frame" src="{% url 'catalog:course_file' course.id kind %}" title="PDF"></iframe></noscript>
+  <div class="reader-fallback" data-fallback hidden>
+    <p class="muted">{% translate "Le lecteur intégré n’a pas pu afficher ce PDF." %}</p>
+    <iframe class="pdf-frame" src="{% url 'catalog:course_file' course.id kind %}" title="PDF"></iframe>
+  </div>
+</div>

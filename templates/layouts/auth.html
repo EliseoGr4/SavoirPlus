@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load i18n static savoir_tags %}
+{% block body %}
+<div class="auth">
+  <section class="auth-side">
+    <a class="brand light" href="{% url 'home' %}">savoir<span>+</span></a>
+    <span class="kicker">{% block kicker %}{% translate "Apprendre sans rester seul" %}{% endblock %}</span>
+    <h1>{% block side_title %}{% translate "Votre prochain déclic commence ici." %}{% endblock %}</h1>
+    <p>{% block side_text %}{% translate "Des cours pour apprendre. Des quiz pour progresser. Un assistant pour comprendre." %}{% endblock %}</p>
+    <img src="{% asset SITE_IMAGES.hero %}" alt="" loading="lazy">
+    <span class="foot">{% translate "Apprendre avec confiance." %} {% translate "Progresser à son rythme." %}</span>
+  </section>
+  <section class="auth-main">
+    <div class="top">{% block top %}{% endblock %}<span style="margin-left:auto">{% include "partials/topbar_tools.html" %}</span></div>
+    <div class="auth-form" id="contenu">
+      {% include "partials/messages.html" %}
+      {% block content %}{% endblock %}
+    </div>
+    <div class="foot"><span>© {% now "Y" %} {{ SITE_NAME }}</span><a href="{% url 'pages:help' %}">{% translate "Aide" %}</a><a href="{% url 'pages:privacy' %}">{% translate "Confidentialité" %}</a><a href="{% url 'pages:terms' %}">{% translate "Conditions d’utilisation" %}</a></div>
+  </section>
+</div>
+{% endblock %}

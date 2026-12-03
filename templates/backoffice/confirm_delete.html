@@ -1,0 +1,13 @@
+{% extends "layouts/admin.html" %}
+{% load i18n savoir_tags %}
+{% block title %}{% translate "Confirmer la suppression" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% translate "Espace administrateur" %}</span><h1>{% translate "Confirmer la suppression" %}</h1></div></div>
+<div class="impact">
+  <div><h3>{% blocktranslate trimmed %}Supprimer {{ label }} ?{% endblocktranslate %}</h3>
+    {% if impact %}<ul>{% if impact.questions is not None %}<li>{% blocktranslate trimmed count n=impact.questions %}{{ n }} question supprimée{% plural %}{{ n }} questions supprimées{% endblocktranslate %}</li>{% endif %}
+      {% if impact.attempts is not None %}<li>{% blocktranslate trimmed count n=impact.attempts %}{{ n }} tentative perdue{% plural %}{{ n }} tentatives perdues{% endblocktranslate %}</li>{% endif %}</ul>{% endif %}
+    <p class="small mt-1 mb-0">{% translate "Cette action est définitive." %}</p></div>
+  <form method="post" class="btn-row">{% csrf_token %}<a class="btn white" href="{{ cancel }}">{% translate "Annuler" %}</a><button class="btn danger" type="submit">{% translate "Supprimer" %}</button></form>
+</div>
+{% endblock %}

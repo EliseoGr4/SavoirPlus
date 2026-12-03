@@ -1,0 +1,12 @@
+{% load i18n %}{% if page.paginator.count %}
+<div class="pagination">
+  <span>{% blocktranslate trimmed with shown=page.object_list|length total=page.paginator.count %}{{ shown }} élément(s) affiché(s) sur {{ total }}{% endblocktranslate %}</span>
+  {% if page.paginator.num_pages > 1 %}
+  <nav class="pager" aria-label="{% translate 'Pagination' %}">
+    {% if page.has_previous %}<a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page.previous_page_number }}" aria-label="{% translate 'Page précédente' %}">←</a>{% endif %}
+    {% for n in page.elided %}{% if n == page.number %}<span class="current">{{ n }}</span>{% elif n == page.paginator.ELLIPSIS %}<span class="gap">…</span>{% else %}<a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ n }}">{{ n }}</a>{% endif %}{% endfor %}
+    {% if page.has_next %}<a href="?{% if querystring %}{{ querystring }}&{% endif %}page={{ page.next_page_number }}" aria-label="{% translate 'Page suivante' %}">→</a>{% endif %}
+  </nav>
+  {% endif %}
+</div>
+{% endif %}

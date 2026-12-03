@@ -1,0 +1,65 @@
+{% extends "layouts/public.html" %}
+{% load i18n savoir_tags %}
+{% block title %}{% translate "Apprendre avec confiance" %}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap grid-hero">
+    <div>
+      <span class="eyebrow">{% translate "Votre avenir commence par un déclic" %}</span>
+      <h1>{% translate "Un peu de savoir." %}<br>{% translate "Beaucoup de possibilités." %}</h1>
+      <p class="lead">{% translate "Des cours clairs, des quiz pour progresser et un assistant pour ne jamais rester bloqué. Apprenez avec confiance, à votre rythme." %}</p>
+      <a class="btn primary lg" href="{% url 'catalog:public' %}">{% translate "Explorer les formations" %} {% icon "arrow-right" "sm" %}</a>
+      <p class="muted small mt-3">{% translate "Cours et résumés PDF · Quiz corrigés · Certifications" %}</p>
+    </div>
+    <div class="hero-visual">
+      <img src="{% asset SITE_IMAGES.hero %}" alt="{% translate 'Deux étudiants travaillent ensemble sur un ordinateur portable' %}">
+      <div class="float"><strong>{% translate "Un doute ? Un déclic." %}</strong><span class="muted">{% translate "Votre assistant explique les notions avec des exemples tirés de vos cours." %}</span></div>
+    </div>
+  </div>
+</section>
+<div class="wrap">
+  <div class="figures">
+    <div><strong>{{ count_courses }}</strong><span>{% translate "cours pour avancer" %}</span></div>
+    <div><strong>{{ count_subjects }}</strong><span>{% translate "matières à explorer" %}</span></div>
+    <div><strong>3</strong><span>{% translate "niveaux de quiz" %}</span></div>
+    <div><strong>1</strong><span>{% translate "assistant à vos côtés" %}</span></div>
+  </div>
+</div>
+<section class="section"><div class="wrap">
+  <div class="section-head">
+    <div><h2>{% translate "Trouvez votre prochain déclic." %}</h2><p class="muted mb-0">{% translate "Des parcours organisés par branche, domaine et matière." %}</p></div>
+    <a class="btn" href="{% url 'catalog:public' %}">{% translate "Voir le catalogue" %} {% icon "arrow-right" "sm" %}</a>
+  </div>
+  <div class="grid cols-3">
+    {% for c in featured %}{% include "catalog/_course_card.html" with course=c public=True %}{% empty %}<p class="muted">{% translate "Le catalogue sera bientôt disponible." %}</p>{% endfor %}
+  </div>
+</div></section>
+<section class="section" id="comment" style="padding-top:0"><div class="wrap">
+  <div class="card" style="padding:2rem 2.2rem">
+    <h2 class="serif" style="font-size:1.7rem;margin-bottom:1.6rem">{% translate "Apprenez. Testez. Comprenez." %}</h2>
+    <div class="steps">
+      <div class="row" style="align-items:flex-start"><span class="num">01</span><div><h3>{% translate "Explorez un cours" %}</h3><p>{% translate "Lisez le cours en ligne et téléchargez-le, ou son résumé, en PDF." %}</p></div></div>
+      <div class="row" style="align-items:flex-start"><span class="num">02</span><div><h3>{% translate "Évaluez vos acquis" %}</h3><p>{% translate "Choisissez un niveau et découvrez votre correction détaillée." %}</p></div></div>
+      <div class="row" style="align-items:flex-start"><span class="num">03</span><div><h3>{% translate "Progressez accompagné" %}</h3><p>{% translate "Posez vos questions à l’assistant et suivez vos progrès par domaine." %}</p></div></div>
+    </div>
+  </div>
+</div></section>
+<section class="section" id="assistant" style="padding-top:0"><div class="wrap">
+  <div class="cta-dark">
+    <div>
+      <span class="eyebrow" style="color:#fff">{% translate "Un accompagnement à chaque étape" %}</span>
+      <h2>{% translate "Une question n’est jamais un obstacle." %}</h2>
+      <p>{% translate "Explications simples, exemples pratiques, aide sur les corrections : l’assistant répond à partir du cours que vous étudiez." %}</p>
+      <a class="btn accent lg" href="{% url 'assistant:home' %}">{% translate "Découvrir l’assistant" %} {% icon "arrow-up-right" "sm" %}</a>
+    </div>
+    <div class="demo-chat" aria-label="{% translate 'Exemple d’échange' %}">
+      <p class="muted small mb-0">{% translate "Vous" %} · Python</p>
+      <p><strong>{% translate "Quelle différence entre = et == ?" %}</strong></p>
+      <hr style="margin:.8rem 0">
+      <p class="tag">Savoir+ · {% translate "D’après votre cours" %}</p>
+      <p class="mt-1">{% translate "= donne une valeur. == compare deux valeurs." %}<br>{% translate "Par exemple : age = 20 puis age == 20 renvoie True." %}</p>
+      <p class="small mb-0" style="color:var(--primary)">{% translate "Source : Variables, types et opérateurs · p. 4" %}</p>
+    </div>
+  </div>
+</div></section>
+{% endblock %}

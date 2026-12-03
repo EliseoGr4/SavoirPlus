@@ -1,0 +1,20 @@
+{% extends layout %}
+{% load i18n savoir_tags %}
+{% block title %}{% translate "Notifications" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <span class="eyebrow">{% translate "Votre espace" %}</span>
+  <h1>{% translate "Notifications" %}</h1>
+  <p>{% translate "Nouveaux cours, résultats, certifications et rappels de révision." %} <a href="{% url 'accounts:profile' %}?onglet=notifications">{% translate "Gérer mes préférences" %}</a></p>
+</div>
+{% if notif_unread %}<form method="post" action="{% url 'activity:read_all' %}">{% csrf_token %}<button class="btn" type="submit">{% icon "check" "sm" %} {% translate "Tout marquer comme lu" %}</button></form>{% endif %}
+</div>
+<div class="table-wrap">
+  <ul class="notif-list" style="max-height:none">
+    {% for n in page %}
+    <li class="{% if not n.read_at %}unread{% endif %}"><a href="{% url 'activity:open' n.pk %}"><span class="badge {% if n.kind == 'certification' %}success{% elif n.kind == 'reminder' %}warning{% endif %}">{{ n.get_kind_display }}</span> <strong>{{ n.title }}</strong>{% if n.body %}<br><span class="muted">{{ n.body }}</span>{% endif %}<time>{{ n.created_at|ago }}{% if n.emailed %} · {% translate "envoyée par e-mail" %}{% endif %}</time></a></li>
+    {% empty %}<li><div class="empty">{% icon "bell" %}<p>{% translate "Aucune notification pour le moment." %}</p></div></li>{% endfor %}
+  </ul>
+  {% include "partials/pagination.html" %}
+</div>
+{% endblock %}

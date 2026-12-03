@@ -1,0 +1,28 @@
+{% load static i18n savoir_tags %}{% get_current_language as LANG %}<!DOCTYPE html>
+<html lang="{{ LANG }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}{{ SITE_NAME }}{% endblock %} · {{ SITE_NAME }}</title>
+  <meta name="description" content="{% translate 'Des cours clairs, des quiz pour progresser et un assistant pour ne jamais rester bloqué.' %}">
+  <meta name="theme-color" content="#153D3A">
+  <script>
+    (function () { try { var t = localStorage.getItem("savoir-theme"); if (!t) t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; document.documentElement.setAttribute("data-theme", t); } catch (e) {} })();
+  </script>
+  <link rel="manifest" href="{% url 'manifest' %}">
+  <link rel="icon" href="{% static 'img/icon.svg' %}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{% static 'img/icon-192.png' %}">
+  <link rel="preload" href="{% static 'fonts/inter-latin-400-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/savoirplus.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<a class="skip-link" href="#contenu">{% translate "Aller au contenu" %}</a>
+{% include "partials/icons.html" %}
+{% block body %}{% endblock %}
+<div class="offline-banner" id="offline-banner" hidden role="status">{% translate "Vous êtes hors ligne : les cours enregistrés restent consultables." %}</div>
+<script>window.SAVOIR = { csrf: "{{ csrf_token }}", sw: "{% url 'service_worker' %}", lang: "{{ LANG }}" };</script>
+<script src="{% static 'js/app.js' %}" defer></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

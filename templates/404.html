@@ -1,0 +1,9 @@
+{% extends "layouts/public.html" %}
+{% load i18n %}
+{% block title %}{% translate "Page introuvable" %}{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap"><div class="card empty" style="max-width:560px;margin:0 auto">
+  <p class="eyebrow">404</p><h1>{% translate "Page introuvable" %}</h1><p>{% translate "La page demandée n’existe pas ou n’est plus disponible." %}</p>
+  <a class="btn primary" href="{% url 'home' %}">{% translate "Retour à l’accueil" %}</a>
+</div></div></section>
+{% endblock %}

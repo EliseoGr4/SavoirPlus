@@ -1,0 +1,11 @@
+{% extends "layouts/public.html" %}
+{% load i18n %}
+{% block title %}{% translate "Hors ligne" %}{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap prose center" style="margin:0 auto">
+  <h1>{% translate "Vous êtes hors ligne" %}</h1>
+  <p class="muted">{% translate "Cette page n’est pas disponible sans connexion. Les cours que vous avez enregistrés pour une lecture hors ligne restent accessibles depuis leur page." %}</p>
+  <div id="offline-list" class="stack" style="text-align:left"></div>
+  <button class="btn primary mt-2" onclick="location.reload()">{% translate "Réessayer" %}</button>
+</div></section>
+{% endblock %}

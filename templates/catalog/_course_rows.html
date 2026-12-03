@@ -1,0 +1,19 @@
+{% load i18n savoir_tags %}
+<div class="course-rows">
+  {% for r in rows %}
+  <div class="course-row">
+    <div>
+      <h3>{{ r.course.title }}</h3>
+      <p class="muted small mb-0">{% for q in r.quizzes %}{{ q.get_difficulty_display }}{% if not forloop.last %} · {% endif %}{% empty %}{% translate "Quiz bientôt disponible" %}{% endfor %}</p>
+      <p class="small mb-0" style="margin-top:.2rem">
+        {% if r.best %}<span class="muted">{% translate "Meilleur score :" %}</span> <strong>{{ r.best.score|points }}/{{ r.best.total|points }}</strong>
+        {% elif user.is_authenticated %}<span class="muted">{% translate "Pas encore tenté" %}</span>{% endif %}
+        {% if r.reading and r.reading.percent %} · <span class="muted">{% blocktranslate trimmed with p=r.reading.percent %}{{ p }} % lu{% endblocktranslate %}</span>{% endif %}
+        {% if r.rating %} · {{ r.rating.avg|stars }}{% endif %}
+      </p>
+    </div>
+    <a class="link nowrap" href="{% url 'catalog:course' r.course.id %}">{% translate "Ouvrir" %} {% icon "arrow-right" "sm" %}</a>
+  </div>
+  {% empty %}<p class="muted">{% translate "Aucun cours publié dans cette matière pour le moment." %}</p>
+  {% endfor %}
+</div>

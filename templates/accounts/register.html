@@ -1,0 +1,23 @@
+{% extends "layouts/auth.html" %}
+{% load i18n savoir_tags %}
+{% block title %}{% translate "Créer un compte" %}{% endblock %}
+{% block top %}<span>{% translate "Déjà un compte ?" %} <a href="{% url 'accounts:login' %}"><strong>{% translate "Se connecter" %}</strong></a></span>{% endblock %}
+{% block content %}
+<h2>{% translate "Créer mon compte" %}</h2>
+<p class="muted">{% translate "Votre parcours d’apprentissage commence ici." %}</p>
+<form method="post" novalidate>{% csrf_token %}
+  <div class="grid cols-2" style="gap:0 1rem">
+    <div>{% include "partials/field.html" with field=form.first_name %}</div>
+    <div>{% include "partials/field.html" with field=form.last_name %}</div>
+  </div>
+  {% include "partials/field.html" with field=form.email %}
+  {% include "partials/field.html" with field=form.password1 %}
+  {% include "partials/field.html" with field=form.password2 %}
+  <div class="field{% if form.accept_terms.errors %} has-error{% endif %}">
+    <label class="check">{{ form.accept_terms }} <span>{% translate "J’accepte les" %} <a href="{% url 'pages:terms' %}" target="_blank" rel="noopener">{% translate "conditions d’utilisation" %}</a>.</span></label>
+    {% for e in form.accept_terms.errors %}<p class="error">{{ e }}</p>{% endfor %}
+  </div>
+  <button class="btn primary block lg" type="submit">{% translate "Créer mon compte" %} {% icon "arrow-right" "sm" %}</button>
+</form>
+<p class="muted small mt-2">{% translate "Le rôle apprenant est attribué par défaut." %}</p>
+{% endblock %}

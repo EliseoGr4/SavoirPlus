@@ -1,0 +1,8 @@
+{% load i18n %}
+{% include "partials/field.html" with field=form.course %}
+<div class="grid cols-2" style="gap:0 1rem">
+  <div>{% include "partials/field.html" with field=form.difficulty %}</div>
+  <div>{% include "partials/field.html" with field=form.status %}</div>
+</div>
+{% include "partials/field.html" with field=form.time_limit %}
+<div class="field"><label class="check">{{ form.shuffle }} {{ form.shuffle.label }}</label></div>

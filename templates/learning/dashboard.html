@@ -1,0 +1,48 @@
+{% extends "layouts/learner.html" %}
+{% load i18n savoir_tags %}
+{% block title %}{% translate "Tableau de bord" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <span class="eyebrow">{% translate "Apprendre, un peu chaque jour" %}</span>
+  <h1>{% blocktranslate trimmed with name=user.first_name %}Bonjour, {{ name }} !{% endblocktranslate %}</h1>
+  <p>{% translate "Chaque notion comprise est une nouvelle porte qui s’ouvre." %}</p>
+</div></div>
+
+<div class="grid cols-4">
+  <div class="card stat"><p class="label">{% translate "Progression globale" %}</p><span class="value">{{ overall|pct0 }}</span>
+    <span class="sub">{% if tried %}{% blocktranslate trimmed count n=tried %}Sur {{ n }} cours tenté{% plural %}Sur {{ n }} cours tentés{% endblocktranslate %}{% else %}{% translate "Aucun quiz pour l’instant" %}{% endif %}</span></div>
+  <div class="card stat"><p class="label">{% translate "Cours consultés" %}</p><span class="value">{{ consulted }}</span>
+    <span class="sub">{% if top_subject %}{% blocktranslate trimmed count n=top_subject.1 with subject=top_subject.0 %}{{ n }} validé en {{ subject }}{% plural %}{{ n }} validés en {{ subject }}{% endblocktranslate %}{% else %}{% blocktranslate trimmed count n=validated_count %}{{ n }} cours validé{% plural %}{{ n }} cours validés{% endblocktranslate %}{% endif %}</span></div>
+  <div class="card stat"><p class="label">{% translate "Quiz effectués" %}</p><span class="value">{{ attempts_count }}</span>
+    <span class="sub">{% if average is not None %}{% blocktranslate trimmed with avg=average|pct0 %}{{ avg }} de score moyen{% endblocktranslate %}{% else %}{% translate "Lancez votre premier quiz" %}{% endif %}</span></div>
+  <div class="card stat"><p class="label">{% translate "Certification" %}</p><span class="value">{{ certs|length }}</span>
+    <span class="sub">{% if certs %}{% translate "Domaine" %} {{ certs.0.domain.name }}{% else %}{% translate "À portée de main" %}{% endif %}</span></div>
+</div>
+
+<div class="mt-2">
+  <section class="hero-card">
+    <span class="badge" style="background:#087F72;color:#fff">{% translate "Votre prochain petit pas" %}</span>
+    {% if next_course %}
+      <h2>{% translate "Les bases d’aujourd’hui," %}<br>{% translate "les possibilités de demain." %}</h2>
+      <p class="muted small">{{ next_course.title }} · {{ next_course.subject.name }}</p>
+      <div class="progress-line mb-2"><div class="meter on-dark accent"><i style="width:{{ next_reading.percent|default:0 }}%"></i></div><span>{% blocktranslate trimmed with p=next_reading.percent|default:0 %}{{ p }} % lu{% endblocktranslate %}</span></div>
+      <a class="btn accent" href="{% url 'catalog:course' next_course.id %}?onglet=cours">{% translate "Continuer le cours" %} {% icon "arrow-right" "sm" %}</a>
+    {% else %}
+      <h2>{% translate "Votre parcours commence ici." %}</h2>
+      <p class="muted small">{% translate "Choisissez un premier cours dans le catalogue." %}</p>
+      <a class="btn accent" href="{% url 'catalog:browse' %}">{% translate "Explorer les cours" %} {% icon "arrow-right" "sm" %}</a>
+    {% endif %}
+  </section>
+</div>
+
+<div class="card-head mt-3"><h2>{% translate "Continuez à explorer" %}</h2><a class="link" href="{% url 'catalog:browse' %}">{% translate "Tout le catalogue" %} {% icon "arrow-right" "sm" %}</a></div>
+<div class="grid cols-3">
+  {% for c in recos %}{% include "catalog/_course_card.html" with course=c %}{% endfor %}
+  <section class="card teal" style="display:flex;flex-direction:column">
+    <span class="eyebrow" style="color:#fff">{% translate "Votre assistant IA" %}</span>
+    <h2 class="serif" style="font-size:1.55rem;font-weight:400;margin-top:.6rem">{% translate "Comprendre," %}<br>{% translate "pas seulement retenir." %}</h2>
+    <p class="muted small">{% translate "Une notion difficile ? Une erreur de quiz ? Obtenez une explication fondée sur le cours." %}</p>
+    <a class="btn accent" style="margin-top:auto;align-self:flex-start" href="{% url 'assistant:home' %}">{% translate "Poser une question" %} {% icon "arrow-up-right" "sm" %}</a>
+  </section>
+</div>
+{% endblock %}

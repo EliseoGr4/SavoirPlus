@@ -1,0 +1,48 @@
+{% extends "layouts/learner.html" %}
+{% load i18n savoir_tags %}
+{% block title %}{% translate "Ma progression" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <span class="eyebrow">{% translate "Apprendre, un peu chaque jour" %}</span>
+  <h1>{% translate "Ma progression" %}</h1>
+  <p>{% translate "Vos efforts prennent forme. Découvrez le chemin parcouru." %}</p>
+</div></div>
+<div class="grid cols-4">
+  <div class="card stat"><p class="label">{% translate "Cours tentés" %}</p><span class="value">{{ courses_tried }}</span></div>
+  <div class="card stat"><p class="label">{% translate "Tentatives" %}</p><span class="value">{{ attempts_count }}</span></div>
+  <div class="card stat"><p class="label">{% translate "Score moyen" %}</p><span class="value">{{ average|pct0 }}</span></div>
+  <div class="card stat"><p class="label">{% translate "Certification obtenue" %}</p><span class="value">{{ certifications_count }}</span>{% if certifications_count %}<span class="sub"><span class="badge success">{% translate "Obtenue" %}</span></span>{% endif %}</div>
+</div>
+<div class="split mt-2">
+  <section class="card">
+    <div class="card-head"><div><h2>{% translate "Vos progrès, semaine après semaine" %}</h2><p class="muted small mb-0">{% translate "Score moyen de vos quiz sur les 7 dernières semaines" %}</p></div>
+      {% if delta is not None %}<span class="badge {% if delta >= 0 %}success{% else %}danger{% endif %}">{% if delta >= 0 %}+{% endif %}{{ delta|floatformat:0 }} {% translate "pts depuis S1" %}</span>{% endif %}</div>
+    {% if attempts_count %}{% include "learning/_line_chart.html" %}{% else %}<div class="empty">{% icon "chart" %}<p>{% translate "Passez un premier quiz pour voir votre courbe." %}</p></div>{% endif %}
+  </section>
+  <section class="card">
+    <h2>{% translate "Vers la certification" %}</h2>
+    <div class="stack">
+      {% for s in statuses %}
+      <div>
+        <div class="row between small"><strong>{{ s.domain.name }}</strong>{% if s.certified %}<span class="badge success">{% translate "Obtenue" %}</span>{% endif %}</div>
+        <div class="meter big mt-1" title="{% translate 'Le trait marque le seuil de certification' %}"><i style="width:{% if s.average > 100 %}100{% else %}{{ s.average|stringformat:'d' }}{% endif %}%"></i><b style="left:{{ s.threshold|stringformat:'d' }}%"></b></div>
+        <p class="muted small mt-1 mb-0">{% blocktranslate trimmed with avg=s.average|pct0 %}{{ avg }} de moyenne{% endblocktranslate %}{% if not s.certified and s.remaining %} · {% blocktranslate trimmed count n=s.remaining %}{{ n }} cours à tenter{% plural %}{{ n }} cours à tenter{% endblocktranslate %}{% endif %}</p>
+      </div>
+      {% empty %}<p class="muted">{% translate "Aucun domaine commencé." %}</p>{% endfor %}
+    </div>
+  </section>
+</div>
+<section class="mt-3">
+  <h2>{% translate "Historique et détail par cours" %}</h2>
+  <div class="table-wrap">
+    <table class="data">
+      <thead><tr><th>{% translate "Cours" %}</th><th>{% translate "Matière" %}</th><th>{% translate "Meilleur score" %}</th><th>{% translate "Tentatives" %}</th><th>{% translate "Dernière tentative" %}</th></tr></thead>
+      <tbody>
+        {% for p in rows %}<tr><td><a class="strong" href="{% url 'catalog:course' p.course.id %}">{{ p.course.title }}</a></td><td>{{ p.course.subject.name }}</td><td><strong>{{ p.best_score|pct0 }}</strong></td><td>{{ p.attempts_count }}</td><td>{{ p.last_attempt_at|date:"j M Y" }}</td></tr>
+        {% empty %}<tr><td colspan="5" class="muted">{% translate "Aucune tentative pour le moment." %}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted small mt-1">{% blocktranslate trimmed with t=threshold %}Seuil de certification : {{ t }} % de moyenne sur les cours du domaine.{% endblocktranslate %}</p>
+</section>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "layouts/learner.html" %}
+{% load i18n savoir_tags %}
+{% block title %}{% translate "Résultat et correction" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <span class="eyebrow">{% translate "Apprendre, un peu chaque jour" %}</span>
+  <h1>{% translate "Résultat et correction" %}</h1>
+  <p class="crumbs">{{ course.subject.name }}<span class="sep">/</span><a href="{% url 'catalog:course' course.id %}">{{ course.title }}</a><span class="sep">/</span>{% if attempt.is_practice %}{% translate "Révision des erreurs" %}{% else %}{% blocktranslate trimmed with level=quiz.get_difficulty_display|lower %}Quiz {{ level }}{% endblocktranslate %}{% endif %}</p>
+</div></div>
+{% if new_certification %}<div class="alert success">{% icon "award" %}<span>{% blocktranslate trimmed with domain=new_certification.domain.name %}Félicitations : vous obtenez la certification « {{ domain }} » !{% endblocktranslate %} <a href="{% url 'learning:certifications' %}"><strong>{% translate "Voir mon certificat" %}</strong></a></span></div>{% endif %}
+{% if attempt.is_practice %}<div class="alert">{% translate "Révision d’entraînement : ce résultat n’est pas compté dans votre progression." %}</div>{% endif %}
+
+<div class="split left">
+  <aside>
+    <section class="result-card">
+      <span class="eyebrow" style="color:#fff">{% translate "Votre résultat" %}</span>
+      <div class="score">{{ attempt.score|points }}/{{ total_points|points }}</div>
+      <span class="badge accent" style="align-self:flex-start">{{ percent|pct0 }} · {% if attempt.is_practice %}{% translate "Révision" %}{% else %}{% blocktranslate trimmed with level=quiz.get_difficulty_display|lower %}Niveau {{ level }}{% endblocktranslate %}{% endif %}</span>
+      <div><h2>{{ headline }}</h2><p class="muted small mb-0">{{ message }}</p></div>
+      <dl>
+        <dt>{% translate "Bonnes réponses" %}</dt><dd>{{ correct }}</dd>
+        <dt>{% translate "Mauvaises réponses" %}</dt><dd>{{ wrong }}</dd>
+        <dt>{% translate "Sans réponse" %}</dt><dd>{{ blank }}</dd>
+      </dl>
+      <div class="stack" style="--gap:.5rem">
+        {% if wrong or blank %}<form method="post" action="{% url 'learning:retry_mistakes' attempt.pk %}">{% csrf_token %}<button class="btn accent block" type="submit">{% icon "refresh" "sm" %} {% translate "Refaire uniquement mes erreurs" %}</button></form>{% endif %}
+        <form method="post" action="{% url 'learning:start' quiz.id %}">{% csrf_token %}<button class="btn {% if wrong or blank %}white{% else %}accent{% endif %} block" type="submit">{% translate "Refaire ce quiz" %}</button></form>
+        {% if next_level %}<form method="post" action="{% url 'learning:start' next_level.id %}">{% csrf_token %}<button class="btn primary block" type="submit">{% blocktranslate trimmed with level=next_level.get_difficulty_display|lower %}Passer au niveau {{ level }}{% endblocktranslate %}</button></form>{% endif %}
+      </div>
+      <p class="muted small mb-0">{% blocktranslate trimmed with date=attempt.submitted_at|date:"j M Y" time=attempt.submitted_at|time:"H:i" %}Soumis le {{ date }} à {{ time }}{% endblocktranslate %}</p>
+    </section>
+    <a class="btn block mt-2" href="{% url 'catalog:course' course.id %}">{% icon "arrow-left" "sm" %} {% translate "Retour au cours" %}</a>
+  </aside>
+  <section>
+    <h2>{% translate "Comprendre vos réponses" %}</h2>
+    <div class="stack">
+      {% for d in details %}
+      <article class="answer-card"{% if forloop.counter > visible_count %} data-extra hidden{% endif %}>
+        <header>
+          <h3>{% blocktranslate trimmed with n=d.n %}Question {{ n }}{% endblocktranslate %} · {{ d.question.statement|truncatechars:90 }}</h3>
+          {% if d.status == 'correct' %}<span class="badge success">{% translate "Correct" %}</span>{% elif d.status == 'wrong' %}<span class="badge danger">{% translate "Incorrect" %}</span>{% else %}<span class="badge warning">{% translate "Sans réponse" %}</span>{% endif %}
+        </header>
+        {% if d.status == 'correct' %}
+          <p class="ok">{% translate "Votre réponse :" %} {{ d.given.label }}</p>
+        {% else %}
+          <p>{% if d.given %}{% translate "Votre réponse :" %} {{ d.given.label }}{% else %}{% translate "Vous n’avez pas répondu." %}{% endif %}</p>
+          <p>{% translate "Bonne réponse :" %} <strong>{{ d.right.label }}</strong>{% if d.question.explanation %}. {{ d.question.explanation }}{% endif %}</p>
+        {% endif %}
+      </article>
+      {% empty %}<p class="muted">{% translate "Aucune question." %}</p>
+      {% endfor %}
+    </div>
+    {% if details|length > visible_count %}
+    <button class="btn mt-2" type="button" data-toggle="[data-extra]" data-label-show="{% blocktranslate trimmed count n=details|length|add:'-4' %}Afficher l’autre question{% plural %}Afficher les {{ n }} autres questions{% endblocktranslate %}" data-label-hide="{% translate 'Masquer les autres questions' %}"><span data-label>{% blocktranslate trimmed count n=details|length|add:'-4' %}Afficher l’autre question{% plural %}Afficher les {{ n }} autres questions{% endblocktranslate %}</span> {% icon "arrow-down" "sm" %}</button>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

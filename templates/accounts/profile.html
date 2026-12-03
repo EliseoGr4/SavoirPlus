@@ -1,0 +1,81 @@
+{% extends layout %}
+{% load i18n savoir_tags %}
+{% block title %}{% translate "Mon profil" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <span class="eyebrow">{% if user.is_admin_role %}{% translate "Espace administrateur" %}{% else %}{% translate "Apprendre, un peu chaque jour" %}{% endif %}</span>
+  <h1>{% translate "Mon profil" %}</h1>
+  <p>{% translate "Un espace qui vous ressemble, un apprentissage qui vous correspond." %}</p>
+</div></div>
+<nav class="tabs" aria-label="{% translate 'Sections du profil' %}">
+  <a href="?onglet=informations" class="{% if tab == 'informations' %}active{% endif %}">{% translate "Informations" %}</a>
+  <a href="?onglet=notifications" class="{% if tab == 'notifications' %}active{% endif %}">{% translate "Notifications" %}</a>
+  <a href="?onglet=parametres" class="{% if tab == 'parametres' %}active{% endif %}">{% translate "Paramètres du compte" %}</a>
+</nav>
+
+{% if tab == 'notifications' %}
+<form method="post" class="card" style="max-width:640px">{% csrf_token %}<input type="hidden" name="action" value="notifications">
+  <h2>{% translate "Notifications" %}</h2>
+  <p class="muted small">{% translate "Choisissez ce que vous recevez sous la cloche et par e-mail (nouveaux cours, certifications et rappels)." %}</p>
+  <ul class="list-plain list-lines">
+    {% for f in prefs_form %}
+    <li class="row between"><label for="{{ f.id_for_label }}">{{ f.label }}</label><label class="switch">{{ f }}<span></span></label></li>
+    {% endfor %}
+  </ul>
+  <div class="btn-row mt-2"><button class="btn primary" type="submit">{% translate "Enregistrer" %}</button></div>
+</form>
+
+{% elif tab == 'parametres' %}
+<div class="grid cols-2">
+  <form method="post" class="card" novalidate>{% csrf_token %}<input type="hidden" name="action" value="password">
+    <h2>{% translate "Changer le mot de passe" %}</h2>
+    {% include "partials/field.html" with field=password_form.old_password %}
+    {% include "partials/field.html" with field=password_form.new_password1 %}
+    {% include "partials/field.html" with field=password_form.new_password2 %}
+    <button class="btn primary" type="submit">{% translate "Modifier le mot de passe" %}</button>
+  </form>
+  <div class="stack">
+    <form method="post" class="card">{% csrf_token %}<input type="hidden" name="action" value="language">
+      <h2>{% translate "Langue de l’interface" %}</h2>
+      {% include "partials/field.html" with field=language_form.language %}
+      <button class="btn" type="submit">{% translate "Enregistrer" %}</button>
+    </form>
+    <div class="card">
+      <h2>{% translate "Apparence" %}</h2>
+      <p class="muted small">{% translate "Le mode sombre est mémorisé sur cet appareil." %}</p>
+      <button class="btn" type="button" data-theme-toggle>{% icon "moon" %} {% translate "Basculer clair / sombre" %}</button>
+    </div>
+    <div class="card">
+      <h2>{% translate "Session" %}</h2>
+      <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn danger-ghost" type="submit">{% icon "logout" %} {% translate "Se déconnecter" %}</button></form>
+    </div>
+  </div>
+</div>
+
+{% else %}
+<form method="post" enctype="multipart/form-data" class="card" novalidate>{% csrf_token %}<input type="hidden" name="action" value="profile">
+  <div class="row flexwrap mb-2" style="gap:1.2rem">
+    {% include "partials/avatar.html" with u=user size="lg" %}
+    <div>
+      <strong>{{ user.full_name }}</strong><br><span class="muted small">{{ user.profile_line|default:user.get_role_display }}</span>
+      <div class="row flexwrap mt-1">
+        <label class="btn sm" for="id_avatar">{% icon "upload" "sm" %} {% translate "Changer la photo" %}</label>
+        {% if user.avatar %}<label class="check small">{{ profile_form.remove_avatar }} {{ profile_form.remove_avatar.label }}</label>{% endif %}
+      </div>
+      <div class="sr-only">{{ profile_form.avatar }}</div>
+      {% for e in profile_form.avatar.errors %}<p class="error small" style="color:var(--danger)">{{ e }}</p>{% endfor %}
+    </div>
+  </div>
+  <div class="grid cols-2" style="gap:0 1.2rem">
+    <div>{% include "partials/field.html" with field=profile_form.first_name %}</div>
+    <div>{% include "partials/field.html" with field=profile_form.last_name %}</div>
+    <div>{% include "partials/field.html" with field=profile_form.email %}</div>
+    <div></div>
+    <div>{% include "partials/field.html" with field=profile_form.study_level %}</div>
+    <div>{% include "partials/field.html" with field=profile_form.field_of_study %}</div>
+  </div>
+  <datalist id="study-levels"><option value="Lycée"><option value="Licence 1"><option value="Licence 2"><option value="Licence 3"><option value="Master 1"><option value="Master 2"><option value="Doctorat"><option value="Professionnel"></datalist>
+  <div class="btn-row"><button class="btn primary" type="submit">{% translate "Enregistrer" %}</button><a class="btn" href="{% url 'accounts:profile' %}">{% translate "Annuler" %}</a></div>
+</form>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "layouts/public.html" %}
+{% load i18n %}
+{% block title %}{% translate "Conditions d’utilisation" %}{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap prose">
+  <span class="eyebrow">{% translate "Informations légales" %}</span>
+  <h1>{% translate "Conditions d’utilisation" %}</h1>
+  <p class="muted">{% translate "Modèle à adapter par l’établissement qui exploite la plateforme." %}</p>
+  <h2>{% translate "1. Objet" %}</h2>
+  <p>{% translate "Savoir+ met à disposition des cours au format PDF, des quiz d’auto-évaluation, un suivi de progression, des certifications par domaine et un assistant pédagogique." %}</p>
+  <h2>{% translate "2. Compte" %}</h2>
+  <p>{% translate "Vous êtes responsable de la confidentialité de votre mot de passe. Un compte est personnel. Un administrateur peut désactiver un compte en cas d’usage abusif ; les résultats sont alors conservés." %}</p>
+  <h2>{% translate "3. Contenus" %}</h2>
+  <p>{% translate "Les cours et résumés restent la propriété de leurs auteurs. Ils sont fournis pour un usage personnel d’apprentissage ; leur rediffusion n’est pas autorisée sans accord." %}</p>
+  <h2>{% translate "4. Assistant pédagogique" %}</h2>
+  <p>{% translate "Les réponses de l’assistant sont générées automatiquement à partir des cours. Elles peuvent contenir des erreurs : vérifiez-les dans le cours cité. Le nombre de questions par jour peut être limité." %}</p>
+  <h2>{% translate "5. Certifications" %}</h2>
+  <p>{% translate "Une certification est délivrée lorsque les conditions du domaine sont remplies. Son authenticité peut être vérifiée publiquement grâce à son code ou à son QR code." %}</p>
+  <h2>{% translate "6. Avis" %}</h2>
+  <p>{% translate "Les avis publiés doivent rester respectueux et porter sur le cours. Les administrateurs peuvent retirer un avis inapproprié." %}</p>
+</div></section>
+{% endblock %}

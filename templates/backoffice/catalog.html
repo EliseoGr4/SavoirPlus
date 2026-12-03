@@ -1,0 +1,43 @@
+{% extends "layouts/admin.html" %}
+{% load i18n savoir_tags %}
+{% block title %}{% translate "Gestion pédagogique" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <span class="eyebrow">{% translate "Espace administrateur" %}</span>
+  <h1>{% translate "Gestion pédagogique" %}</h1>
+  <p class="crumbs">{% translate "Branche" %}<span class="sep">/</span>{% translate "Domaine" %}<span class="sep">/</span>{% translate "Matière" %}<span class="sep">/</span>{% translate "Cours" %}</p>
+</div></div>
+<div class="tri-cols">
+  <section class="card">
+    <div class="card-head"><h2>{% translate "Branches" %}</h2><a class="link" href="{% url 'backoffice:taxonomy_add' 'branche' %}">{% icon "plus" "sm" %} {% translate "Ajouter" %}</a></div>
+    <ul class="pick-list">{% for b in branches %}<li class="{% if branch and b.id == branch.id %}active{% endif %}"><a class="name" href="?branche={{ b.id }}">{{ b.name }}</a><a class="link" href="{% url 'backoffice:taxonomy_edit' 'branche' b.id %}">{% translate "Modifier" %}</a></li>{% empty %}<li class="muted">{% translate "Aucune branche." %}</li>{% endfor %}</ul>
+  </section>
+  <section class="card">
+    <div class="card-head"><h2>{% translate "Domaines" %}</h2>{% if branch %}<a class="link" href="{% url 'backoffice:taxonomy_add' 'domaine' %}?branch={{ branch.id }}">{% icon "plus" "sm" %} {% translate "Ajouter" %}</a>{% endif %}</div>
+    <ul class="pick-list">{% for d in domains %}<li class="{% if domain and d.id == domain.id %}active{% endif %}"><a class="name" href="?branche={{ branch.id }}&domaine={{ d.id }}">{{ d.name }}</a><a class="link" href="{% url 'backoffice:taxonomy_edit' 'domaine' d.id %}">{% translate "Modifier" %}</a></li>{% empty %}<li class="muted">{% translate "Aucun domaine dans cette branche." %}</li>{% endfor %}</ul>
+  </section>
+  <section class="card">
+    <div class="card-head"><h2>{% translate "Matières" %}</h2>{% if domain %}<a class="link" href="{% url 'backoffice:taxonomy_add' 'matiere' %}?domain={{ domain.id }}">{% icon "plus" "sm" %} {% translate "Ajouter" %}</a>{% endif %}</div>
+    <ul class="pick-list">{% for s in subjects %}<li class="{% if subject and s.id == subject.id %}active{% endif %}"><a class="name" href="?branche={{ branch.id }}&domaine={{ domain.id }}&matiere={{ s.id }}">{{ s.name }} <span class="muted small">· {{ s.n }}</span></a><a class="link" href="{% url 'backoffice:taxonomy_edit' 'matiere' s.id %}">{% translate "Modifier" %}</a></li>{% empty %}<li class="muted">{% translate "Aucune matière dans ce domaine." %}</li>{% endfor %}</ul>
+  </section>
+</div>
+{% if subject %}
+<div class="card-head mt-3"><h2>{% blocktranslate trimmed with name=subject.name %}Cours · {{ name }}{% endblocktranslate %}</h2><a class="btn primary" href="{% url 'backoffice:course_add' %}?matiere={{ subject.id }}">{% icon "plus" "sm" %} {% translate "Ajouter un cours" %}</a></div>
+{% include "backoffice/_course_table.html" with rows=courses next_catalog=True %}
+{% if to_delete %}
+<div class="impact mt-2" id="suppression">
+  <div><h3>{% blocktranslate trimmed with title=to_delete.title %}Supprimer « {{ title }} » ?{% endblocktranslate %}</h3>
+    <ul><li>{% blocktranslate trimmed count n=to_delete.impact.quizzes %}{{ n }} quiz supprimé{% plural %}{{ n }} quiz supprimés{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed count n=to_delete.impact.questions %}{{ n }} question supprimée{% plural %}{{ n }} questions supprimées{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed count n=to_delete.impact.attempts with l=to_delete.impact.learners %}{{ n }} tentative perdue ({{ l }} apprenant(s)){% plural %}{{ n }} tentatives perdues ({{ l }} apprenant(s)){% endblocktranslate %}</li></ul>
+    <p class="small mt-1 mb-0">{% translate "L’archivage masque le cours sans rien effacer : c’est l’option conseillée si des apprenants l’ont déjà suivi." %}</p></div>
+  <form method="post" action="{% url 'backoffice:course_delete' to_delete.id %}" class="btn-row">{% csrf_token %}
+    <input type="hidden" name="next" value="{{ request.path }}?branche={{ branch.id }}&domaine={{ domain.id }}&matiere={{ subject.id }}">
+    <a class="btn white" href="?branche={{ branch.id }}&domaine={{ domain.id }}&matiere={{ subject.id }}">{% translate "Annuler" %}</a>
+    <button class="btn" type="submit" name="action" value="archive">{% icon "archive" "sm" %} {% translate "Archiver" %}</button>
+    <button class="btn danger" type="submit" name="action" value="delete">{% translate "Supprimer" %}</button>
+  </form>
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}

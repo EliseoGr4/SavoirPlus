@@ -1,0 +1,31 @@
+{% extends "layouts/learner.html" %}
+{% load i18n savoir_tags %}
+{% block title %}{% translate "Mes cours" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <span class="eyebrow">{% translate "Apprendre, un peu chaque jour" %}</span>
+  <h1>{% translate "Mes cours" %}</h1>
+  <p>{% translate "Retrouvez vos apprentissages et reprenez là où vous en étiez." %}</p>
+</div></div>
+<nav class="seg" aria-label="{% translate 'Filtrer mes cours' %}">
+  <a href="?filtre=en-cours" class="{% if tab == 'en-cours' %}active{% endif %}">{% translate "En cours" %} ({{ counts|get_item:'en-cours' }})</a>
+  <a href="?filtre=termines" class="{% if tab == 'termines' %}active{% endif %}">{% translate "Terminés" %} ({{ counts|get_item:'termines' }})</a>
+  <a href="?filtre=tous" class="{% if tab == 'tous' %}active{% endif %}">{% translate "Tous mes cours" %} ({{ counts|get_item:'tous' }})</a>
+</nav>
+<div class="grid cols-2">
+  {% for r in rows %}{% subject_image r.course.subject as img %}
+  <article class="course-card" style="flex-direction:row;align-items:stretch">
+    <div class="cover{% if img %} has-img{% endif %}" style="width:42%;aspect-ratio:auto;min-height:150px">{% if img %}<img src="{{ img }}" alt="" loading="lazy">{% else %}<span>{{ r.course.subject.name }}</span>{% endif %}</div>
+    <div class="body">
+      <span class="tag">{{ r.course.subject.name }}</span>
+      <h3>{{ r.course.title }}</h3>
+      <div class="row small"><div class="meter" style="flex:1"><i style="width:{{ r.reading.percent|default:0 }}%"></i></div><span class="muted nowrap">{% if r.done %}{% translate "Terminé" %}{% else %}{% blocktranslate trimmed with p=r.reading.percent|default:0 %}{{ p }} % lu{% endblocktranslate %}{% endif %}</span></div>
+      {% if r.progress %}<span class="meta">{% translate "Meilleur score" %} {{ r.progress.best_score|pct0 }} · {% blocktranslate trimmed count n=r.progress.attempts_count %}{{ n }} tentative{% plural %}{{ n }} tentatives{% endblocktranslate %}</span>{% endif %}
+      <div class="foot"><a href="{% url 'catalog:course' r.course.id %}?onglet=cours"><strong>{% if r.done %}{% translate "Relire le cours" %}{% else %}{% translate "Reprendre le cours" %}{% endif %}</strong> {% icon "arrow-right" "sm" %}</a></div>
+    </div>
+  </article>
+  {% empty %}
+  <div class="card empty" style="grid-column:1/-1">{% icon "book" %}<p>{% if tab == 'termines' %}{% translate "Aucun cours terminé pour l’instant : un cours est terminé quand toutes ses pages ont été lues." %}{% else %}{% translate "Vous n’avez pas encore commencé de cours." %}{% endif %}</p><a class="btn primary" href="{% url 'catalog:browse' %}">{% translate "Explorer le catalogue" %}</a></div>
+  {% endfor %}
+</div>
+{% endblock %}

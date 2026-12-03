@@ -1,0 +1,11 @@
+{% extends "layouts/learner.html" %}
+{% load i18n %}
+{% block title %}{% translate "Explorer" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <span class="eyebrow">{% translate "Apprendre, un peu chaque jour" %}</span>
+  <h1>{% translate "Explorez votre prochain savoir" %}</h1>
+  {% if selected %}<p class="crumbs">{{ selected.domain.branch.name }} <span class="sep">/</span> {{ selected.domain.name }} <span class="sep">/</span> {{ selected.name }}</p>{% endif %}
+</div></div>
+{% include "catalog/_explorer.html" %}
+{% endblock %}

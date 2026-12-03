@@ -1,0 +1,2768 @@
+# English translations for Savoir+.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the Savoir+ project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Savoir+ VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-01 15:22+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+msgid "Page introuvable"
+msgstr "Page not found"
+
+msgid "La page demandée n’existe pas ou n’est plus disponible."
+msgstr "The page you requested does not exist or is no longer available."
+
+msgid "Retour à l’accueil"
+msgstr "Back to home"
+
+msgid "Accès refusé"
+msgstr "Access denied"
+
+msgid "Vous n’avez pas les droits nécessaires pour afficher cette page."
+msgstr "You do not have permission to view this page."
+
+msgid "Des cours clairs, des quiz pour progresser et un assistant pour ne jamais rester bloqué."
+msgstr "Clear courses, quizzes to help you progress and an assistant so you never get stuck."
+
+msgid "Aller au contenu"
+msgstr "Skip to content"
+
+msgid "Vous êtes hors ligne : les cours enregistrés restent consultables."
+msgstr "You are offline: saved courses remain available."
+
+msgid "Explorer"
+msgstr "Explore"
+
+msgid "Apprendre, un peu chaque jour"
+msgstr "Learning, a little every day"
+
+msgid "Explorez votre prochain savoir"
+msgstr "Explore your next skill"
+
+msgid "Résumé"
+msgstr "Summary"
+
+msgid "Cours"
+msgstr "Course"
+
+msgid "Chargement…"
+msgstr "Loading…"
+
+msgid "Lu :"
+msgstr "Read:"
+
+msgid "Pages du document"
+msgstr "Document pages"
+
+msgid "Le lecteur intégré n’a pas pu afficher ce PDF."
+msgstr "The built-in reader could not display this PDF."
+
+msgid "Formations"
+msgstr "Courses"
+
+msgid "Catalogue"
+msgstr "Catalogue"
+
+msgid "Trouvez votre prochain déclic."
+msgstr "Find your next breakthrough."
+
+msgid "Des parcours organisés par branche, domaine et matière. Créez un compte gratuit pour lire les cours et passer les quiz."
+msgstr "Learning paths organised by branch, field and subject. Create a free account to read the courses and take the quizzes."
+
+msgid "Créer un compte"
+msgstr "Create an account"
+
+msgid "Branches"
+msgstr "Branches"
+
+msgid "À découvrir"
+msgstr "To discover"
+
+msgid "Aucune matière dans cette branche pour le moment."
+msgstr "No subjects in this branch yet."
+
+#, python-format
+msgid "%(n)s matière"
+msgid_plural "%(n)s matières"
+msgstr[0] "%(n)s subject"
+msgstr[1] "%(n)s subjects"
+
+#, python-format
+msgid "%(n)s cours"
+msgid_plural "%(n)s cours"
+msgstr[0] "%(n)s course"
+msgstr[1] "%(n)s courses"
+
+#, python-format
+msgid "Les cours de %(name)s"
+msgstr "%(name)s courses"
+
+msgid "Recherche"
+msgstr "Search"
+
+msgid "Rechercher un cours"
+msgstr "Search for a course"
+
+msgid "Matières"
+msgstr "Subjects"
+
+msgctxt "pluriel"
+msgid "Cours"
+msgstr "Courses"
+
+msgid "Saisissez un mot-clé dans la barre de recherche."
+msgstr "Type a keyword in the search bar."
+
+#, python-format
+msgid "Résultats pour « %(q)s »"
+msgstr "Results for “%(q)s”"
+
+msgid "Avis des apprenants"
+msgstr "Learner reviews"
+
+msgid "Votre note"
+msgstr "Your rating"
+
+msgid "Notez ce cours"
+msgstr "Rate this course"
+
+msgid "Votre avis (facultatif)"
+msgstr "Your review (optional)"
+
+msgid "Ce qui vous a aidé, ce qui pourrait être plus clair…"
+msgstr "What helped you, what could be clearer…"
+
+msgid "Mettre à jour"
+msgstr "Update"
+
+msgid "Publier mon avis"
+msgstr "Post my review"
+
+msgid "Supprimer votre avis ?"
+msgstr "Delete your review?"
+
+msgid "Supprimer"
+msgstr "Delete"
+
+msgid "Aucun avis pour le moment. Soyez le premier à donner le vôtre !"
+msgstr "No reviews yet. Be the first to share yours!"
+
+msgid "Quiz bientôt disponible"
+msgstr "Quiz coming soon"
+
+msgid "Meilleur score :"
+msgstr "Best score:"
+
+msgid "Pas encore tenté"
+msgstr "Not attempted yet"
+
+msgid "Ouvrir"
+msgstr "Open"
+
+msgid "Aucun cours publié dans cette matière pour le moment."
+msgstr "No published courses in this subject yet."
+
+#, python-format
+msgid "%(p)s %% lu"
+msgstr "%(p)s %% read"
+
+msgid "Ce cours n’est pas publié : il n’est visible que par les administrateurs."
+msgstr "This course is not published: only administrators can see it."
+
+msgid "Cours PDF"
+msgstr "Course PDF"
+
+msgid "Résumé PDF"
+msgstr "Summary PDF"
+
+msgid "Disponible hors ligne"
+msgstr "Available offline"
+
+msgid "Enregistré hors ligne ✓"
+msgstr "Saved offline ✓"
+
+msgid "Sections du cours"
+msgstr "Course sections"
+
+msgid "Aperçu"
+msgstr "Overview"
+
+msgid "Avis"
+msgstr "Reviews"
+
+msgid "Pages"
+msgstr "Pages"
+
+msgid "Votre lecture"
+msgstr "Your reading"
+
+msgid "terminé"
+msgstr "completed"
+
+msgid "Pas encore commencée"
+msgstr "Not started yet"
+
+msgid "Domaine"
+msgstr "Field"
+
+msgid "Reprendre la lecture"
+msgstr "Resume reading"
+
+msgid "Commencer la lecture"
+msgstr "Start reading"
+
+msgid "Prêt à vous tester ?"
+msgstr "Ready to test yourself?"
+
+msgid "Un niveau, un nouveau défi."
+msgstr "One level, a new challenge."
+
+msgid "Meilleur score"
+msgstr "Best score"
+
+msgid "Reprendre"
+msgstr "Resume"
+
+msgid "Refaire"
+msgstr "Retake"
+
+msgid "Commencer"
+msgstr "Start"
+
+msgid "Quiz bientôt disponible."
+msgstr "Quiz coming soon."
+
+msgid "Pas encore de déclic ?"
+msgstr "Still stuck?"
+
+msgid "L’assistant vous explique ce cours à partir de son contenu, sans quitter la page."
+msgstr "The assistant explains this course using its content, without leaving the page."
+
+msgid "Ouvrir l’assistant"
+msgstr "Open the assistant"
+
+msgid "Aucune description pour ce cours."
+msgstr "No description for this course."
+
+#, python-format
+msgid "Publié le %(date)s · %(author)s"
+msgstr "Published on %(date)s · %(author)s"
+
+#, python-format
+msgid "%(n)s question"
+msgid_plural "%(n)s questions"
+msgstr[0] "%(n)s question"
+msgstr[1] "%(n)s questions"
+
+msgid "Résumé téléchargeable"
+msgstr "Downloadable summary"
+
+msgid "Découvrir"
+msgstr "Discover"
+
+msgid "Découvrir le cours"
+msgstr "Discover the course"
+
+#, python-format
+msgid "%(n)s page"
+msgid_plural "%(n)s pages"
+msgstr[0] "%(n)s page"
+msgstr[1] "%(n)s pages"
+
+#, python-format
+msgid "%(n)s niveau de quiz"
+msgid_plural "%(n)s niveaux de quiz"
+msgstr[0] "%(n)s quiz level"
+msgstr[1] "%(n)s quiz levels"
+
+msgid "Langue"
+msgstr "Language"
+
+msgid "Mode sombre / clair"
+msgstr "Dark / light mode"
+
+msgid "Basculer le mode sombre"
+msgstr "Toggle dark mode"
+
+msgid "Notifications"
+msgstr "Notifications"
+
+msgid "Tout marquer comme lu"
+msgstr "Mark all as read"
+
+msgid "Aucune notification pour le moment."
+msgstr "No notifications yet."
+
+msgid "Voir toutes les notifications"
+msgstr "See all notifications"
+
+msgid "Mon profil"
+msgstr "My profile"
+
+msgid "Pagination"
+msgstr "Pagination"
+
+msgid "Page précédente"
+msgstr "Previous page"
+
+msgid "Page suivante"
+msgstr "Next page"
+
+#, python-format
+msgid "%(shown)s élément(s) affiché(s) sur %(total)s"
+msgstr "%(shown)s item(s) shown out of %(total)s"
+
+msgid "Afficher ou masquer le mot de passe"
+msgstr "Show or hide password"
+
+msgid "Votre espace"
+msgstr "Your space"
+
+msgid "Nouveaux cours, résultats, certifications et rappels de révision."
+msgstr "New courses, results, certifications and revision reminders."
+
+msgid "Gérer mes préférences"
+msgstr "Manage my preferences"
+
+msgid "envoyée par e-mail"
+msgstr "sent by email"
+
+msgid "Navigation principale"
+msgstr "Main navigation"
+
+msgid "Administration"
+msgstr "Administration"
+
+msgid "Vue d’ensemble"
+msgstr "Overview"
+
+msgid "Quiz et questions"
+msgstr "Quizzes and questions"
+
+msgid "Imports Excel"
+msgstr "Excel imports"
+
+msgid "Utilisateurs"
+msgstr "Users"
+
+msgid "Statistiques"
+msgstr "Statistics"
+
+msgid "Journal d’activités"
+msgstr "Activity log"
+
+msgid "Se déconnecter"
+msgstr "Log out"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Rechercher"
+msgstr "Search"
+
+msgid "Rechercher un cours, un utilisateur…"
+msgstr "Search for a course, a user…"
+
+msgid "Administration sécurisée"
+msgstr "Secure administration"
+
+msgid "Voir l’espace apprenant"
+msgstr "View the learner space"
+
+msgid "Navigation mobile"
+msgstr "Mobile navigation"
+
+msgid "Accueil"
+msgstr "Home"
+
+msgid "Imports"
+msgstr "Imports"
+
+msgid "Compte"
+msgstr "Account"
+
+msgid "Comment ça marche"
+msgstr "How it works"
+
+msgid "Assistant IA"
+msgstr "AI assistant"
+
+msgid "Mon espace"
+msgstr "My space"
+
+msgid "Se connecter"
+msgstr "Log in"
+
+msgid "Apprendre avec confiance."
+msgstr "Learn with confidence."
+
+msgid "Progresser à son rythme."
+msgstr "Progress at your own pace."
+
+msgid "Progression"
+msgstr "Progress"
+
+msgid "Certifications"
+msgstr "Certifications"
+
+msgid "Assistant pédagogique"
+msgstr "Learning assistant"
+
+msgid "Aide"
+msgstr "Help"
+
+msgid "Confidentialité"
+msgstr "Privacy"
+
+msgid "Conditions d’utilisation"
+msgstr "Terms of use"
+
+msgid "Votre espace apprenant"
+msgstr "Your learner space"
+
+msgid "Tableau de bord"
+msgstr "Dashboard"
+
+msgid "Mes cours"
+msgstr "My courses"
+
+msgid "IA"
+msgstr "AI"
+
+msgid "Un doute ? On est là."
+msgstr "Have a doubt? We’re here."
+
+msgid "Une explication, un exemple, un déclic."
+msgstr "An explanation, an example, a breakthrough."
+
+msgid "Parler à l’assistant"
+msgstr "Talk to the assistant"
+
+msgid "Rechercher un cours, une matière…"
+msgstr "Search for a course, a subject…"
+
+msgid "Assistant"
+msgstr "Assistant"
+
+msgid "Profil"
+msgstr "Profile"
+
+msgid "Apprendre sans rester seul"
+msgstr "Never learn alone"
+
+msgid "Votre prochain déclic commence ici."
+msgstr "Your next breakthrough starts here."
+
+msgid "Des cours pour apprendre. Des quiz pour progresser. Un assistant pour comprendre."
+msgstr "Courses to learn. Quizzes to progress. An assistant to understand."
+
+msgid "Un coup de pouce pour comprendre"
+msgstr "A helping hand to understand"
+
+msgid "Votre assistant pédagogique, ancré dans vos cours et corrections."
+msgstr "Your learning assistant, grounded in your courses and corrections."
+
+msgid "Nouvelle conversation"
+msgstr "New conversation"
+
+msgid "Vos conversations"
+msgstr "Your conversations"
+
+msgid "Aucune conversation pour le moment."
+msgstr "No conversations yet."
+
+msgid "Votre contexte"
+msgstr "Your context"
+
+msgid "Tous vos cours"
+msgstr "All your courses"
+
+msgid "Cours de référence"
+msgstr "Reference course"
+
+msgid "Tous les cours"
+msgstr "All courses"
+
+msgid "Dernier quiz :"
+msgstr "Last quiz:"
+
+msgid "Réponses basées sur le cours"
+msgstr "Answers based on the course"
+
+msgid "Supprimer cette conversation ?"
+msgstr "Delete this conversation?"
+
+msgid "Supprimer la conversation"
+msgstr "Delete conversation"
+
+msgid "Une erreur est survenue. Réessayez dans un instant."
+msgstr "Something went wrong. Please try again in a moment."
+
+msgid "Savoir+ · Assistant pédagogique"
+msgstr "Savoir+ · Learning assistant"
+
+msgid "Source"
+msgstr "Source"
+
+msgid "Source : cours et corrections"
+msgstr "Source: courses and corrections"
+
+msgid "Source : tous vos cours"
+msgstr "Source: all your courses"
+
+msgid "Fermer"
+msgstr "Close"
+
+msgid "Une question ? Un déclic."
+msgstr "A question? A breakthrough."
+
+msgid "Je réponds à partir des cours de la plateforme et de leurs corrections."
+msgstr "I answer using the platform’s courses and their corrections."
+
+msgid "Donne-moi un autre exemple."
+msgstr "Give me another example."
+
+msgid "Un autre exemple"
+msgstr "Another example"
+
+msgid "Résume ta réponse en 3 points."
+msgstr "Summarise your answer in 3 points."
+
+msgid "Résumer"
+msgstr "Summarise"
+
+msgid "Retour au cours"
+msgstr "Back to the course"
+
+msgid "Votre question"
+msgstr "Your question"
+
+msgid "Posez une question sur ce cours…"
+msgstr "Ask a question about this course…"
+
+msgid "Posez votre question…"
+msgstr "Ask your question…"
+
+msgid "Envoyer"
+msgstr "Send"
+
+msgid "Mode sans connexion à un modèle de langage : l’assistant cite les passages pertinents de vos cours."
+msgstr "Offline mode (no language model connected): the assistant quotes the relevant passages from your courses."
+
+msgid "Réponses générées automatiquement à partir des cours : vérifiez-les dans la source citée."
+msgstr "Answers are generated automatically from the courses: check them against the cited source."
+
+#, python-format
+msgid "Je réponds à partir du cours « %(title)s » et de ses corrections."
+msgstr "I answer using the course “%(title)s” and its corrections."
+
+#, python-format
+msgid "%(n)s question restante aujourd’hui"
+msgid_plural "%(n)s questions restantes aujourd’hui"
+msgstr[0] "%(n)s question left today"
+msgstr[1] "%(n)s questions left today"
+
+msgid "Espace administrateur"
+msgstr "Administrator space"
+
+msgid "Publications, imports, comptes et connexions administrateur : l’historique de la plateforme."
+msgstr "Publications, imports, accounts and administrator logins: the platform’s history."
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Toutes les activités"
+msgstr "All activities"
+
+msgid "Confirmer la suppression"
+msgstr "Confirm deletion"
+
+msgid "Cette action est définitive."
+msgstr "This action cannot be undone."
+
+msgid "Annuler"
+msgstr "Cancel"
+
+#, python-format
+msgid "Supprimer %(label)s ?"
+msgstr "Delete %(label)s?"
+
+#, python-format
+msgid "%(n)s question supprimée"
+msgid_plural "%(n)s questions supprimées"
+msgstr[0] "%(n)s question deleted"
+msgstr[1] "%(n)s questions deleted"
+
+#, python-format
+msgid "%(n)s tentative perdue"
+msgid_plural "%(n)s tentatives perdues"
+msgstr[0] "%(n)s attempt lost"
+msgstr[1] "%(n)s attempts lost"
+
+msgid "Modifier un cours"
+msgstr "Edit a course"
+
+msgid "Ajouter un cours"
+msgstr "Add a course"
+
+msgid "Nouveau cours"
+msgstr "New course"
+
+msgid "Fichier actuel conservé"
+msgstr "Current file kept"
+
+msgid "Aucun fichier sélectionné"
+msgstr "No file selected"
+
+msgid "Glissez le PDF ou cliquez"
+msgstr "Drop the PDF or click"
+
+msgid "Voir le PDF actuel"
+msgstr "View current PDF"
+
+msgid "Résumé présent"
+msgstr "Summary present"
+
+msgid "Facultatif"
+msgstr "Optional"
+
+msgid "Enregistrer le cours"
+msgstr "Save course"
+
+msgid "Détails du cours"
+msgstr "Course details"
+
+msgid "Statut"
+msgstr "Status"
+
+msgid "Créé par"
+msgstr "Created by"
+
+msgid "Mis à jour"
+msgstr "Updated"
+
+msgid "Quiz liés"
+msgstr "Linked quizzes"
+
+msgid "Lecteurs"
+msgstr "Readers"
+
+msgid "Tentatives"
+msgstr "Attempts"
+
+msgid "Gérer les quiz"
+msgstr "Manage quizzes"
+
+msgid "Importer des questions"
+msgstr "Import questions"
+
+msgid "Avant de publier"
+msgstr "Before publishing"
+
+msgid "Seuls les cours publiés sont visibles et téléchargeables par les apprenants."
+msgstr "Only published courses are visible and downloadable by learners."
+
+msgid "Un cours enregistré en brouillon peut être complété avant publication."
+msgstr "A course saved as a draft can be completed before publication."
+
+msgid "À la première publication, les apprenants qui l’ont choisi sont prévenus (cloche et e-mail)."
+msgstr "On first publication, learners who opted in are notified (bell and email)."
+
+msgid "Archiver ou supprimer ce cours"
+msgstr "Archive or delete this course"
+
+#, python-format
+msgid "%(n)s champ à corriger. Votre saisie est conservée."
+msgid_plural "%(n)s champs à corriger. Votre saisie est conservée."
+msgstr[0] "%(n)s field to fix. Your input has been kept."
+msgstr[1] "%(n)s fields to fix. Your input has been kept."
+
+msgid "Gestion pédagogique"
+msgstr "Course management"
+
+msgid "Glissez une image ici ou cliquez pour choisir"
+msgstr "Drop an image here or click to choose"
+
+msgid "Enregistrer"
+msgstr "Save"
+
+msgid "Cet élément est vide et peut être supprimé."
+msgstr "This item is empty and can be deleted."
+
+msgid "Supprimer définitivement cet élément ?"
+msgstr "Permanently delete this item?"
+
+msgid "Vignette actuelle"
+msgstr "Current thumbnail"
+
+#, python-format
+msgid "Cet élément contient encore %(n)s élément : videz-le avant de le supprimer."
+msgid_plural "Cet élément contient encore %(n)s éléments : videz-le avant de le supprimer."
+msgstr[0] "This item still contains %(n)s item: empty it before deleting it."
+msgstr[1] "This item still contains %(n)s items: empty it before deleting it."
+
+msgid "Pilotez les contenus et accompagnez la réussite des apprenants."
+msgstr "Manage content and support learners’ success."
+
+msgid "Apprenants"
+msgstr "Learners"
+
+msgid "Quiz"
+msgstr "Quizzes"
+
+msgid "L’apprentissage en mouvement"
+msgstr "Learning in motion"
+
+msgid "Quiz passés par semaine"
+msgstr "Quizzes taken per week"
+
+msgid "Brouillons à finaliser"
+msgstr "Drafts to finish"
+
+msgid "Modifier"
+msgstr "Edit"
+
+msgid "Aucun brouillon."
+msgstr "No drafts."
+
+msgid "Dernières activités"
+msgstr "Latest activity"
+
+msgid "Tout le journal"
+msgstr "Full log"
+
+#, python-format
+msgid "+%(n)s ce mois"
+msgstr "+%(n)s this month"
+
+#, python-format
+msgid "%(n)s brouillon"
+msgid_plural "%(n)s brouillons"
+msgstr[0] "%(n)s draft"
+msgstr[1] "%(n)s drafts"
+
+#, python-format
+msgid "Dans %(n)s domaine"
+msgid_plural "Dans %(n)s domaines"
+msgstr[0] "In %(n)s field"
+msgstr[1] "In %(n)s fields"
+
+#, python-format
+msgid "%(n)s sur 7 semaines"
+msgstr "%(n)s over 7 weeks"
+
+msgid "Aucune activité enregistrée pour le moment."
+msgstr "No activity recorded yet."
+
+msgid "Aucun cours."
+msgstr "No courses."
+
+msgid "Voir"
+msgstr "View"
+
+msgid "Aucun utilisateur."
+msgstr "No users."
+
+msgid "Branche"
+msgstr "Branch"
+
+msgid "Matière"
+msgstr "Subject"
+
+msgid "Ajouter"
+msgstr "Add"
+
+msgid "Aucune branche."
+msgstr "No branches."
+
+msgid "Domaines"
+msgstr "Fields"
+
+msgid "Aucun domaine dans cette branche."
+msgstr "No fields in this branch."
+
+msgid "Aucune matière dans ce domaine."
+msgstr "No subjects in this field."
+
+msgid "L’archivage masque le cours sans rien effacer : c’est l’option conseillée si des apprenants l’ont déjà suivi."
+msgstr "Archiving hides the course without deleting anything: recommended if learners have already taken it."
+
+msgid "Archiver"
+msgstr "Archive"
+
+#, python-format
+msgid "Cours · %(name)s"
+msgstr "Courses · %(name)s"
+
+#, python-format
+msgid "Supprimer « %(title)s » ?"
+msgstr "Delete “%(title)s”?"
+
+#, python-format
+msgid "%(n)s quiz supprimé"
+msgid_plural "%(n)s quiz supprimés"
+msgstr[0] "%(n)s quiz deleted"
+msgstr[1] "%(n)s quizzes deleted"
+
+#, python-format
+msgid "%(n)s tentative perdue (%(l)s apprenant(s))"
+msgid_plural "%(n)s tentatives perdues (%(l)s apprenant(s))"
+msgstr[0] "%(n)s attempt lost (%(l)s learner(s))"
+msgstr[1] "%(n)s attempts lost (%(l)s learner(s))"
+
+msgid "Importer Excel"
+msgstr "Import Excel"
+
+msgid "Supprimer le quiz"
+msgstr "Delete quiz"
+
+msgid "Énoncé"
+msgstr "Question"
+
+msgid "Choix"
+msgstr "Choices"
+
+msgid "Points"
+msgstr "Points"
+
+msgid "Sans explication"
+msgstr "No explanation"
+
+msgid "Supprimer cette question ?"
+msgstr "Delete this question?"
+
+msgid "Aucune question : ajoutez-en ci-dessous ou importez un fichier Excel."
+msgstr "No questions: add some below or import an Excel file."
+
+msgid "Modifier une question"
+msgstr "Edit a question"
+
+msgid "Ajouter une question"
+msgstr "Add a question"
+
+msgid "Nouvelle question"
+msgstr "New question"
+
+msgid "Choix de réponse"
+msgstr "Answer choices"
+
+msgid "Sélectionnez l’unique bonne réponse"
+msgstr "Select the single correct answer"
+
+msgid "Enregistrer la question"
+msgstr "Save question"
+
+msgid "Enregistrer et ajouter une autre"
+msgstr "Save and add another"
+
+msgid "Réglages du quiz"
+msgstr "Quiz settings"
+
+msgid "Questions utiles, quiz fiables."
+msgstr "Useful questions, reliable quizzes."
+
+msgid "Au moins deux choix"
+msgstr "At least two choices"
+
+msgid "Une seule réponse correcte"
+msgstr "A single correct answer"
+
+msgid "Une explication par question (conseillé)"
+msgstr "One explanation per question (recommended)"
+
+msgid "Un seul quiz par niveau et par cours"
+msgstr "One quiz per level and per course"
+
+#, python-format
+msgid "Choix %(value)s correct"
+msgstr "Choice %(value)s correct"
+
+#, python-format
+msgid "%(n)s tentative soumise."
+msgid_plural "%(n)s tentatives soumises."
+msgstr[0] "%(n)s submitted attempt."
+msgstr[1] "%(n)s submitted attempts."
+
+msgid "Inviter un utilisateur"
+msgstr "Invite a user"
+
+msgid "La personne reçoit un e-mail avec un lien d’activation valable 3 jours pour choisir son mot de passe."
+msgstr "The person receives an email with an activation link, valid for 3 days, to choose their password."
+
+msgid "Envoyer l’invitation"
+msgstr "Send invitation"
+
+msgid "Statistiques de la plateforme"
+msgstr "Platform statistics"
+
+msgid "Des indicateurs pour mieux accompagner les apprentissages."
+msgstr "Indicators to better support learning."
+
+msgid "Exporter"
+msgstr "Export"
+
+msgid "Résultats des quiz (Excel)"
+msgstr "Quiz results (Excel)"
+
+msgid "Résultats des quiz (CSV)"
+msgstr "Quiz results (CSV)"
+
+msgid "Suivi des apprenants (Excel)"
+msgstr "Learner tracking (Excel)"
+
+msgid "Suivi des apprenants (CSV)"
+msgstr "Learner tracking (CSV)"
+
+msgid "Taux de réussite"
+msgstr "Pass rate"
+
+msgid "Score moyen"
+msgstr "Average score"
+
+msgid "points ce mois"
+msgstr "points this month"
+
+msgid "Tous quiz confondus"
+msgstr "All quizzes combined"
+
+msgid "Apprenants actifs"
+msgstr "Active learners"
+
+msgid "Délivrées par domaine"
+msgstr "Issued per field"
+
+msgid "Évolution du score moyen"
+msgstr "Average score over time"
+
+msgid "7 dernières semaines"
+msgstr "Last 7 weeks"
+
+msgid "Pas encore de tentative."
+msgstr "No attempts yet."
+
+msgid "Score moyen par niveau"
+msgstr "Average score by level"
+
+msgid "Suivi des apprenants"
+msgstr "Learner tracking"
+
+msgid "Apprenant"
+msgstr "Learner"
+
+msgid "Aucun apprenant."
+msgstr "No learners."
+
+msgid "Quiz les plus difficiles"
+msgstr "Hardest quizzes"
+
+msgid "Pas encore de données."
+msgstr "No data yet."
+
+#, python-format
+msgid "Sur %(n)s tentative"
+msgid_plural "Sur %(n)s tentatives"
+msgstr[0] "Out of %(n)s attempt"
+msgstr[1] "Out of %(n)s attempts"
+
+#, python-format
+msgid "Sur %(n)s inscrits · 30 derniers jours"
+msgstr "Out of %(n)s registered · last 30 days"
+
+#, python-format
+msgid "%(n)s tentative"
+msgid_plural "%(n)s tentatives"
+msgstr[0] "%(n)s attempt"
+msgstr[1] "%(n)s attempts"
+
+msgid "Importer une banque de questions"
+msgstr "Import a question bank"
+
+msgid "Nouvel import"
+msgstr "New import"
+
+msgid "1. Choisir votre banque"
+msgstr "1. Choose your bank"
+
+msgid "Glissez un fichier .xlsx ici"
+msgstr "Drop an .xlsx file here"
+
+msgid "ou cliquez pour le choisir · 5 Mo maximum"
+msgstr "or click to choose it · 5 MB max"
+
+msgid "Lancer l’import"
+msgstr "Run import"
+
+msgid "Format .xlsx · le quiz est créé s’il n’existe pas (en brouillon)"
+msgstr ".xlsx format · the quiz is created if it does not exist (as a draft)"
+
+msgid "2. Résultat de l’import"
+msgstr "2. Import result"
+
+msgid "Ligne"
+msgstr "Row"
+
+msgid "Motif"
+msgstr "Reason"
+
+msgid "Corrigez les lignes rejetées puis relancez l’import."
+msgstr "Fix the rejected rows and run the import again."
+
+msgid "Télécharger le rapport"
+msgstr "Download report"
+
+msgid "Voir le quiz"
+msgstr "View quiz"
+
+msgid "Le résultat (lignes importées et rejetées, avec leur motif) s’affiche ici après l’import."
+msgstr "The result (imported and rejected rows, with the reason) appears here after the import."
+
+msgid "Format attendu"
+msgstr "Expected format"
+
+msgid "Texte de la question"
+msgstr "Question text"
+
+msgid "Libellés des choix (2 minimum)"
+msgstr "Choice labels (2 minimum)"
+
+msgid "Numéro du choix correct"
+msgstr "Number of the correct choice"
+
+msgid "Texte de correction"
+msgstr "Correction text"
+
+msgid "Valeur de la question"
+msgstr "Question value"
+
+msgid "Télécharger le modèle .xlsx"
+msgstr "Download the .xlsx template"
+
+msgid "Historique des imports"
+msgstr "Import history"
+
+msgid "Fichier"
+msgstr "File"
+
+msgid "Importé par"
+msgstr "Imported by"
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Importées"
+msgstr "Imported"
+
+msgid "Rejetées"
+msgstr "Rejected"
+
+msgid "Rapport"
+msgstr "Report"
+
+msgid "Aucun import pour le moment."
+msgstr "No imports yet."
+
+#, python-format
+msgid "%(n)s ligne importée"
+msgid_plural "%(n)s lignes importées"
+msgstr[0] "%(n)s row imported"
+msgstr[1] "%(n)s rows imported"
+
+#, python-format
+msgid "%(n)s ligne rejetée"
+msgid_plural "%(n)s lignes rejetées"
+msgstr[0] "%(n)s row rejected"
+msgstr[1] "%(n)s rows rejected"
+
+#, python-format
+msgid "Ligne %(line)s"
+msgstr "Row %(line)s"
+
+msgid "Supprimer un cours"
+msgstr "Delete a course"
+
+msgid "Archiver ou supprimer"
+msgstr "Archive or delete"
+
+msgid "Supprimer définitivement"
+msgstr "Delete permanently"
+
+msgid "Créez des évaluations utiles, à chaque niveau."
+msgstr "Create useful assessments at every level."
+
+msgid "Évaluations du catalogue"
+msgstr "Catalogue assessments"
+
+msgid "Cours ou matière…"
+msgstr "Course or subject…"
+
+msgid "Rechercher un quiz"
+msgstr "Search for a quiz"
+
+msgid "Niveau"
+msgstr "Level"
+
+msgid "Questions"
+msgstr "Questions"
+
+msgid "Gérer"
+msgstr "Manage"
+
+msgid "Aucun quiz."
+msgstr "No quizzes."
+
+msgid "Créer un quiz"
+msgstr "Create a quiz"
+
+msgid "Créer le quiz"
+msgstr "Create quiz"
+
+msgid "Modifier le compte"
+msgstr "Edit account"
+
+msgid "Les résultats de l’apprenant sont conservés."
+msgstr "The learner’s results are kept."
+
+msgid "Titre du cours…"
+msgstr "Course title…"
+
+msgid "Titre du cours"
+msgstr "Course title"
+
+msgid "Toutes les matières"
+msgstr "All subjects"
+
+msgid "Publiés et brouillons"
+msgstr "Published and drafts"
+
+msgid "Filtrer"
+msgstr "Filter"
+
+msgid "Auteur"
+msgstr "Author"
+
+msgid "Mise à jour"
+msgstr "Last update"
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "Restaurer"
+msgstr "Restore"
+
+msgid "Gestion des utilisateurs"
+msgstr "User management"
+
+msgid "Gérez les accès et retrouvez le parcours de chaque apprenant."
+msgstr "Manage access and follow each learner’s journey."
+
+msgid "Inviter"
+msgstr "Invite"
+
+msgid "Rechercher un nom ou un e-mail…"
+msgstr "Search for a name or an email…"
+
+msgid "Nom ou e-mail"
+msgstr "Name or email"
+
+msgid "Rôle"
+msgstr "Role"
+
+msgid "Tous les rôles"
+msgstr "All roles"
+
+msgid "Tous les statuts"
+msgstr "All statuses"
+
+msgid "Actif"
+msgstr "Active"
+
+msgid "Désactivé"
+msgstr "Deactivated"
+
+msgid "Invitation en attente"
+msgstr "Invitation pending"
+
+msgid "Nom / e-mail"
+msgstr "Name / email"
+
+msgid "Activité"
+msgstr "Activity"
+
+msgid "Invité"
+msgstr "Invited"
+
+msgid "Aucun compte ne correspond."
+msgstr "No matching account."
+
+msgid "Inscrit le"
+msgstr "Registered on"
+
+msgid "Dernière connexion"
+msgstr "Last login"
+
+msgid "Cours tentés"
+msgstr "Courses attempted"
+
+msgid "Cours ouverts"
+msgstr "Courses opened"
+
+msgid "Conditions acceptées"
+msgstr "Terms accepted"
+
+msgid "Renvoyer l’invitation"
+msgstr "Resend invitation"
+
+msgid "Désactiver ce compte ? La personne ne pourra plus se connecter. Ses résultats seront conservés."
+msgstr "Deactivate this account? The person will no longer be able to log in. Their results will be kept."
+
+msgid "Désactiver ce compte"
+msgstr "Deactivate this account"
+
+msgid "Réactiver ce compte"
+msgstr "Reactivate this account"
+
+msgid "Ses résultats seront conservés."
+msgstr "Their results will be kept."
+
+msgid "C’est votre compte : modifiez-le depuis « Mon profil »."
+msgstr "This is your account: edit it from “My profile”."
+
+msgid "Un espace qui vous ressemble, un apprentissage qui vous correspond."
+msgstr "A space that reflects you, learning that suits you."
+
+msgid "Sections du profil"
+msgstr "Profile sections"
+
+msgid "Informations"
+msgstr "Information"
+
+msgid "Paramètres du compte"
+msgstr "Account settings"
+
+msgid "Choisissez ce que vous recevez sous la cloche et par e-mail (nouveaux cours, certifications et rappels)."
+msgstr "Choose what you receive under the bell and by email (new courses, certifications and reminders)."
+
+msgid "Changer le mot de passe"
+msgstr "Change password"
+
+msgid "Modifier le mot de passe"
+msgstr "Change password"
+
+msgid "Langue de l’interface"
+msgstr "Interface language"
+
+msgid "Apparence"
+msgstr "Appearance"
+
+msgid "Le mode sombre est mémorisé sur cet appareil."
+msgstr "Dark mode is remembered on this device."
+
+msgid "Basculer clair / sombre"
+msgstr "Switch light / dark"
+
+msgid "Session"
+msgstr "Session"
+
+msgid "Changer la photo"
+msgstr "Change photo"
+
+msgid "Mot de passe oublié"
+msgstr "Forgotten password"
+
+msgid "Retour à la connexion"
+msgstr "Back to login"
+
+msgid "Mot de passe oublié ?"
+msgstr "Forgot your password?"
+
+msgid "Indiquez votre adresse e-mail : nous vous enverrons un lien pour choisir un nouveau mot de passe."
+msgstr "Enter your email address: we will send you a link to choose a new password."
+
+msgid "Envoyer le lien"
+msgstr "Send link"
+
+msgid "Activer mon compte"
+msgstr "Activate my account"
+
+msgid "J’accepte les"
+msgstr "I accept the"
+
+msgid "conditions d’utilisation"
+msgstr "terms of use"
+
+msgid "Invitation expirée"
+msgstr "Invitation expired"
+
+msgid "Ce lien d’activation n’est plus valide. Demandez une nouvelle invitation à un administrateur."
+msgstr "This activation link is no longer valid. Ask an administrator for a new invitation."
+
+#, python-format
+msgid "Bienvenue, %(name)s !"
+msgstr "Welcome, %(name)s!"
+
+#, python-format
+msgid "Choisissez le mot de passe de votre compte %(email)s."
+msgstr "Choose the password for your account %(email)s."
+
+msgid "Connexion administrateur"
+msgstr "Administrator login"
+
+msgid "Connexion"
+msgstr "Log in"
+
+msgid "Les bons outils pour transmettre le savoir."
+msgstr "The right tools to pass on knowledge."
+
+msgid "Cours, quiz, utilisateurs : pilotez votre plateforme depuis un espace dédié."
+msgstr "Courses, quizzes, users: run your platform from a dedicated space."
+
+msgid "Espace réservé aux administrateurs"
+msgstr "Area reserved for administrators"
+
+msgid "Pas encore de compte ?"
+msgstr "No account yet?"
+
+msgid "S’inscrire"
+msgstr "Sign up"
+
+msgid "Heureux de vous revoir."
+msgstr "Good to see you again."
+
+msgid "Gérez les cours, les quiz et les comptes."
+msgstr "Manage courses, quizzes and accounts."
+
+msgid "Retrouvez vos cours et vos progrès."
+msgstr "Find your courses and your progress."
+
+msgid "Accès sécurisé · Rôle administrateur requis"
+msgstr "Secure access · Administrator role required"
+
+msgid "Connexion apprenant"
+msgstr "Learner login"
+
+msgid "Vos données restent privées et sécurisées."
+msgstr "Your data stays private and secure."
+
+msgid "Accès administrateur"
+msgstr "Administrator access"
+
+msgid "Nouveau mot de passe"
+msgstr "New password"
+
+msgid "Choisissez un nouveau mot de passe"
+msgstr "Choose a new password"
+
+msgid "Lien expiré"
+msgstr "Link expired"
+
+msgid "Ce lien n’est plus valide : il a déjà été utilisé ou a expiré."
+msgstr "This link is no longer valid: it has already been used or has expired."
+
+msgid "Demander un nouveau lien"
+msgstr "Request a new link"
+
+msgid "Déjà un compte ?"
+msgstr "Already have an account?"
+
+msgid "Créer mon compte"
+msgstr "Create my account"
+
+msgid "Votre parcours d’apprentissage commence ici."
+msgstr "Your learning journey starts here."
+
+msgid "Le rôle apprenant est attribué par défaut."
+msgstr "The learner role is assigned by default."
+
+msgid "E-mail envoyé"
+msgstr "Email sent"
+
+msgid "Vérifiez votre boîte mail"
+msgstr "Check your inbox"
+
+msgid "Si un compte correspond à cette adresse, un lien de réinitialisation vient d’être envoyé. Il est valable 3 jours."
+msgstr "If an account matches this address, a reset link has just been sent. It is valid for 3 days."
+
+msgid "Rien reçu ? Vérifiez les courriers indésirables ou contactez un administrateur."
+msgstr "Nothing received? Check your spam folder or contact an administrator."
+
+msgid "Mot de passe modifié"
+msgstr "Password changed"
+
+msgid "C’est fait !"
+msgstr "Done!"
+
+msgid "Votre mot de passe a été modifié. Vous pouvez vous connecter."
+msgstr "Your password has been changed. You can now log in."
+
+msgid "Vérification d’un certificat"
+msgstr "Certificate verification"
+
+msgid "Vérification"
+msgstr "Verification"
+
+msgid "Ce certificat est authentique."
+msgstr "This certificate is authentic."
+
+msgid "Titulaire"
+msgstr "Holder"
+
+msgid "Moyenne"
+msgstr "Average"
+
+msgid "Délivré le"
+msgstr "Issued on"
+
+msgid "Code"
+msgstr "Code"
+
+#, python-format
+msgid "Aucun certificat ne correspond au code « %(code)s »."
+msgstr "No certificate matches the code “%(code)s”."
+
+msgid "Évolution du score moyen sur 7 semaines"
+msgstr "Average score over the last 7 weeks"
+
+msgid "Chaque notion comprise est une nouvelle porte qui s’ouvre."
+msgstr "Every concept you understand opens a new door."
+
+msgid "Progression globale"
+msgstr "Overall progress"
+
+msgid "Aucun quiz pour l’instant"
+msgstr "No quizzes yet"
+
+msgid "Cours consultés"
+msgstr "Courses viewed"
+
+msgid "Quiz effectués"
+msgstr "Quizzes taken"
+
+msgid "Lancez votre premier quiz"
+msgstr "Take your first quiz"
+
+msgid "Certification"
+msgstr "Certification"
+
+msgid "À portée de main"
+msgstr "Within reach"
+
+msgid "Votre prochain petit pas"
+msgstr "Your next small step"
+
+msgid "Les bases d’aujourd’hui,"
+msgstr "Today’s basics,"
+
+msgid "les possibilités de demain."
+msgstr "tomorrow’s possibilities."
+
+msgid "Continuer le cours"
+msgstr "Continue the course"
+
+msgid "Votre parcours commence ici."
+msgstr "Your journey starts here."
+
+msgid "Choisissez un premier cours dans le catalogue."
+msgstr "Choose a first course in the catalogue."
+
+msgid "Explorer les cours"
+msgstr "Explore courses"
+
+msgid "Continuez à explorer"
+msgstr "Keep exploring"
+
+msgid "Tout le catalogue"
+msgstr "Full catalogue"
+
+msgid "Votre assistant IA"
+msgstr "Your AI assistant"
+
+msgid "Comprendre,"
+msgstr "Understand,"
+
+msgid "pas seulement retenir."
+msgstr "not just memorise."
+
+msgid "Une notion difficile ? Une erreur de quiz ? Obtenez une explication fondée sur le cours."
+msgstr "A tricky concept? A quiz mistake? Get an explanation based on the course."
+
+msgid "Poser une question"
+msgstr "Ask a question"
+
+#, python-format
+msgid "Bonjour, %(name)s !"
+msgstr "Hello, %(name)s!"
+
+#, python-format
+msgid "Sur %(n)s cours tenté"
+msgid_plural "Sur %(n)s cours tentés"
+msgstr[0] "Out of %(n)s course attempted"
+msgstr[1] "Out of %(n)s courses attempted"
+
+#, python-format
+msgid "%(n)s validé en %(subject)s"
+msgid_plural "%(n)s validés en %(subject)s"
+msgstr[0] "%(n)s passed in %(subject)s"
+msgstr[1] "%(n)s passed in %(subject)s"
+
+#, python-format
+msgid "%(n)s cours validé"
+msgid_plural "%(n)s cours validés"
+msgstr[0] "%(n)s course passed"
+msgstr[1] "%(n)s courses passed"
+
+#, python-format
+msgid "%(avg)s de score moyen"
+msgstr "%(avg)s average score"
+
+msgid "Ma progression"
+msgstr "My progress"
+
+msgid "Vos efforts prennent forme. Découvrez le chemin parcouru."
+msgstr "Your efforts are taking shape. See how far you’ve come."
+
+msgid "Certification obtenue"
+msgstr "Certification earned"
+
+msgid "Obtenue"
+msgstr "Earned"
+
+msgid "Vos progrès, semaine après semaine"
+msgstr "Your progress, week after week"
+
+msgid "Score moyen de vos quiz sur les 7 dernières semaines"
+msgstr "Average score of your quizzes over the last 7 weeks"
+
+msgid "pts depuis S1"
+msgstr "pts since W1"
+
+msgid "Passez un premier quiz pour voir votre courbe."
+msgstr "Take a first quiz to see your curve."
+
+msgid "Vers la certification"
+msgstr "Towards certification"
+
+msgid "Le trait marque le seuil de certification"
+msgstr "The line marks the certification threshold"
+
+msgid "Aucun domaine commencé."
+msgstr "No field started."
+
+msgid "Historique et détail par cours"
+msgstr "History and details by course"
+
+msgid "Dernière tentative"
+msgstr "Last attempt"
+
+msgid "Aucune tentative pour le moment."
+msgstr "No attempts yet."
+
+#, python-format
+msgid "%(avg)s de moyenne"
+msgstr "%(avg)s average"
+
+#, python-format
+msgid "%(n)s cours à tenter"
+msgid_plural "%(n)s cours à tenter"
+msgstr[0] "%(n)s course to attempt"
+msgstr[1] "%(n)s courses to attempt"
+
+#, python-format
+msgid "Seuil de certification : %(t)s %% de moyenne sur les cours du domaine."
+msgstr "Certification threshold: %(t)s %% average across the field’s courses."
+
+msgid "Retrouvez vos apprentissages et reprenez là où vous en étiez."
+msgstr "Find your learning and pick up where you left off."
+
+msgid "Filtrer mes cours"
+msgstr "Filter my courses"
+
+msgid "En cours"
+msgstr "In progress"
+
+msgid "Terminés"
+msgstr "Completed"
+
+msgid "Tous mes cours"
+msgstr "All my courses"
+
+msgid "Terminé"
+msgstr "Completed"
+
+msgid "Relire le cours"
+msgstr "Read again"
+
+msgid "Reprendre le cours"
+msgstr "Resume the course"
+
+msgid "Aucun cours terminé pour l’instant : un cours est terminé quand toutes ses pages ont été lues."
+msgstr "No completed courses yet: a course is completed when all its pages have been read."
+
+msgid "Vous n’avez pas encore commencé de cours."
+msgstr "You haven’t started any course yet."
+
+msgid "Explorer le catalogue"
+msgstr "Explore the catalogue"
+
+msgid "Mes certifications"
+msgstr "My certifications"
+
+msgid "Vos compétences méritent d’être reconnues."
+msgstr "Your skills deserve recognition."
+
+msgid "CODE DE VÉRIFICATION"
+msgstr "VERIFICATION CODE"
+
+msgid "Certificat de réussite"
+msgstr "Certificate of achievement"
+
+msgid "a validé avec succès le domaine"
+msgstr "has successfully completed the field"
+
+msgid "Scannez pour vérifier"
+msgstr "Scan to verify"
+
+msgid "L’équipe Savoir+"
+msgstr "The Savoir+ team"
+
+msgid "Télécharger la certification PDF"
+msgstr "Download the PDF certificate"
+
+msgid "Consulter"
+msgstr "View"
+
+msgid "Ajouter à LinkedIn"
+msgstr "Add to LinkedIn"
+
+msgid "Lien de vérification public"
+msgstr "Public verification link"
+
+msgid "Pas encore de certification : validez tous les cours d’un domaine pour l’obtenir."
+msgstr "No certification yet: pass all the courses of a field to earn one."
+
+msgid "Vers vos prochaines certifications"
+msgstr "Towards your next certifications"
+
+msgid "Non commencé"
+msgstr "Not started"
+
+msgid "Tous les cours sont tentés : améliorez vos scores pour atteindre le seuil."
+msgstr "All courses have been attempted: improve your scores to reach the threshold."
+
+msgid "Voir les cours restants"
+msgstr "See remaining courses"
+
+msgid "Commencez par votre premier quiz."
+msgstr "Start with your first quiz."
+
+msgid "Découvrir les cours"
+msgstr "Discover the courses"
+
+#, python-format
+msgid "%(n)s certification obtenue"
+msgid_plural "%(n)s certifications obtenues"
+msgstr[0] "%(n)s certification earned"
+msgstr[1] "%(n)s certifications earned"
+
+#, python-format
+msgid "Moyenne obtenue : %(avg)s · Délivré le %(date)s"
+msgstr "Average: %(avg)s · Issued on %(date)s"
+
+#, python-format
+msgid "sur %(t)s requis"
+msgstr "out of %(t)s required"
+
+#, python-format
+msgid "%(n)s cours reste à tenter."
+msgid_plural "%(n)s cours restent à tenter."
+msgstr[0] "%(n)s course left to attempt."
+msgstr[1] "%(n)s courses left to attempt."
+
+msgid "Résultat et correction"
+msgstr "Result and correction"
+
+msgid "Révision des erreurs"
+msgstr "Mistake review"
+
+msgid "Voir mon certificat"
+msgstr "See my certificate"
+
+msgid "Révision d’entraînement : ce résultat n’est pas compté dans votre progression."
+msgstr "Practice review: this result does not count towards your progress."
+
+msgid "Votre résultat"
+msgstr "Your result"
+
+msgid "Révision"
+msgstr "Review"
+
+msgid "Bonnes réponses"
+msgstr "Correct answers"
+
+msgid "Mauvaises réponses"
+msgstr "Wrong answers"
+
+msgid "Sans réponse"
+msgstr "Unanswered"
+
+msgid "Refaire uniquement mes erreurs"
+msgstr "Retry only my mistakes"
+
+msgid "Refaire ce quiz"
+msgstr "Retake this quiz"
+
+msgid "Comprendre vos réponses"
+msgstr "Understand your answers"
+
+msgid "Correct"
+msgstr "Correct"
+
+msgid "Incorrect"
+msgstr "Incorrect"
+
+msgid "Votre réponse :"
+msgstr "Your answer:"
+
+msgid "Vous n’avez pas répondu."
+msgstr "You did not answer."
+
+msgid "Bonne réponse :"
+msgstr "Correct answer:"
+
+msgid "Aucune question."
+msgstr "No questions."
+
+msgid "Masquer les autres questions"
+msgstr "Hide the other questions"
+
+#, python-format
+msgid "Quiz %(level)s"
+msgstr "%(level)s quiz"
+
+#, python-format
+msgid "Félicitations : vous obtenez la certification « %(domain)s » !"
+msgstr "Congratulations: you have earned the “%(domain)s” certification!"
+
+#, python-format
+msgid "Niveau %(level)s"
+msgstr "Level %(level)s"
+
+#, python-format
+msgid "Passer au niveau %(level)s"
+msgstr "Move up to %(level)s level"
+
+#, python-format
+msgid "Soumis le %(date)s à %(time)s"
+msgstr "Submitted on %(date)s at %(time)s"
+
+#, python-format
+msgid "Question %(n)s"
+msgstr "Question %(n)s"
+
+#, python-format
+msgid "Afficher l’autre question"
+msgid_plural "Afficher les %(n)s autres questions"
+msgstr[0] "Show the other question"
+msgstr[1] "Show the %(n)s other questions"
+
+msgid "Révision de mes erreurs"
+msgstr "Reviewing my mistakes"
+
+msgid "Temps restant"
+msgstr "Time left"
+
+msgid "réponses enregistrées"
+msgstr "answers saved"
+
+msgid "Question précédente"
+msgstr "Previous question"
+
+msgid "Réponse enregistrée"
+msgstr "Answer saved"
+
+msgid "Question suivante"
+msgstr "Next question"
+
+msgid "Terminer votre quiz ? %n question(s) sont encore sans réponse : elles compteront pour zéro."
+msgstr "Finish your quiz? %n question(s) are still unanswered: they will count as zero."
+
+msgid "Terminer et soumettre votre quiz ?"
+msgstr "Finish and submit your quiz?"
+
+msgid "Terminer"
+msgstr "Finish"
+
+msgid "Effacer ma réponse"
+msgstr "Clear my answer"
+
+msgid "Votre parcours"
+msgstr "Your progress"
+
+msgid "Vert : répondu · Orange : actuelle · Gris : sans réponse"
+msgstr "Green: answered · Orange: current · Grey: unanswered"
+
+msgid "question(s) restent sans réponse"
+msgstr "question(s) still unanswered"
+
+msgid "Terminer et soumettre"
+msgstr "Finish and submit"
+
+msgid "Une confirmation précède la soumission. Les questions sans réponse comptent pour zéro."
+msgstr "You will be asked to confirm before submitting. Unanswered questions count as zero."
+
+#, python-format
+msgid "Quiz · Niveau %(level)s"
+msgstr "Quiz · %(level)s level"
+
+#, python-format
+msgid "Question %(i)s / %(n)s"
+msgstr "Question %(i)s / %(n)s"
+
+#, python-format
+msgid "%(p)s point"
+msgid_plural "%(p)s points"
+msgstr[0] "%(p)s point"
+msgstr[1] "%(p)s points"
+
+msgid "Apprendre avec confiance"
+msgstr "Learn with confidence"
+
+msgid "Votre avenir commence par un déclic"
+msgstr "Your future starts with a breakthrough"
+
+msgid "Un peu de savoir."
+msgstr "A little knowledge."
+
+msgid "Beaucoup de possibilités."
+msgstr "A world of possibilities."
+
+msgid "Des cours clairs, des quiz pour progresser et un assistant pour ne jamais rester bloqué. Apprenez avec confiance, à votre rythme."
+msgstr "Clear courses, quizzes to help you progress and an assistant so you never get stuck. Learn with confidence, at your own pace."
+
+msgid "Explorer les formations"
+msgstr "Explore the courses"
+
+msgid "Cours et résumés PDF · Quiz corrigés · Certifications"
+msgstr "PDF courses and summaries · Corrected quizzes · Certifications"
+
+msgid "Deux étudiants travaillent ensemble sur un ordinateur portable"
+msgstr "Two students working together on a laptop"
+
+msgid "Un doute ? Un déclic."
+msgstr "A doubt? A breakthrough."
+
+msgid "Votre assistant explique les notions avec des exemples tirés de vos cours."
+msgstr "Your assistant explains concepts with examples taken from your courses."
+
+msgid "cours pour avancer"
+msgstr "courses to move forward"
+
+msgid "matières à explorer"
+msgstr "subjects to explore"
+
+msgid "niveaux de quiz"
+msgstr "quiz levels"
+
+msgid "assistant à vos côtés"
+msgstr "assistant by your side"
+
+msgid "Des parcours organisés par branche, domaine et matière."
+msgstr "Learning paths organised by branch, field and subject."
+
+msgid "Voir le catalogue"
+msgstr "See the catalogue"
+
+msgid "Le catalogue sera bientôt disponible."
+msgstr "The catalogue will be available soon."
+
+msgid "Apprenez. Testez. Comprenez."
+msgstr "Learn. Test. Understand."
+
+msgid "Explorez un cours"
+msgstr "Explore a course"
+
+msgid "Lisez le cours en ligne et téléchargez-le, ou son résumé, en PDF."
+msgstr "Read the course online and download it, or its summary, as a PDF."
+
+msgid "Évaluez vos acquis"
+msgstr "Assess your knowledge"
+
+msgid "Choisissez un niveau et découvrez votre correction détaillée."
+msgstr "Choose a level and get your detailed correction."
+
+msgid "Progressez accompagné"
+msgstr "Progress with support"
+
+msgid "Posez vos questions à l’assistant et suivez vos progrès par domaine."
+msgstr "Ask the assistant your questions and track your progress by field."
+
+msgid "Un accompagnement à chaque étape"
+msgstr "Support at every step"
+
+msgid "Une question n’est jamais un obstacle."
+msgstr "A question is never an obstacle."
+
+msgid "Explications simples, exemples pratiques, aide sur les corrections : l’assistant répond à partir du cours que vous étudiez."
+msgstr "Simple explanations, practical examples, help with corrections: the assistant answers using the course you are studying."
+
+msgid "Découvrir l’assistant"
+msgstr "Discover the assistant"
+
+msgid "Exemple d’échange"
+msgstr "Sample conversation"
+
+msgid "Vous"
+msgstr "You"
+
+msgid "Quelle différence entre = et == ?"
+msgstr "What is the difference between = and ==?"
+
+msgid "D’après votre cours"
+msgstr "Based on your course"
+
+msgid "= donne une valeur. == compare deux valeurs."
+msgstr "= assigns a value. == compares two values."
+
+msgid "Par exemple : age = 20 puis age == 20 renvoie True."
+msgstr "For example: age = 20 then age == 20 returns True."
+
+msgid "Source : Variables, types et opérateurs · p. 4"
+msgstr "Source: Variables, types and operators · p. 4"
+
+msgid "Hors ligne"
+msgstr "Offline"
+
+msgid "Vous êtes hors ligne"
+msgstr "You are offline"
+
+msgid "Cette page n’est pas disponible sans connexion. Les cours que vous avez enregistrés pour une lecture hors ligne restent accessibles depuis leur page."
+msgstr "This page is not available offline. Courses you saved for offline reading remain accessible from their page."
+
+msgid "Réessayer"
+msgstr "Try again"
+
+msgid "Informations légales"
+msgstr "Legal information"
+
+msgid "Politique de confidentialité"
+msgstr "Privacy policy"
+
+msgid "Modèle à compléter par l’établissement qui exploite la plateforme (responsable du traitement, contact, durée de conservation)."
+msgstr "Template to be completed by the institution operating the platform (data controller, contact, retention period)."
+
+msgid "Données collectées"
+msgstr "Data collected"
+
+msgid "Compte : prénom, nom, adresse e-mail, mot de passe (stocké sous forme chiffrée), rôle, langue, date d’acceptation des conditions."
+msgstr "Account: first name, last name, email address, password (stored encrypted), role, language, date the terms were accepted."
+
+msgid "Profil facultatif : photo, niveau d’études, filière."
+msgstr "Optional profile: photo, level of study, field of study."
+
+msgid "Activité pédagogique : pages de cours consultées, réponses et scores aux quiz, certifications, avis sur les cours."
+msgstr "Learning activity: course pages viewed, quiz answers and scores, certifications, course reviews."
+
+msgid "Assistant : questions posées et réponses, conservées dans l’historique de vos conversations."
+msgstr "Assistant: questions asked and answers, kept in your conversation history."
+
+msgid "Finalités"
+msgstr "Purposes"
+
+msgid "Ces données servent uniquement à fournir le service : suivi de votre progression, correction des quiz, délivrance des certificats, notifications que vous avez choisies et amélioration des contenus (statistiques agrégées pour les administrateurs)."
+msgstr "This data is used only to provide the service: tracking your progress, grading quizzes, issuing certificates, notifications you chose and improving content (aggregated statistics for administrators)."
+
+msgid "Lorsque l’assistant utilise un service de modèle de langage externe, votre question et des extraits du cours concerné lui sont transmis pour produire la réponse. Votre nom et votre adresse e-mail ne sont pas transmis."
+msgstr "When the assistant uses an external language model service, your question and excerpts of the relevant course are sent to it to produce the answer. Your name and email address are not sent."
+
+msgid "Cookies"
+msgstr "Cookies"
+
+msgid "La plateforme utilise uniquement des cookies techniques : session de connexion, protection contre la falsification de requêtes et langue choisie. Le mode sombre est mémorisé dans votre navigateur."
+msgstr "The platform only uses technical cookies: login session, protection against request forgery and chosen language. Dark mode is remembered in your browser."
+
+msgid "Vos droits"
+msgstr "Your rights"
+
+msgid "Vous pouvez consulter et modifier vos informations depuis votre profil. Pour toute demande d’accès, de rectification ou de suppression, contactez l’administrateur de la plateforme."
+msgstr "You can view and edit your information from your profile. For any request for access, correction or deletion, contact the platform administrator."
+
+msgid "Modèle à adapter par l’établissement qui exploite la plateforme."
+msgstr "Template to be adapted by the institution operating the platform."
+
+msgid "1. Objet"
+msgstr "1. Purpose"
+
+msgid "Savoir+ met à disposition des cours au format PDF, des quiz d’auto-évaluation, un suivi de progression, des certifications par domaine et un assistant pédagogique."
+msgstr "Savoir+ provides PDF courses, self-assessment quizzes, progress tracking, certifications by field and a learning assistant."
+
+msgid "2. Compte"
+msgstr "2. Account"
+
+msgid "Vous êtes responsable de la confidentialité de votre mot de passe. Un compte est personnel. Un administrateur peut désactiver un compte en cas d’usage abusif ; les résultats sont alors conservés."
+msgstr "You are responsible for keeping your password confidential. An account is personal. An administrator may deactivate an account in case of misuse; results are then kept."
+
+msgid "3. Contenus"
+msgstr "3. Content"
+
+msgid "Les cours et résumés restent la propriété de leurs auteurs. Ils sont fournis pour un usage personnel d’apprentissage ; leur rediffusion n’est pas autorisée sans accord."
+msgstr "Courses and summaries remain the property of their authors. They are provided for personal learning use; redistribution is not allowed without permission."
+
+msgid "4. Assistant pédagogique"
+msgstr "4. Learning assistant"
+
+msgid "Les réponses de l’assistant sont générées automatiquement à partir des cours. Elles peuvent contenir des erreurs : vérifiez-les dans le cours cité. Le nombre de questions par jour peut être limité."
+msgstr "The assistant’s answers are generated automatically from the courses. They may contain mistakes: check them in the cited course. The number of questions per day may be limited."
+
+msgid "5. Certifications"
+msgstr "5. Certifications"
+
+msgid "Une certification est délivrée lorsque les conditions du domaine sont remplies. Son authenticité peut être vérifiée publiquement grâce à son code ou à son QR code."
+msgstr "A certification is issued when the field’s requirements are met. Its authenticity can be verified publicly using its code or its QR code."
+
+msgid "6. Avis"
+msgstr "6. Reviews"
+
+msgid "Les avis publiés doivent rester respectueux et porter sur le cours. Les administrateurs peuvent retirer un avis inapproprié."
+msgstr "Published reviews must remain respectful and be about the course. Administrators may remove an inappropriate review."
+
+msgid "Questions fréquentes"
+msgstr "Frequently asked questions"
+
+msgid "Comment est calculée ma progression ?"
+msgstr "How is my progress calculated?"
+
+#, python-format
+msgid "Pour chaque cours, on retient votre meilleur score, tous niveaux confondus. La progression globale est la moyenne de ces meilleurs scores sur les cours que vous avez tentés. Le « % lu » indique la part des pages du cours que vous avez affichées dans le lecteur."
+msgstr "For each course, your best score across all levels is kept. Overall progress is the average of these best scores over the courses you have attempted. “% read” shows the share of the course pages you have displayed in the reader."
+
+msgid "Comment obtenir une certification ?"
+msgstr "How do I earn a certification?"
+
+msgid "Tentez au moins un quiz de chaque cours du domaine : quand la moyenne de vos meilleurs scores atteint le seuil indiqué, le certificat est délivré automatiquement et téléchargeable en PDF."
+msgstr "Take at least one quiz in every course of the field: when the average of your best scores reaches the stated threshold, the certificate is issued automatically and can be downloaded as a PDF."
+
+msgid "Mes réponses sont-elles enregistrées pendant un quiz ?"
+msgstr "Are my answers saved during a quiz?"
+
+msgid "Oui, chaque réponse est enregistrée dès que vous la sélectionnez. Vous pouvez quitter le quiz et le reprendre plus tard. Les questions sans réponse comptent pour zéro."
+msgstr "Yes, each answer is saved as soon as you select it. You can leave the quiz and resume it later. Unanswered questions count as zero."
+
+msgid "Puis-je lire un cours sans connexion Internet ?"
+msgstr "Can I read a course without an Internet connection?"
+
+msgid "Oui : ouvrez le cours puis choisissez « Disponible hors ligne ». Le PDF est conservé sur votre appareil et reste consultable sans réseau. Vous pouvez aussi installer Savoir+ comme une application depuis votre navigateur."
+msgstr "Yes: open the course and choose “Available offline”. The PDF is kept on your device and remains available without a network. You can also install Savoir+ as an app from your browser."
+
+msgid "L’assistant peut-il se tromper ?"
+msgstr "Can the assistant be wrong?"
+
+msgid "Oui. Il répond à partir des extraits du cours et cite ses sources : vérifiez toujours la page indiquée."
+msgstr "Yes. It answers from course excerpts and cites its sources: always check the page indicated."
+
+msgid "J’ai oublié mon mot de passe"
+msgstr "I forgot my password"
+
+msgid "Utilisez le lien « Mot de passe oublié ? » sur la page de connexion pour recevoir un lien de réinitialisation par e-mail."
+msgstr "Use the “Forgot your password?” link on the login page to receive a reset link by email."
+
+msgid "Activez votre compte et choisissez votre mot de passe :"
+msgstr "Activate your account and choose your password:"
+
+msgid "Ce lien est valable 3 jours."
+msgstr "This link is valid for 3 days."
+
+#, python-format
+msgid "Bonjour %(name)s,"
+msgstr "Hello %(name)s,"
+
+#, python-format
+msgid "%(inviter)s vous invite à rejoindre Savoir+, la plateforme d’apprentissage en ligne."
+msgstr "%(inviter)s invites you to join Savoir+, the online learning platform."
+
+msgid "Savoir+ · Réinitialisation du mot de passe"
+msgstr "Savoir+ · Password reset"
+
+msgid "Vous avez demandé à réinitialiser votre mot de passe Savoir+. Cliquez sur le lien ci-dessous pour en choisir un nouveau :"
+msgstr "You asked to reset your Savoir+ password. Click the link below to choose a new one:"
+
+msgid "Ce lien est valable 3 jours. Si vous n’êtes pas à l’origine de cette demande, ignorez ce message."
+msgstr "This link is valid for 3 days. If you did not make this request, please ignore this message."
+
+msgid "Brouillon"
+msgstr "Draft"
+
+msgid "Publié"
+msgstr "Published"
+
+msgid "Archivé"
+msgstr "Archived"
+
+msgid "Fichier introuvable."
+msgstr "File not found."
+
+msgid "Fichier introuvable sur le serveur."
+msgstr "File not found on the server."
+
+msgid "Votre avis a été supprimé."
+msgstr "Your review has been deleted."
+
+msgid "Choisissez une note de 1 à 5 étoiles."
+msgstr "Choose a rating from 1 to 5 stars."
+
+msgid "Merci pour votre avis !"
+msgstr "Thank you for your review!"
+
+msgid "Résultat de quiz"
+msgstr "Quiz result"
+
+msgid "Rappel de révision"
+msgstr "Revision reminder"
+
+msgid "Information"
+msgstr "Information"
+
+msgid "Cours publié"
+msgstr "Course published"
+
+msgid "Cours en brouillon"
+msgstr "Course draft"
+
+msgid "Cours archivé"
+msgstr "Course archived"
+
+msgid "Cours supprimé"
+msgstr "Course deleted"
+
+msgid "Import Excel"
+msgstr "Excel import"
+
+msgid "Nouvel apprenant"
+msgstr "New learner"
+
+msgid "Compte modifié"
+msgstr "Account updated"
+
+msgid "Invitation envoyée"
+msgstr "Invitation sent"
+
+msgid "Quiz modifié"
+msgstr "Quiz updated"
+
+msgid "Catalogue modifié"
+msgstr "Catalogue updated"
+
+msgid "Certification délivrée"
+msgstr "Certification issued"
+
+msgid "Correction du quiz"
+msgstr "Quiz correction"
+
+#, python-format
+msgid "Résumé, p. %(n)s"
+msgstr "Summary, p. %(n)s"
+
+#, python-format
+msgid "p. %(n)s"
+msgstr "p. %(n)s"
+
+msgid "Bonne réponse"
+msgstr "Correct answer"
+
+#, python-format
+msgid "Le service de l’assistant a refusé la demande (code %(code)s)."
+msgstr "The assistant service rejected the request (code %(code)s)."
+
+msgid "Le service de l’assistant est injoignable pour le moment."
+msgstr "The assistant service cannot be reached at the moment."
+
+msgid "Je n’ai pas trouvé de passage du cours qui réponde à cette question. Essayez de la reformuler avec les mots du cours, ou relisez la partie concernée."
+msgstr "I could not find a passage in the course that answers this question. Try rephrasing it with the course’s words, or reread the relevant part."
+
+msgid "Voici ce que disent vos cours à ce sujet :"
+msgstr "Here is what your courses say about this:"
+
+msgid "Mode hors connexion : ces extraits sont cités tels quels. Ouvrez la source pour lire le passage complet."
+msgstr "Offline mode: these excerpts are quoted as is. Open the source to read the full passage."
+
+msgid "L’assistant n’a pas pu formuler de réponse. Réessayez."
+msgstr "The assistant could not produce an answer. Please try again."
+
+msgid "Explique-moi la notion principale de ce cours simplement."
+msgstr "Explain the main concept of this course simply."
+
+msgid "Donne-moi un exemple concret."
+msgstr "Give me a concrete example."
+
+msgid "Résume ce cours en 5 points."
+msgstr "Summarise this course in 5 points."
+
+msgid "Quelles erreurs fréquentes faut-il éviter ?"
+msgstr "What common mistakes should I avoid?"
+
+msgid "Écrivez votre question."
+msgstr "Type your question."
+
+#, python-format
+msgid "Votre question est trop longue (%(n)s caractères maximum)."
+msgstr "Your question is too long (%(n)s characters maximum)."
+
+msgid "Vous avez atteint la limite de questions pour aujourd’hui. Revenez demain !"
+msgstr "You have reached today’s question limit. Come back tomorrow!"
+
+msgid "Je suis là pour vous aider à comprendre vos cours : posez-moi une question sur une notion, un exemple ou une correction."
+msgstr "I am here to help you understand your courses: ask me about a concept, an example or a correction."
+
+msgid "L’assistant vous a répondu"
+msgstr "The assistant has replied"
+
+msgid "Conversation supprimée."
+msgstr "Conversation deleted."
+
+#, python-format
+msgid "S%(n)s"
+msgstr "W%(n)s"
+
+msgid "E-mail"
+msgstr "Email"
+
+msgid "Score"
+msgstr "Score"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Pourcentage"
+msgstr "Percentage"
+
+msgid "Score moyen (%)"
+msgstr "Average score (%)"
+
+msgid "Progression globale (%)"
+msgstr "Overall progress (%)"
+
+msgid "Le fichier n’est pas un classeur Excel (.xlsx) valide."
+msgstr "The file is not a valid Excel workbook (.xlsx)."
+
+msgid "Le fichier est vide."
+msgstr "The file is empty."
+
+#, python-format
+msgid "Colonnes manquantes : %(cols)s."
+msgstr "Missing columns: %(cols)s."
+
+#, python-format
+msgid "Le fichier dépasse %(n)s lignes."
+msgstr "The file exceeds %(n)s rows."
+
+msgid "Énoncé vide."
+msgstr "Empty question text."
+
+msgid "Moins de deux choix proposés."
+msgstr "Fewer than two choices provided."
+
+msgid "Aucune bonne réponse indiquée."
+msgstr "No correct answer given."
+
+msgid "Numéro de bonne réponse invalide (attendu : 1 à 4)."
+msgstr "Invalid correct answer number (expected: 1 to 4)."
+
+msgid "La bonne réponse désigne un choix vide."
+msgstr "The correct answer points to an empty choice."
+
+msgid "Valeur de points invalide."
+msgstr "Invalid points value."
+
+msgid "Question en double dans le fichier."
+msgstr "Duplicate question in the file."
+
+msgid "Question déjà présente dans ce quiz."
+msgstr "Question already in this quiz."
+
+msgid "Ce champ est obligatoire."
+msgstr "This field is required."
+
+msgid "Domaine *"
+msgstr "Field *"
+
+msgid "Choisir un domaine"
+msgstr "Choose a field"
+
+msgid "Supprimer le résumé actuel"
+msgstr "Remove current summary"
+
+msgid "Titre du cours *"
+msgstr "Course title *"
+
+msgid "Matière *"
+msgstr "Subject *"
+
+msgid "Description"
+msgstr "Description"
+
+msgid "Cours PDF *"
+msgstr "Course PDF *"
+
+msgid "Statut de publication"
+msgstr "Publication status"
+
+msgid "Saisissez le titre"
+msgstr "Enter the title"
+
+msgid "Choisir une matière"
+msgstr "Choose a subject"
+
+msgid "Ajoutez le PDF du cours."
+msgstr "Add the course PDF."
+
+msgid "Cette matière n’appartient pas au domaine choisi."
+msgstr "This subject does not belong to the chosen field."
+
+msgid "Nom *"
+msgstr "Name *"
+
+msgid "Branche *"
+msgstr "Branch *"
+
+msgid "Nom du domaine *"
+msgstr "Field name *"
+
+msgid "Seuil de certification (%)"
+msgstr "Certification threshold (%)"
+
+msgid "Valeur commune à tous les domaines : la modifier ici l’applique à l’ensemble de la plateforme."
+msgstr "Shared by all fields: changing it here applies it to the whole platform."
+
+msgid "Retirer l’image déposée"
+msgstr "Remove uploaded image"
+
+msgid "Vignette (fichier image)"
+msgstr "Thumbnail (image file)"
+
+msgid "ou adresse d’une image en ligne"
+msgstr "or address of an online image"
+
+msgid "JPG, PNG ou WebP, 3 Mo maximum. Le fichier déposé est prioritaire sur l’adresse."
+msgstr "JPG, PNG or WebP, 3 MB maximum. The uploaded file takes priority over the address."
+
+#, python-format
+msgid "L’image dépasse %(n)s Mo."
+msgstr "The image exceeds %(n)s MB."
+
+msgid "une branche"
+msgstr "a branch"
+
+msgid "un domaine"
+msgstr "a field"
+
+msgid "une matière"
+msgstr "a subject"
+
+msgid "Cours cible *"
+msgstr "Target course *"
+
+msgid "Niveau *"
+msgstr "Level *"
+
+msgid "Ordre aléatoire des questions et des choix"
+msgstr "Random order of questions and choices"
+
+msgid "Chronomètre (minutes, facultatif)"
+msgstr "Timer (minutes, optional)"
+
+msgid "Laisser vide pour un quiz sans limite de temps."
+msgstr "Leave empty for a quiz with no time limit."
+
+msgid "Un quiz brouillon est invisible pour les apprenants."
+msgstr "A draft quiz is invisible to learners."
+
+msgid "Un quiz existe déjà pour ce cours et ce niveau."
+msgstr "A quiz already exists for this course and level."
+
+msgid "Énoncé *"
+msgstr "Question *"
+
+msgid "Choix 1 *"
+msgstr "Choice 1 *"
+
+msgid "Choix 2 *"
+msgstr "Choice 2 *"
+
+msgid "Choix 3"
+msgstr "Choice 3"
+
+msgid "Choix 4"
+msgstr "Choice 4"
+
+msgid "Bonne réponse *"
+msgstr "Correct answer *"
+
+msgid "Sélectionnez l’unique bonne réponse."
+msgstr "Select the single correct answer."
+
+msgid "Explication"
+msgstr "Explanation"
+
+msgid "Points *"
+msgstr "Points *"
+
+#, python-format
+msgid "Choix %(n)s"
+msgstr "Choice %(n)s"
+
+msgid "Choisir un cours"
+msgstr "Choose a course"
+
+msgid "Niveau du quiz *"
+msgstr "Quiz level *"
+
+msgid "Fichier Excel *"
+msgstr "Excel file *"
+
+msgid "Sélectionnez un fichier Excel (.xlsx)."
+msgstr "Select an Excel file (.xlsx)."
+
+msgid "Seuls les fichiers .xlsx sont acceptés."
+msgstr "Only .xlsx files are accepted."
+
+msgid "Le fichier dépasse 5 Mo."
+msgstr "The file exceeds 5 MB."
+
+msgid "Prénom et nom *"
+msgstr "First and last name *"
+
+msgid "Statut du compte"
+msgstr "Account status"
+
+msgid "Adresse e-mail *"
+msgstr "Email address *"
+
+msgid "Un compte existe déjà avec cette adresse e-mail."
+msgstr "An account already exists with this email address."
+
+msgid "Prénom *"
+msgstr "First name *"
+
+#, python-format
+msgid "Nouveau cours : %(title)s"
+msgstr "New course: %(title)s"
+
+#, python-format
+msgid "Un nouveau cours est disponible en %(subject)s."
+msgstr "A new course is available in %(subject)s."
+
+#, python-format
+msgid "« %(name)s » a été enregistré."
+msgstr "“%(name)s” has been saved."
+
+#, python-format
+msgid "Modifier %(what)s"
+msgstr "Edit %(what)s"
+
+#, python-format
+msgid "Ajouter %(what)s"
+msgstr "Add %(what)s"
+
+msgid "suppression"
+msgstr "deletion"
+
+#, python-format
+msgid "« %(name)s » a été supprimé."
+msgstr "“%(name)s” has been deleted."
+
+msgid "Suppression impossible : cet élément contient encore des domaines, des matières ou des cours."
+msgstr "Cannot delete: this item still contains fields, subjects or courses."
+
+#, python-format
+msgid "Le cours « %(title)s » a été enregistré."
+msgstr "The course “%(title)s” has been saved."
+
+#, python-format
+msgid "Le cours « %(title)s » a été archivé : il n’est plus visible, ses résultats sont conservés."
+msgstr "The course “%(title)s” has been archived: it is no longer visible, its results are kept."
+
+#, python-format
+msgid "Le cours « %(title)s » a été supprimé."
+msgstr "The course “%(title)s” has been deleted."
+
+#, python-format
+msgid "Le cours « %(title)s » est revenu en brouillon."
+msgstr "The course “%(title)s” is back to draft."
+
+msgid "Quiz enregistré."
+msgstr "Quiz saved."
+
+msgid "Le quiz n’a pas pu être enregistré : corrigez les champs signalés."
+msgstr "The quiz could not be saved: fix the highlighted fields."
+
+msgid "Quiz supprimé."
+msgstr "Quiz deleted."
+
+#, python-format
+msgid "le quiz « %(title)s »"
+msgstr "the quiz “%(title)s”"
+
+msgid "Question enregistrée."
+msgstr "Question saved."
+
+msgid "Question supprimée."
+msgstr "Question deleted."
+
+#, python-format
+msgid "%(n)s lignes importées"
+msgstr "%(n)s rows imported"
+
+msgid "Vous ne pouvez pas modifier votre propre rôle ou statut ici : utilisez « Mon profil »."
+msgstr "You cannot change your own role or status here: use “My profile”."
+
+#, python-format
+msgid "Le compte de %(name)s a été mis à jour."
+msgstr "%(name)s’s account has been updated."
+
+msgid "Vous ne pouvez pas désactiver votre propre compte."
+msgstr "You cannot deactivate your own account."
+
+#, python-format
+msgid "%(name)s : compte activé."
+msgstr "%(name)s: account activated."
+
+#, python-format
+msgid "%(name)s : compte désactivé."
+msgstr "%(name)s: account deactivated."
+
+#, python-format
+msgid "Invitation à rejoindre %(site)s"
+msgstr "Invitation to join %(site)s"
+
+#, python-format
+msgid "Invitation envoyée à %(email)s."
+msgstr "Invitation sent to %(email)s."
+
+#, python-format
+msgid "Aucun serveur d’e-mail n’est configuré : transmettez ce lien d’activation à %(email)s : %(link)s"
+msgstr "No email server is configured: send this activation link to %(email)s: %(link)s"
+
+msgid "Ce compte est déjà activé."
+msgstr "This account is already activated."
+
+#, python-format
+msgid "Invitation renvoyée à %(email)s."
+msgstr "Invitation resent to %(email)s."
+
+msgid "Résultats"
+msgstr "Results"
+
+msgid "Administrateur"
+msgstr "Administrator"
+
+msgid "Adresse e-mail"
+msgstr "Email address"
+
+msgid "Mot de passe"
+msgstr "Password"
+
+msgid "Se souvenir de moi"
+msgstr "Remember me"
+
+msgid "Adresse e-mail ou mot de passe incorrect."
+msgstr "Incorrect email address or password."
+
+msgid "Ce compte est désactivé. Contactez un administrateur."
+msgstr "This account is deactivated. Contact an administrator."
+
+msgid "Accès réservé aux administrateurs. Utilisez la connexion apprenant."
+msgstr "Access restricted to administrators. Use the learner login."
+
+msgid "Confirmer le mot de passe"
+msgstr "Confirm password"
+
+msgid "J’accepte les conditions d’utilisation."
+msgstr "I accept the terms of use."
+
+msgid "Vous devez accepter les conditions d’utilisation."
+msgstr "You must accept the terms of use."
+
+msgid "Nom"
+msgstr "Last name"
+
+msgid "Prénom"
+msgstr "First name"
+
+#, python-format
+msgid "%(n)s caractères minimum."
+msgstr "%(n)s characters minimum."
+
+msgid "Les mots de passe ne correspondent pas."
+msgstr "Passwords do not match."
+
+msgid "Retirer la photo"
+msgstr "Remove photo"
+
+msgid "Niveau d’études (facultatif)"
+msgstr "Level of study (optional)"
+
+msgid "Filière (facultatif)"
+msgstr "Field of study (optional)"
+
+msgid "Photo"
+msgstr "Photo"
+
+msgid "Ex. Master 1"
+msgstr "E.g. Master 1"
+
+msgid "Ex. Data"
+msgstr "E.g. Data"
+
+#, python-format
+msgid "La photo dépasse %(n)s Mo."
+msgstr "The photo exceeds %(n)s MB."
+
+msgid "Nouveaux cours publiés"
+msgstr "New courses published"
+
+msgid "Résultats de quiz"
+msgstr "Quiz results"
+
+msgid "Rappels de révision"
+msgstr "Revision reminders"
+
+msgid "Réponses de l’assistant"
+msgstr "Assistant replies"
+
+#, python-format
+msgid "Connexion réussie. Bienvenue, %(name)s !"
+msgstr "Logged in. Welcome, %(name)s!"
+
+#, python-format
+msgid "Bienvenue sur Savoir+, %(name)s !"
+msgstr "Welcome to Savoir+, %(name)s!"
+
+#, python-format
+msgid "Votre compte est activé. Bienvenue, %(name)s !"
+msgstr "Your account is activated. Welcome, %(name)s!"
+
+msgid "Vos modifications ont été enregistrées."
+msgstr "Your changes have been saved."
+
+msgid "Vos préférences de notifications ont été enregistrées."
+msgstr "Your notification preferences have been saved."
+
+msgid "Votre mot de passe a été modifié."
+msgstr "Your password has been changed."
+
+msgid "Langue enregistrée."
+msgstr "Language saved."
+
+msgid "Certificat"
+msgstr "Certificate"
+
+msgid "CERTIFICAT DE RÉUSSITE"
+msgstr "CERTIFICATE OF ACHIEVEMENT"
+
+#, python-format
+msgid "Moyenne obtenue : %(avg)s %%  ·  Délivré le %(date)s"
+msgstr "Average: %(avg)s %%  ·  Issued on %(date)s"
+
+#, python-format
+msgid "Résultat : %(course)s"
+msgstr "Result: %(course)s"
+
+#, python-format
+msgid "Vous avez obtenu %(pct)s %% au quiz %(level)s."
+msgstr "You scored %(pct)s %% on the %(level)s quiz."
+
+#, python-format
+msgid "Certification obtenue : %(domain)s"
+msgstr "Certification earned: %(domain)s"
+
+msgid "Félicitations ! Votre certificat est disponible."
+msgstr "Congratulations! Your certificate is available."
+
+#, python-format
+msgid "Petit rappel : %(course)s"
+msgstr "Quick reminder: %(course)s"
+
+#, python-format
+msgid "Votre meilleur score est de %(pct)s %%. Une révision rapide ancre vos acquis."
+msgstr "Your best score is %(pct)s %%. A quick review will consolidate what you’ve learned."
+
+msgid "Facile"
+msgstr "Easy"
+
+msgid "Moyen"
+msgstr "Medium"
+
+msgid "Difficile"
+msgstr "Hard"
+
+msgid "Quiz complet"
+msgstr "Full quiz"
+
+msgid "Ce quiz ne contient pas encore de questions."
+msgstr "This quiz has no questions yet."
+
+msgid "Aucune erreur à revoir : toutes vos réponses étaient justes !"
+msgstr "No mistakes to review: all your answers were correct!"
+
+msgid "Temps écoulé : vos réponses ont été soumises automatiquement."
+msgstr "Time’s up: your answers have been submitted automatically."
+
+#, python-format
+msgid "Bravo, %(name)s."
+msgstr "Well done, %(name)s."
+
+msgid "Ce niveau est maîtrisé. Prêt pour le suivant ?"
+msgstr "You have mastered this level. Ready for the next one?"
+
+#, python-format
+msgid "Bon travail, %(name)s."
+msgstr "Good work, %(name)s."
+
+msgid "Chaque erreur vous rapproche de la compréhension."
+msgstr "Every mistake brings you closer to understanding."
+
+#, python-format
+msgid "Continuez vos efforts, %(name)s."
+msgstr "Keep going, %(name)s."
+
+msgid "Relisez le cours puis retentez : c’est ainsi qu’on progresse."
+msgstr "Reread the course and try again: that’s how you progress."
+
+msgid "À l’instant"
+msgstr "Just now"
+
+#, python-format
+msgid "Il y a %(n)s min"
+msgstr "%(n)s min ago"
+
+#, python-format
+msgid "Il y a %(n)s h"
+msgstr "%(n)s h ago"
+
+msgid "Hier"
+msgstr "Yesterday"
+
+msgid "Aujourd’hui"
+msgstr "Today"
+
+#, python-format
+msgid "%(n)s sur 5"
+msgstr "%(n)s out of 5"
+
+#, python-format
+msgid "Il y a %(n)s j"
+msgid_plural "Il y a %(n)s j"
+msgstr[0] "%(n)s d ago"
+msgstr[1] "%(n)s d ago"
+

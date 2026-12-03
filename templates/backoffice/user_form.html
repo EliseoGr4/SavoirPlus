@@ -1,0 +1,12 @@
+{% extends "layouts/admin.html" %}
+{% load i18n savoir_tags %}
+{% block title %}{% translate "Modifier le compte" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% translate "Utilisateurs" %}</span><h1>{% translate "Modifier le compte" %}</h1>
+  <p class="crumbs"><a href="{% url 'backoffice:users' %}">{% translate "Utilisateurs" %}</a><span class="sep">/</span>{{ target.full_name }}</p></div></div>
+<form method="post" class="card" style="max-width:560px" novalidate>{% csrf_token %}
+  {% for field in form %}{% include "partials/field.html" %}{% endfor %}
+  <div class="alert">{% translate "Les résultats de l’apprenant sont conservés." %}</div>
+  <div class="btn-row"><button class="btn primary" type="submit">{% translate "Enregistrer" %}</button><a class="btn" href="{% url 'backoffice:users' %}?u={{ target.pk }}">{% translate "Annuler" %}</a></div>
+</form>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "layouts/public.html" %}
+{% load i18n savoir_tags %}
+{% block title %}{% translate "Vérification d’un certificat" %}{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap" style="max-width:640px">
+  <span class="eyebrow">{% translate "Vérification" %}</span>
+  <h1>{% translate "Vérification d’un certificat" %}</h1>
+  {% if cert %}
+  <div class="alert success">{% icon "check" %}<span>{% translate "Ce certificat est authentique." %}</span></div>
+  <div class="card"><dl class="kv">
+    <dt>{% translate "Titulaire" %}</dt><dd>{{ cert.user.full_name }}</dd>
+    <dt>{% translate "Domaine" %}</dt><dd>{{ cert.domain.name }}</dd>
+    <dt>{% translate "Moyenne" %}</dt><dd>{{ cert.average_score|pct0 }}</dd>
+    <dt>{% translate "Délivré le" %}</dt><dd>{{ cert.issued_at|date:"j F Y" }}</dd>
+    <dt>{% translate "Code" %}</dt><dd>{{ cert.certificate_code }}</dd>
+  </dl></div>
+  {% else %}
+  <div class="alert error">{% blocktranslate trimmed %}Aucun certificat ne correspond au code « {{ code }} ».{% endblocktranslate %}</div>
+  {% endif %}
+</div></section>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "layouts/admin.html" %}
+{% load i18n savoir_tags %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <span class="eyebrow">{% translate "Catalogue" %}</span>
+  <h1>{{ title|capfirst }}</h1>
+  <p class="crumbs"><a href="{% url 'backoffice:catalog' %}">{% translate "Gestion pédagogique" %}</a>{% if obj %}<span class="sep">/</span>{{ obj }}{% endif %}</p>
+</div></div>
+<div class="split">
+  <form method="post" enctype="multipart/form-data" class="card" novalidate>{% csrf_token %}
+    {% if form.non_field_errors %}<div class="alert error">{{ form.non_field_errors.0 }}</div>{% endif %}
+    {% for field in form %}
+      {% if field.name == 'image' %}
+        <div class="field{% if field.errors %} has-error{% endif %}"><span class="label">{{ field.label }}</span>
+          <div class="dropzone">{% icon "upload" "lg" %}<strong data-file-name>{% if obj.image %}{{ obj.image.name|cut:"subjects/" }}{% else %}{% translate "Glissez une image ici ou cliquez pour choisir" %}{% endif %}</strong><span class="small">{{ field.help_text }}</span>{{ field }}</div>
+          {% for e in field.errors %}<p class="error">{{ e }}</p>{% endfor %}</div>
+      {% elif field.name == 'certification_threshold' %}
+        <div class="field{% if field.errors %} has-error{% endif %}"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}
+          <p class="hint">{% icon "lock" "sm" %} {{ field.help_text }}</p>{% for e in field.errors %}<p class="error">{{ e }}</p>{% endfor %}</div>
+      {% else %}{% include "partials/field.html" %}{% endif %}
+    {% endfor %}
+    <div class="btn-row"><button class="btn primary" type="submit">{% translate "Enregistrer" %}</button><a class="btn" href="{% url 'backoffice:catalog' %}">{% translate "Annuler" %}</a></div>
+  </form>
+  {% if obj %}
+  <aside class="card">
+    <h2>{% translate "Supprimer" %}</h2>
+    {% if children %}
+      <p class="muted small">{% blocktranslate trimmed count n=children %}Cet élément contient encore {{ n }} élément : videz-le avant de le supprimer.{% plural %}Cet élément contient encore {{ n }} éléments : videz-le avant de le supprimer.{% endblocktranslate %}</p>
+    {% else %}
+      <p class="muted small">{% translate "Cet élément est vide et peut être supprimé." %}</p>
+      <form method="post" action="{% url 'backoffice:taxonomy_delete' kind obj.pk %}">{% csrf_token %}<button class="btn danger" type="submit" data-confirm="{% translate 'Supprimer définitivement cet élément ?' %}">{% icon "trash" "sm" %} {% translate "Supprimer" %}</button></form>
+    {% endif %}
+    {% if kind == 'matiere' and obj.image or kind == 'matiere' and obj.image_url %}<hr><p class="label">{% translate "Vignette actuelle" %}</p>{% subject_image obj as img %}{% if img %}<img src="{{ img }}" alt="" style="border-radius:12px">{% endif %}{% endif %}
+  </aside>
+  {% endif %}
+</div>
+{% endblock %}

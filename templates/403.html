@@ -1,0 +1,9 @@
+{% extends "layouts/public.html" %}
+{% load i18n %}
+{% block title %}{% translate "Accès refusé" %}{% endblock %}
+{% block content %}
+<section class="section"><div class="wrap"><div class="card empty" style="max-width:560px;margin:0 auto">
+  <p class="eyebrow">403</p><h1>{% translate "Accès refusé" %}</h1><p>{% translate "Vous n’avez pas les droits nécessaires pour afficher cette page." %}</p>
+  <a class="btn primary" href="{% url 'home' %}">{% translate "Retour à l’accueil" %}</a>
+</div></div></section>
+{% endblock %}

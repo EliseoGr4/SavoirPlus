@@ -1,0 +1,52 @@
+# Lancement : docker compose up -d --build   (puis : docker compose exec web python manage.py createsuperuser)
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: savoirplus
+      POSTGRES_USER: savoirplus
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?définir DB_PASSWORD dans .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+  web:
+    build: .
+    restart: unless-stopped
+    depends_on: [db]
+    env_file: .env   # e-mails (EMAIL_*), assistant (AI_*), SITE_URL… ; les valeurs ci-dessous sont prioritaires
+    environment:
+      DEBUG: "0"
+      SECRET_KEY: ${SECRET_KEY:?définir SECRET_KEY dans .env}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost}
+      CSRF_TRUSTED_ORIGINS: ${CSRF_TRUSTED_ORIGINS:-}
+      DB_ENGINE: postgresql
+      DB_NAME: savoirplus
+      DB_USER: savoirplus
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_HOST: db
+      MEDIA_ROOT: /data/media
+    volumes:
+      - media:/data/media
+    ports:
+      - "8000:8000"
+  # Rappels de révision espacés : une exécution par jour.
+  reminders:
+    build: .
+    restart: unless-stopped
+    depends_on: [web]
+    env_file: .env
+    environment:
+      DEBUG: "0"
+      SECRET_KEY: ${SECRET_KEY}
+      DB_ENGINE: postgresql
+      DB_NAME: savoirplus
+      DB_USER: savoirplus
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_HOST: db
+      MEDIA_ROOT: /data/media
+    volumes:
+      - media:/data/media
+    entrypoint: ["sh", "-c", "while true; do python manage.py send_reminders; sleep 86400; done"]
+volumes:
+  pgdata:
+  media:

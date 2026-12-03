@@ -1,0 +1,13 @@
+{% extends "layouts/admin.html" %}
+{% load i18n savoir_tags %}
+{% block title %}{% translate "Inviter un utilisateur" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% translate "Utilisateurs" %}</span><h1>{% translate "Inviter un utilisateur" %}</h1>
+  <p>{% translate "La personne reçoit un e-mail avec un lien d’activation valable 3 jours pour choisir son mot de passe." %}</p></div></div>
+<form method="post" class="card" style="max-width:560px" novalidate>{% csrf_token %}
+  <div class="grid cols-2" style="gap:0 1rem"><div>{% include "partials/field.html" with field=form.first_name %}</div><div>{% include "partials/field.html" with field=form.last_name %}</div></div>
+  {% include "partials/field.html" with field=form.email %}
+  {% include "partials/field.html" with field=form.role %}
+  <div class="btn-row"><button class="btn primary" type="submit">{% icon "mail" "sm" %} {% translate "Envoyer l’invitation" %}</button><a class="btn" href="{% url 'backoffice:users' %}">{% translate "Annuler" %}</a></div>
+</form>
+{% endblock %}

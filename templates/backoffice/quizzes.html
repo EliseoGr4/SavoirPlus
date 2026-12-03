@@ -1,0 +1,38 @@
+{% extends "layouts/admin.html" %}
+{% load i18n savoir_tags %}
+{% block title %}{% translate "Quiz et questions" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <span class="eyebrow">{% translate "Espace administrateur" %}</span>
+  <h1>{% translate "Quiz et questions" %}</h1>
+  <p>{% translate "Créez des évaluations utiles, à chaque niveau." %}</p>
+</div><div class="btn-row"><a class="btn" href="{% url 'backoffice:imports' %}">{% icon "upload" "sm" %} {% translate "Importer Excel" %}</a></div></div>
+<div class="split">
+  <section>
+    <div class="card-head"><h2>{% translate "Évaluations du catalogue" %}</h2>
+      <form method="get" class="row"><input type="search" name="q" value="{{ q }}" placeholder="{% translate 'Cours ou matière…' %}" aria-label="{% translate 'Rechercher un quiz' %}" style="max-width:240px"></form></div>
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>{% translate "Cours" %}</th><th>{% translate "Niveau" %}</th><th>{% translate "Questions" %}</th><th>{% translate "Tentatives" %}</th><th>{% translate "Statut" %}</th><th class="actions"></th></tr></thead>
+        <tbody>
+          {% for quiz in page %}
+          <tr><td><span class="strong">{{ quiz.course.title }}</span><br><span class="muted small">{{ quiz.course.subject.name }}</span></td>
+            <td><span class="chip {{ quiz.difficulty }}">{{ quiz.get_difficulty_display }}</span></td>
+            <td>{{ quiz.n_questions }}</td><td>{{ quiz.n_attempts }}</td>
+            <td><span class="badge {% if quiz.status == 'published' %}success{% else %}warning{% endif %}">{{ quiz.get_status_display }}</span>{% if quiz.time_limit %} <span class="muted small">{% icon "clock" "sm" %} {{ quiz.time_limit }} min</span>{% endif %}</td>
+            <td class="actions"><a class="link" href="{% url 'backoffice:quiz' quiz.id %}">{% translate "Gérer" %}</a></td></tr>
+          {% empty %}<tr><td colspan="6" class="muted">{% translate "Aucun quiz." %}</td></tr>{% endfor %}
+        </tbody>
+      </table>
+      {% include "partials/pagination.html" %}
+    </div>
+  </section>
+  <aside>
+    <form method="post" action="{% url 'backoffice:quiz_add' %}" class="card" novalidate>{% csrf_token %}
+      <h2>{% translate "Créer un quiz" %}</h2>
+      {% include "backoffice/_quiz_fields.html" %}
+      <button class="btn primary block" type="submit">{% icon "plus" "sm" %} {% translate "Créer le quiz" %}</button>
+    </form>
+  </aside>
+</div>
+{% endblock %}

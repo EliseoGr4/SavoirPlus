@@ -1,0 +1,45 @@
+{% extends "layouts/admin.html" %}
+{% load i18n savoir_tags %}
+{% block title %}{% translate "Statistiques" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <span class="eyebrow">{% translate "Espace administrateur" %}</span>
+  <h1>{% translate "Statistiques de la plateforme" %}</h1>
+  <p>{% translate "Des indicateurs pour mieux accompagner les apprentissages." %}</p>
+</div>
+<div class="dropdown">
+  <button class="btn" type="button" data-dropdown="#export-panel" aria-expanded="false">{% icon "download" "sm" %} {% translate "Exporter" %}</button>
+  <div class="dropdown-panel" id="export-panel" hidden style="width:280px">
+    <ul class="notif-list">
+      <li><a href="{% url 'backoffice:export' 'resultats' 'xlsx' %}">{% translate "Résultats des quiz (Excel)" %}</a></li>
+      <li><a href="{% url 'backoffice:export' 'resultats' 'csv' %}">{% translate "Résultats des quiz (CSV)" %}</a></li>
+      <li><a href="{% url 'backoffice:export' 'apprenants' 'xlsx' %}">{% translate "Suivi des apprenants (Excel)" %}</a></li>
+      <li><a href="{% url 'backoffice:export' 'apprenants' 'csv' %}">{% translate "Suivi des apprenants (CSV)" %}</a></li>
+    </ul>
+  </div>
+</div></div>
+<div class="grid cols-4">
+  <div class="card stat"><p class="label">{% translate "Taux de réussite" %}</p><span class="value">{{ s.success_rate|pct0 }}</span><span class="sub neutral">{% blocktranslate trimmed count n=s.attempts %}Sur {{ n }} tentative{% plural %}Sur {{ n }} tentatives{% endblocktranslate %}</span></div>
+  <div class="card stat"><p class="label">{% translate "Score moyen" %}</p><span class="value">{{ s.average|pct0 }}</span><span class="sub">{% if s.average_delta is not None %}{% if s.average_delta >= 0 %}+{% endif %}{{ s.average_delta|floatformat:0 }} {% translate "points ce mois" %}{% else %}{% translate "Tous quiz confondus" %}{% endif %}</span></div>
+  <div class="card stat"><p class="label">{% translate "Apprenants actifs" %}</p><span class="value">{{ s.active }}</span><span class="sub neutral">{% blocktranslate trimmed with n=s.learners %}Sur {{ n }} inscrits · 30 derniers jours{% endblocktranslate %}</span></div>
+  <div class="card stat"><p class="label">{% translate "Certifications" %}</p><span class="value">{{ certifications }}</span><span class="sub neutral">{% for c in certifications_by_domain|slice:":2" %}{{ c.domain__name }} : {{ c.n }}{% if not forloop.last %} · {% endif %}{% empty %}{% translate "Délivrées par domaine" %}{% endfor %}</span></div>
+</div>
+<div class="split mt-2">
+  <section class="card"><div class="card-head"><div><h2>{% translate "Évolution du score moyen" %}</h2><p class="muted small mb-0">{% translate "7 dernières semaines" %}</p></div></div>
+    {% if s.attempts %}{% include "learning/_line_chart.html" %}{% else %}<p class="muted">{% translate "Pas encore de tentative." %}</p>{% endif %}</section>
+  <section class="card"><h2>{% translate "Score moyen par niveau" %}</h2>
+    <div class="stack">{% for l in s.levels %}<div><div class="row between small"><span>{{ l.level.label }}</span><strong>{{ l.average|pct0 }}</strong></div><div class="meter mt-1{% if forloop.counter == 2 %} accent{% endif %}"><i style="width:{{ l.average|default:0|intval }}%"></i></div></div>{% endfor %}</div></section>
+</div>
+<div class="split mt-2">
+  <section><h2>{% translate "Suivi des apprenants" %}</h2>
+    <div class="table-wrap"><table class="data">
+      <thead><tr><th>{% translate "Apprenant" %}</th><th>{% translate "Tentatives" %}</th><th>{% translate "Score moyen" %}</th><th>{% translate "Progression" %}</th><th>{% translate "Certifications" %}</th></tr></thead>
+      <tbody>{% for r in page %}<tr><td><a class="strong" href="{% url 'backoffice:users' %}?u={{ r.user.pk }}">{{ r.user.full_name }}</a></td><td>{{ r.attempts }}</td><td>{{ r.average|pct0 }}</td>
+        <td style="min-width:130px"><div class="row small"><div class="meter" style="flex:1"><i style="width:{{ r.progress|default:0|intval }}%"></i></div><span>{{ r.progress|pct0 }}</span></div></td><td>{{ r.certifications }}</td></tr>
+        {% empty %}<tr><td colspan="5" class="muted">{% translate "Aucun apprenant." %}</td></tr>{% endfor %}</tbody></table>
+      {% include "partials/pagination.html" %}</div></section>
+  <section class="card"><h2>{% translate "Quiz les plus difficiles" %}</h2>
+    <ul class="list-plain list-lines">{% for h in s.hardest %}<li class="row between"><span><strong>{{ h.quiz.course.title }}</strong><br><span class="muted small">{{ h.quiz.get_difficulty_display }} · {% blocktranslate trimmed count n=h.attempts %}{{ n }} tentative{% plural %}{{ n }} tentatives{% endblocktranslate %}</span></span><span class="badge {% if h.average < 50 %}danger{% else %}warning{% endif %}">{{ h.average|pct0 }}</span></li>
+      {% empty %}<li class="muted">{% translate "Pas encore de données." %}</li>{% endfor %}</ul></section>
+</div>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "layouts/admin.html" %}
+{% load i18n savoir_tags %}
+{% block title %}{% if course %}{% translate "Modifier un cours" %}{% else %}{% translate "Ajouter un cours" %}{% endif %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <span class="eyebrow">{% translate "Espace administrateur" %}</span>
+  <h1>{% if course %}{% translate "Modifier un cours" %}{% else %}{% translate "Ajouter un cours" %}{% endif %}</h1>
+  <p class="crumbs"><a href="{% url 'backoffice:catalog' %}">{% translate "Catalogue" %}</a><span class="sep">/</span>{% if course %}{{ course.subject.name }}<span class="sep">/</span>{{ course.title }}{% else %}{% translate "Nouveau cours" %}{% endif %}</p>
+</div></div>
+{% if error_count %}<div class="alert error">! {% blocktranslate trimmed count n=error_count %}{{ n }} champ à corriger. Votre saisie est conservée.{% plural %}{{ n }} champs à corriger. Votre saisie est conservée.{% endblocktranslate %}</div>{% endif %}
+<form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}
+<div class="split">
+  <section class="card">
+    {% include "partials/field.html" with field=form.title %}
+    <div class="grid cols-2" style="gap:0 1rem">
+      <div>{% include "partials/field.html" with field=form.domain %}</div>
+      <div>{% include "partials/field.html" with field=form.subject %}</div>
+    </div>
+    {% include "partials/field.html" with field=form.description %}
+    <div class="grid cols-2" style="gap:0 1rem">
+      <div class="field{% if form.course_pdf.errors %} has-error{% endif %}"><span class="label">{{ form.course_pdf.label }}</span>
+        <div class="dropzone">{% icon "upload" "lg" %}<strong data-file-name>{% if course %}{% translate "Fichier actuel conservé" %}{% else %}{% translate "Aucun fichier sélectionné" %}{% endif %}</strong><span class="small">{% translate "Glissez le PDF ou cliquez" %}</span>{{ form.course_pdf }}</div>
+        {% if course %}<p class="hint"><a href="{% url 'catalog:course_file' course.id 'cours' %}" target="_blank" rel="noopener">{% translate "Voir le PDF actuel" %}</a>{% if course.page_count %} · {% blocktranslate trimmed count n=course.page_count %}{{ n }} page{% plural %}{{ n }} pages{% endblocktranslate %}{% endif %}</p>{% endif %}
+        {% for e in form.course_pdf.errors %}<p class="error">{{ e }}</p>{% endfor %}</div>
+      <div class="field{% if form.summary_pdf.errors %} has-error{% endif %}"><span class="label">{{ form.summary_pdf.label }}</span>
+        <div class="dropzone">{% icon "upload" "lg" %}<strong data-file-name>{% if course.summary_pdf %}✓ {% translate "Résumé présent" %}{% else %}{% translate "Facultatif" %}{% endif %}</strong><span class="small">{% translate "Glissez le PDF ou cliquez" %}</span>{{ form.summary_pdf }}</div>
+        {% if course.summary_pdf %}<label class="check small mt-1">{{ form.remove_summary }} {{ form.remove_summary.label }}</label>{% endif %}
+        {% for e in form.summary_pdf.errors %}<p class="error">{{ e }}</p>{% endfor %}</div>
+    </div>
+    <div class="field"><span class="label">{{ form.status.label }}</span>
+      <div class="radio-pills">{% for r in form.status %}<label>{{ r.tag }} {{ r.choice_label }}</label>{% endfor %}</div></div>
+    <div class="btn-row"><button class="btn primary" type="submit">{% translate "Enregistrer le cours" %}</button><a class="btn" href="{% if course %}{% url 'backoffice:catalog' %}?branche={{ course.subject.domain.branch_id }}&domaine={{ course.subject.domain_id }}&matiere={{ course.subject_id }}{% else %}{% url 'backoffice:courses' %}{% endif %}">{% translate "Annuler" %}</a></div>
+  </section>
+  <aside class="stack">
+    {% if course %}
+    <section class="card">
+      <h2>{% translate "Détails du cours" %}</h2>
+      <dl class="kv">
+        <dt>{% translate "Statut" %}</dt><dd><span class="badge {% if course.status == 'published' %}success{% elif course.status == 'archived' %}grey{% else %}warning{% endif %}">{{ course.get_status_display }}</span></dd>
+        <dt>{% translate "Créé par" %}</dt><dd>{{ course.created_by.first_name|slice:":1" }}. {{ course.created_by.last_name }}</dd>
+        <dt>{% translate "Mis à jour" %}</dt><dd>{{ course.updated_at|date:"j M Y" }}</dd>
+        <dt>{% translate "Quiz liés" %}</dt><dd>{{ details.quizzes|default:"—" }}</dd>
+        <dt>{% translate "Lecteurs" %}</dt><dd>{{ details.readers }}</dd>
+        <dt>{% translate "Tentatives" %}</dt><dd>{{ details.attempts }}</dd>
+      </dl>
+      <div class="btn-row mt-2"><a class="btn sm" href="{% url 'backoffice:quizzes' %}?q={{ course.title|urlencode }}">{% translate "Gérer les quiz" %}</a><a class="btn sm" href="{% url 'backoffice:imports' %}?cours={{ course.id }}">{% translate "Importer des questions" %}</a></div>
+    </section>
+    {% endif %}
+    <section class="card soft">
+      <h2>{% translate "Avant de publier" %}</h2>
+      <p class="small mb-1">{% translate "Seuls les cours publiés sont visibles et téléchargeables par les apprenants." %}</p>
+      <p class="small mb-1">{% translate "Un cours enregistré en brouillon peut être complété avant publication." %}</p>
+      <p class="small mb-0">{% translate "À la première publication, les apprenants qui l’ont choisi sont prévenus (cloche et e-mail)." %}</p>
+    </section>
+    {% if course %}<a class="btn danger-ghost" href="{% url 'backoffice:course_delete' course.id %}">{% icon "trash" "sm" %} {% translate "Archiver ou supprimer ce cours" %}</a>{% endif %}
+  </aside>
+</div>
+</form>
+{{ subject_domains|json_script:"subject-domains" }}
+<script>window.SUBJECT_DOMAINS = JSON.parse(document.getElementById("subject-domains").textContent);</script>
+{% endblock %}

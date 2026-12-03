@@ -1,0 +1,11 @@
+{% load i18n savoir_tags %}{% subject_image course.subject as img %}
+<article class="course-card">
+  <div class="cover{% if img %} has-img{% endif %}">{% if img %}<img src="{{ img }}" alt="" loading="lazy">{% else %}<span>{{ course.subject.name }}</span>{% endif %}</div>
+  <div class="body">
+    <span class="tag{% if not public %} pill{% endif %}" style="align-self:flex-start">{{ course.subject.name }}</span>
+    <h3>{{ course.title }}</h3>
+    {% if course.description %}<p class="muted small mb-0">{{ course.description|truncatechars:80 }}</p>{% endif %}
+    <span class="meta">{% if course.page_count %}{% blocktranslate trimmed count n=course.page_count %}{{ n }} page{% plural %}{{ n }} pages{% endblocktranslate %} · {% endif %}{% if course.n_quiz %}{% blocktranslate trimmed count n=course.n_quiz %}{{ n }} niveau de quiz{% plural %}{{ n }} niveaux de quiz{% endblocktranslate %}{% else %}{% translate "Résumé téléchargeable" %}{% endif %}</span>
+    <div class="foot"><a href="{% url 'catalog:course' course.id %}"><strong>{% if public %}{% translate "Découvrir" %}{% else %}{% translate "Découvrir le cours" %}{% endif %}</strong> {% icon "arrow-up-right" "sm" %}</a></div>
+  </div>
+</article>

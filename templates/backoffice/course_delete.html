@@ -1,0 +1,18 @@
+{% extends "layouts/admin.html" %}
+{% load i18n savoir_tags %}
+{% block title %}{% translate "Supprimer un cours" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div><span class="eyebrow">{% translate "Espace administrateur" %}</span><h1>{% translate "Archiver ou supprimer" %}</h1></div></div>
+<div class="impact">
+  <div><h3>{% blocktranslate trimmed with title=course.title %}Supprimer « {{ title }} » ?{% endblocktranslate %}</h3>
+    <ul><li>{% blocktranslate trimmed count n=impact.quizzes %}{{ n }} quiz supprimé{% plural %}{{ n }} quiz supprimés{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed count n=impact.questions %}{{ n }} question supprimée{% plural %}{{ n }} questions supprimées{% endblocktranslate %}</li>
+      <li>{% blocktranslate trimmed count n=impact.attempts with l=impact.learners %}{{ n }} tentative perdue ({{ l }} apprenant(s)){% plural %}{{ n }} tentatives perdues ({{ l }} apprenant(s)){% endblocktranslate %}</li></ul>
+    <p class="small mt-1 mb-0">{% translate "L’archivage masque le cours sans rien effacer : c’est l’option conseillée si des apprenants l’ont déjà suivi." %}</p></div>
+  <form method="post" class="btn-row">{% csrf_token %}
+    <a class="btn white" href="{% url 'backoffice:course_edit' course.id %}">{% translate "Annuler" %}</a>
+    {% if not course.is_archived %}<button class="btn" type="submit" name="action" value="archive">{% icon "archive" "sm" %} {% translate "Archiver" %}</button>{% endif %}
+    <button class="btn danger" type="submit" name="action" value="delete">{% translate "Supprimer définitivement" %}</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "layouts/admin.html" %}
+{% load i18n savoir_tags %}
+{% block title %}{% translate "Vue d’ensemble" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <span class="eyebrow">{% translate "Espace administrateur" %}</span>
+  <h1>{% translate "Vue d’ensemble" %}</h1>
+  <p>{% translate "Pilotez les contenus et accompagnez la réussite des apprenants." %}</p>
+</div><a class="btn primary" href="{% url 'backoffice:course_add' %}">{% icon "plus" "sm" %} {% translate "Ajouter un cours" %}</a></div>
+<div class="grid cols-4">
+  <a class="card stat" href="{% url 'backoffice:users' %}?role=learner" style="color:inherit;text-decoration:none"><p class="label">{% translate "Apprenants" %}</p><span class="value">{{ learners }}</span><span class="sub">{% blocktranslate trimmed with n=learners_new %}+{{ n }} ce mois{% endblocktranslate %}</span></a>
+  <a class="card stat" href="{% url 'backoffice:courses' %}" style="color:inherit;text-decoration:none"><p class="label">{% translate "Cours" context "pluriel" %}</p><span class="value">{{ courses }}</span><span class="sub">{% blocktranslate trimmed count n=drafts %}{{ n }} brouillon{% plural %}{{ n }} brouillons{% endblocktranslate %}</span></a>
+  <a class="card stat" href="{% url 'backoffice:catalog' %}" style="color:inherit;text-decoration:none"><p class="label">{% translate "Matières" %}</p><span class="value">{{ subjects }}</span><span class="sub">{% blocktranslate trimmed count n=domains %}Dans {{ n }} domaine{% plural %}Dans {{ n }} domaines{% endblocktranslate %}</span></a>
+  <a class="card stat" href="{% url 'backoffice:quizzes' %}" style="color:inherit;text-decoration:none"><p class="label">{% translate "Quiz" %}</p><span class="value">{{ quizzes }}</span><span class="sub">{% blocktranslate trimmed count n=questions %}{{ n }} question{% plural %}{{ n }} questions{% endblocktranslate %}</span></a>
+</div>
+<div class="split mt-2">
+  <section class="card">
+    <div class="card-head"><div><h2>{% translate "L’apprentissage en mouvement" %}</h2><p class="muted small mb-0">{% translate "Quiz passés par semaine" %}</p></div><span class="badge">{% blocktranslate trimmed with n=week_total %}{{ n }} sur 7 semaines{% endblocktranslate %}</span></div>
+    {% include "backoffice/_bar_chart.html" %}
+  </section>
+  <section class="card">
+    <h2>{% translate "Brouillons à finaliser" %}</h2>
+    <ul class="list-plain list-lines">
+      {% for c in drafts_list %}<li class="row between"><span><strong>{{ c.title }}</strong><br><span class="muted small">{{ c.subject.name }} · {{ c.updated_at|ago }}</span></span><a class="link" href="{% url 'backoffice:course_edit' c.id %}">{% translate "Modifier" %}</a></li>
+      {% empty %}<li class="muted">{% translate "Aucun brouillon." %}</li>{% endfor %}
+    </ul>
+  </section>
+</div>
+<div class="card-head mt-3"><h2>{% translate "Dernières activités" %}</h2><a class="link" href="{% url 'backoffice:activity' %}">{% translate "Tout le journal" %} {% icon "arrow-right" "sm" %}</a></div>
+<div class="table-wrap">{% include "backoffice/_activity_list.html" %}</div>
+{% endblock %}

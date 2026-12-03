@@ -1,0 +1,64 @@
+{% extends "layouts/admin.html" %}
+{% load i18n savoir_tags %}
+{% block title %}{% translate "Imports Excel" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <span class="eyebrow">{% translate "Espace administrateur" %}</span>
+  <h1>{% translate "Importer une banque de questions" %}</h1>
+  <p class="crumbs">{% translate "Imports Excel" %}<span class="sep">/</span>{% translate "Nouvel import" %}</p>
+</div></div>
+<div class="split wide-side">
+  <section class="stack">
+    <form method="post" enctype="multipart/form-data" class="card" novalidate>{% csrf_token %}
+      <h2>{% translate "1. Choisir votre banque" %}</h2>
+      <div class="grid cols-2" style="gap:0 1rem">
+        <div>{% include "partials/field.html" with field=form.course %}</div>
+        <div>{% include "partials/field.html" with field=form.difficulty %}</div>
+      </div>
+      <div class="field{% if form.file.errors %} has-error{% endif %}"><span class="label">{{ form.file.label }}</span>
+        <div class="dropzone">{% icon "upload" "lg" %}<strong data-file-name>{% translate "Glissez un fichier .xlsx ici" %}</strong><span class="small">{% translate "ou cliquez pour le choisir · 5 Mo maximum" %}</span>{{ form.file }}</div>
+        {% for e in form.file.errors %}<p class="error">{{ e }}</p>{% endfor %}</div>
+      <div class="row between flexwrap"><button class="btn primary" type="submit">{% translate "Lancer l’import" %}</button><span class="muted small">{% translate "Format .xlsx · le quiz est créé s’il n’existe pas (en brouillon)" %}</span></div>
+    </form>
+
+    <section class="card">
+      <h2>{% translate "2. Résultat de l’import" %}</h2>
+      {% if report %}
+        <div class="row flexwrap mb-2"><span class="badge success">{% icon "check" "sm" %} {% blocktranslate trimmed count n=report.imported %}{{ n }} ligne importée{% plural %}{{ n }} lignes importées{% endblocktranslate %}</span>
+          <span class="badge {% if report.rejected_count %}danger{% else %}grey{% endif %}">{% blocktranslate trimmed count n=report.rejected_count %}{{ n }} ligne rejetée{% plural %}{{ n }} lignes rejetées{% endblocktranslate %}</span></div>
+        {% if report.rejected %}
+        <div class="table-wrap"><table class="data"><thead><tr><th>{% translate "Ligne" %}</th><th>{% translate "Motif" %}</th></tr></thead>
+          <tbody>{% for line, reason in report.rejected %}<tr><td class="strong">{% blocktranslate trimmed %}Ligne {{ line }}{% endblocktranslate %}</td><td>{{ reason }}</td></tr>{% endfor %}</tbody></table></div>
+        <div class="row between flexwrap mt-2"><span class="muted small">{% translate "Corrigez les lignes rejetées puis relancez l’import." %}</span>
+          <a class="btn" href="{% url 'backoffice:import_report' report.record.pk %}">{% icon "download" "sm" %} {% translate "Télécharger le rapport" %}</a></div>
+        {% endif %}
+        <a class="link mt-2" href="{% url 'backoffice:quizzes' %}?q={{ report.record.course.title|urlencode }}">{% translate "Voir le quiz" %} {% icon "arrow-right" "sm" %}</a>
+      {% else %}<p class="muted mb-0">{% translate "Le résultat (lignes importées et rejetées, avec leur motif) s’affiche ici après l’import." %}</p>{% endif %}
+    </section>
+  </section>
+  <aside class="stack">
+    <section class="card">
+      <h2>{% translate "Format attendu" %}</h2>
+      <dl class="kv" style="grid-template-columns:auto 1fr">
+        <dt><code>enonce</code></dt><dd style="text-align:left;font-weight:400">{% translate "Texte de la question" %}</dd>
+        <dt><code>choix_1 … choix_4</code></dt><dd style="text-align:left;font-weight:400">{% translate "Libellés des choix (2 minimum)" %}</dd>
+        <dt><code>bonne_reponse</code></dt><dd style="text-align:left;font-weight:400">{% translate "Numéro du choix correct" %}</dd>
+        <dt><code>explication</code></dt><dd style="text-align:left;font-weight:400">{% translate "Texte de correction" %}</dd>
+        <dt><code>points</code></dt><dd style="text-align:left;font-weight:400">{% translate "Valeur de la question" %}</dd>
+      </dl>
+      <a class="btn block mt-2" href="{% url 'backoffice:import_template' %}">{% icon "download" "sm" %} {% translate "Télécharger le modèle .xlsx" %}</a>
+    </section>
+  </aside>
+</div>
+<h2 class="mt-3">{% translate "Historique des imports" %}</h2>
+<div class="table-wrap">
+  <table class="data">
+    <thead><tr><th>{% translate "Fichier" %}</th><th>{% translate "Cours" %}</th><th>{% translate "Importé par" %}</th><th>{% translate "Date" %}</th><th>{% translate "Importées" %}</th><th>{% translate "Rejetées" %}</th><th class="actions"></th></tr></thead>
+    <tbody>
+      {% for h in history %}<tr><td class="strong">{{ h.file_name }}</td><td>{{ h.course.title }}{% if h.difficulty %} · <span class="muted">{{ h.get_difficulty_display }}</span>{% endif %}</td><td>{{ h.imported_by.full_name }}</td><td class="nowrap">{{ h.imported_at|date:"j M Y H:i" }}</td><td>{{ h.rows_imported }}</td><td>{{ h.rows_rejected }}</td>
+        <td class="actions">{% if h.rows_rejected and h.report %}<a class="link" href="{% url 'backoffice:import_report' h.pk %}">{% translate "Rapport" %}</a>{% endif %}</td></tr>
+      {% empty %}<tr><td colspan="7" class="muted">{% translate "Aucun import pour le moment." %}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

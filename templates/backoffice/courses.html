@@ -1,0 +1,17 @@
+{% extends "layouts/admin.html" %}
+{% load i18n savoir_tags %}
+{% block title %}{% translate "Cours" context "pluriel" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <span class="eyebrow">{% translate "Espace administrateur" %}</span>
+  <h1>{% translate "Cours" context "pluriel" %}</h1>
+  <p>{% translate "Seuls les cours publiés sont visibles et téléchargeables par les apprenants." %}</p>
+</div><a class="btn primary" href="{% url 'backoffice:course_add' %}">{% icon "plus" "sm" %} {% translate "Ajouter un cours" %}</a></div>
+<form method="get" class="row flexwrap mb-2">
+  <input type="search" name="q" value="{{ q }}" placeholder="{% translate 'Titre du cours…' %}" style="max-width:280px" aria-label="{% translate 'Titre du cours' %}">
+  <select name="matiere" style="max-width:220px" aria-label="{% translate 'Matière' %}" data-autosubmit><option value="">{% translate "Toutes les matières" %}</option>{% for s in subjects %}<option value="{{ s.id }}"{% if subject == s.id|stringformat:'s' %} selected{% endif %}>{{ s.name }}</option>{% endfor %}</select>
+  <select name="statut" style="max-width:220px" aria-label="{% translate 'Statut' %}" data-autosubmit><option value="">{% translate "Publiés et brouillons" %}</option>{% for v, l in statuses %}<option value="{{ v }}"{% if status == v %} selected{% endif %}>{{ l }}</option>{% endfor %}</select>
+  <button class="btn" type="submit">{% icon "filter" "sm" %} {% translate "Filtrer" %}</button>
+</form>
+{% include "backoffice/_course_table.html" with rows=page.object_list %}
+{% endblock %}

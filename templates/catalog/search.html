@@ -1,0 +1,12 @@
+{% extends "layouts/learner.html" %}
+{% load i18n savoir_tags %}
+{% block title %}{% translate "Recherche" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <span class="eyebrow">{% translate "Recherche" %}</span>
+  <h1>{% if q %}{% blocktranslate trimmed %}Résultats pour « {{ q }} »{% endblocktranslate %}{% else %}{% translate "Rechercher un cours" %}{% endif %}</h1>
+</div></div>
+{% if subjects %}<h2>{% translate "Matières" %}</h2><div class="pill-list mb-2">{% for s in subjects %}<a class="badge" href="{% url 'catalog:subject' s.id %}">{{ s.name }} · {{ s.domain.name }}</a>{% endfor %}</div>{% endif %}
+<h2 class="mt-2">{% translate "Cours" context "pluriel" %}</h2>
+{% if q %}{% include "catalog/_course_rows.html" %}{% else %}<p class="muted">{% translate "Saisissez un mot-clé dans la barre de recherche." %}</p>{% endif %}
+{% endblock %}

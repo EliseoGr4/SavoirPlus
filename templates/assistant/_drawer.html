@@ -1,0 +1,5 @@
+{% load i18n savoir_tags %}
+<div class="backdrop" data-drawer-backdrop hidden></div>
+<aside class="drawer" data-drawer aria-label="{% translate 'Assistant pédagogique' %}" aria-hidden="true">
+  {% include "assistant/_chat.html" with drawer=True current=None thread=None %}
+</aside>

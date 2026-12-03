@@ -1,0 +1,23 @@
+{% extends "layouts/auth.html" %}
+{% load i18n savoir_tags %}
+{% block title %}{% if admin_mode %}{% translate "Connexion administrateur" %}{% else %}{% translate "Connexion" %}{% endif %}{% endblock %}
+{% block kicker %}{% if admin_mode %}{% translate "Administration" %}{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block side_title %}{% if admin_mode %}{% translate "Les bons outils pour transmettre le savoir." %}{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block side_text %}{% if admin_mode %}{% translate "Cours, quiz, utilisateurs : pilotez votre plateforme depuis un espace dédié." %}{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block top %}{% if admin_mode %}<span class="badge">{% icon "lock" "sm" %} {% translate "Espace réservé aux administrateurs" %}</span>{% else %}<span>{% translate "Pas encore de compte ?" %} <a href="{% url 'accounts:register' %}"><strong>{% translate "S’inscrire" %}</strong></a></span>{% endif %}{% endblock %}
+{% block content %}
+<h2>{% if admin_mode %}{% translate "Connexion administrateur" %}{% else %}{% translate "Heureux de vous revoir." %}{% endif %}</h2>
+<p class="muted">{% if admin_mode %}{% translate "Gérez les cours, les quiz et les comptes." %}{% else %}{% translate "Retrouvez vos cours et vos progrès." %}{% endif %}</p>
+<form method="post" novalidate>{% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert error">{{ form.non_field_errors.0 }}</div>{% endif %}
+  <input type="hidden" name="next" value="{{ next }}">
+  {% include "partials/field.html" with field=form.username %}
+  {% include "partials/field.html" with field=form.password %}
+  <div class="row between mb-2">
+    <label class="check">{{ form.remember }} {{ form.remember.label }}</label>
+    <a class="small" href="{% url 'accounts:password_reset' %}"><strong>{% translate "Mot de passe oublié ?" %}</strong></a>
+  </div>
+  <button class="btn primary block lg" type="submit">{% translate "Se connecter" %} {% icon "arrow-right" "sm" %}</button>
+</form>
+<p class="muted small mt-3">{% if admin_mode %}{% icon "lock" "sm" %} {% translate "Accès sécurisé · Rôle administrateur requis" %} · <a href="{% url 'accounts:login' %}">{% translate "Connexion apprenant" %}</a>{% else %}{% translate "Vos données restent privées et sécurisées." %} · <a href="{% url 'accounts:admin_login' %}">{% translate "Accès administrateur" %}</a>{% endif %}</p>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "layouts/learner.html" %}
+{% load i18n savoir_tags %}
+{% block title %}{% translate "Quiz" %} · {{ course.title }}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <span class="eyebrow">{% translate "Apprendre, un peu chaque jour" %}</span>
+  <h1>{% if attempt.is_practice %}{% translate "Révision de mes erreurs" %}{% else %}{% blocktranslate trimmed with level=quiz.get_difficulty_display|lower %}Quiz · Niveau {{ level }}{% endblocktranslate %}{% endif %}</h1>
+  <p class="crumbs">{{ course.subject.name }}<span class="sep">/</span><a href="{% url 'catalog:course' course.id %}">{{ course.title }}</a><span class="sep">/</span>{% translate "Quiz" %}</p>
+</div>
+{% if attempt.deadline %}<div class="timer" data-deadline="{{ attempt.deadline|date:'c' }}" role="timer" aria-label="{% translate 'Temps restant' %}">{% icon "clock" "sm" %}<span>--:--</span></div>{% endif %}
+</div>
+
+<form method="post" id="quiz-form" action="{% url 'learning:take' attempt.pk %}">{% csrf_token %}
+  <input type="hidden" name="current" value="{{ index }}">
+  <div class="split">
+    <section>
+      <div class="card quiz-card">
+        <div class="row between flexwrap">
+          <span class="chip {{ quiz.difficulty }}">{{ quiz.get_difficulty_display|upper }}</span>
+          <span class="muted small"><strong><span data-answered>{{ answered_count }}</span> / {{ total }}</strong> · {% translate "réponses enregistrées" %}</span>
+        </div>
+        <div class="meter mt-1"><i id="quiz-meter" style="width:{{ answered_percent }}%"></i></div>
+        <p class="eyebrow mt-2 mb-0">{% blocktranslate trimmed with i=index|stringformat:"02d" n=total|stringformat:"02d" %}Question {{ i }} / {{ n }}{% endblocktranslate %} · {% blocktranslate trimmed count p=question.points|intval %}{{ p }} point{% plural %}{{ p }} points{% endblocktranslate %}</p>
+        <h2 class="quiz-statement" id="question-title">{{ question.statement|linebreaksbr }}</h2>
+        <fieldset class="choices" style="border:0;padding:0;margin:0" aria-labelledby="question-title">
+          {% for c in question.ordered_choices %}
+          <label class="choice{% if c.id == selected %} selected{% endif %}"><input type="radio" name="choice" value="{{ c.id }}"{% if c.id == selected %} checked{% endif %}> <span>{{ c.label }}</span></label>
+          {% endfor %}
+        </fieldset>
+        <div class="row between flexwrap mt-2">
+          <button class="btn" type="submit" name="goto" value="{{ index|add:'-1' }}"{% if index == 1 %} disabled{% endif %}>{% icon "arrow-left" "sm" %} {% translate "Question précédente" %}</button>
+          <span class="saved-flag{% if selected %} show{% endif %}" id="saved-flag" role="status">{% icon "check" "sm" %} {% translate "Réponse enregistrée" %}</span>
+          {% if index < total %}<button class="btn primary" type="submit" name="goto" value="{{ index|add:'1' }}">{% translate "Question suivante" %} {% icon "arrow-right" "sm" %}</button>
+          {% else %}<button class="btn primary" type="submit" name="submit" value="1" data-submit-quiz data-confirm-left="{% translate 'Terminer votre quiz ? %n question(s) sont encore sans réponse : elles compteront pour zéro.' %}" data-confirm-ok="{% translate 'Terminer et soumettre votre quiz ?' %}">{% translate "Terminer" %}</button>{% endif %}
+        </div>
+        {% if selected %}<button class="link small mt-1" type="submit" name="clear" value="1">{% translate "Effacer ma réponse" %}</button>{% endif %}
+      </div>
+    </section>
+    <aside class="stack">
+      <section class="card">
+        <h2>{% translate "Votre parcours" %}</h2>
+        <div class="qnav" role="navigation" aria-label="{% translate 'Questions' %}">
+          {% for item in navigation %}<button type="submit" name="goto" value="{{ item.n }}" class="{{ item.state }}" aria-label="{% blocktranslate trimmed with n=item.n %}Question {{ n }}{% endblocktranslate %}"{% if item.state == 'current' %} aria-current="step"{% endif %}>{{ item.n }}</button>{% endfor %}
+        </div>
+        <p class="muted small mt-2 mb-0">{% translate "Vert : répondu · Orange : actuelle · Gris : sans réponse" %}</p>
+        <div class="alert warning mt-2 mb-0" data-remaining-box{% if not unanswered_count %} hidden{% endif %}>! <span><span data-remaining>{{ unanswered_count }}</span> {% translate "question(s) restent sans réponse" %}</span></div>
+      </section>
+      <section class="card">
+        <button class="btn primary block" type="submit" name="submit" value="1" data-submit-quiz data-confirm-left="{% translate 'Terminer votre quiz ? %n question(s) sont encore sans réponse : elles compteront pour zéro.' %}" data-confirm-ok="{% translate 'Terminer et soumettre votre quiz ?' %}">{% translate "Terminer et soumettre" %}</button>
+        <p class="muted small mt-1 mb-0">{% translate "Une confirmation précède la soumission. Les questions sans réponse comptent pour zéro." %}</p>
+      </section>
+    </aside>
+  </div>
+</form>
+{% endblock %}

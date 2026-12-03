@@ -1,0 +1,71 @@
+{% extends "layouts/admin.html" %}
+{% load i18n savoir_tags %}
+{% block title %}{{ quiz.title }}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <span class="eyebrow">{% translate "Quiz et questions" %}</span>
+  <h1>{{ quiz.course.title }} <span class="chip {{ quiz.difficulty }}" style="vertical-align:middle">{{ quiz.get_difficulty_display }}</span></h1>
+  <p class="crumbs"><a href="{% url 'backoffice:quizzes' %}">{% translate "Quiz et questions" %}</a><span class="sep">/</span>{{ quiz.course.subject.name }}<span class="sep">/</span>{{ quiz.course.title }}</p>
+</div>
+<div class="btn-row"><a class="btn" href="{% url 'backoffice:imports' %}?cours={{ quiz.course_id }}">{% icon "upload" "sm" %} {% translate "Importer Excel" %}</a>
+  <a class="btn danger-ghost" href="{% url 'backoffice:quiz_delete' quiz.id %}">{% icon "trash" "sm" %} {% translate "Supprimer le quiz" %}</a></div></div>
+
+<div class="split wide-side">
+  <section class="stack">
+    <div class="table-wrap">
+      <table class="data">
+        <thead><tr><th>#</th><th>{% translate "Énoncé" %}</th><th>{% translate "Choix" %}</th><th>{% translate "Points" %}</th><th class="actions"></th></tr></thead>
+        <tbody>
+          {% for q in questions %}
+          <tr class="{% if question and q.pk == question.pk %}selected{% endif %}"><td>{{ forloop.counter }}</td><td><span class="strong">{{ q.statement|truncatechars:90 }}</span>{% if not q.explanation %}<br><span class="badge warning">{% translate "Sans explication" %}</span>{% endif %}</td>
+            <td>{{ q.choices.all|length }}</td><td>{{ q.points|points }}</td>
+            <td class="actions"><a class="link" href="?question={{ q.pk }}#editeur">{% translate "Modifier" %}</a>
+              <form method="post" action="{% url 'backoffice:question_delete' q.pk %}">{% csrf_token %}<button class="link danger" type="submit" style="margin-left:.6rem" data-confirm="{% translate 'Supprimer cette question ?' %}">{% translate "Supprimer" %}</button></form></td></tr>
+          {% empty %}<tr><td colspan="5" class="muted">{% translate "Aucune question : ajoutez-en ci-dessous ou importez un fichier Excel." %}</td></tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    <form method="post" class="card" id="editeur" novalidate action="{% if question %}{% url 'backoffice:question_edit' question.pk %}{% else %}{% url 'backoffice:question_add' quiz.pk %}{% endif %}">{% csrf_token %}
+      <div class="card-head"><h2>{% if question %}{% translate "Modifier une question" %}{% else %}{% translate "Ajouter une question" %}{% endif %}</h2>
+        {% if question %}<a class="link" href="{% url 'backoffice:quiz' quiz.pk %}#editeur">{% icon "plus" "sm" %} {% translate "Nouvelle question" %}</a>{% endif %}</div>
+      {% include "partials/field.html" with field=question_form.statement %}
+      <div class="field{% if question_form.correct.errors %} has-error{% endif %}">
+        <span class="label">{% translate "Choix de réponse" %} <span class="muted" style="font-weight:400">· {% translate "Sélectionnez l’unique bonne réponse" %}</span></span>
+        <div class="choice-grid">
+          {% for f, value in question_form.choice_rows %}
+          <label class="choice-edit"><input type="radio" name="correct" value="{{ value }}"{% if question_form.correct.value|stringformat:"s" == value %} checked{% endif %} aria-label="{% blocktranslate trimmed %}Choix {{ value }} correct{% endblocktranslate %}">{{ f }}</label>
+          {% endfor %}
+        </div>
+        {% for e in question_form.correct.errors %}<p class="error">{{ e }}</p>{% endfor %}
+        {% for f, value in question_form.choice_rows %}{% for e in f.errors %}<p class="error">{{ f.label }} : {{ e }}</p>{% endfor %}{% endfor %}
+      </div>
+      <div class="grid cols-2" style="grid-template-columns:minmax(0,1fr) 120px;gap:0 1rem">
+        <div>{% include "partials/field.html" with field=question_form.explanation %}</div>
+        <div>{% include "partials/field.html" with field=question_form.points %}</div>
+      </div>
+      <div class="btn-row"><button class="btn primary" type="submit">{% translate "Enregistrer la question" %}</button>
+        {% if not question %}<button class="btn" type="submit" name="add_another" value="1">{% translate "Enregistrer et ajouter une autre" %}</button>{% endif %}</div>
+    </form>
+  </section>
+
+  <aside class="stack">
+    <form method="post" action="{% url 'backoffice:quiz_edit' quiz.pk %}" class="card" novalidate>{% csrf_token %}
+      <h2>{% translate "Réglages du quiz" %}</h2>
+      {% if quiz_form.non_field_errors %}<div class="alert error">{{ quiz_form.non_field_errors.0 }}</div>{% endif %}
+      {% include "backoffice/_quiz_fields.html" with form=quiz_form %}
+      <button class="btn primary block" type="submit">{% translate "Enregistrer" %}</button>
+      <p class="muted small mt-1 mb-0">{% blocktranslate trimmed count n=attempts %}{{ n }} tentative soumise.{% plural %}{{ n }} tentatives soumises.{% endblocktranslate %}</p>
+    </form>
+    <section class="card soft">
+      <h2>{% translate "Questions utiles, quiz fiables." %}</h2>
+      <ul class="checklist">
+        <li>{% if checks.two_choices %}{% icon "check" %}{% else %}{% icon "x" %}{% endif %} {% translate "Au moins deux choix" %}</li>
+        <li>{% if checks.one_correct %}{% icon "check" %}{% else %}{% icon "x" %}{% endif %} {% translate "Une seule réponse correcte" %}</li>
+        <li>{% if checks.explanations %}{% icon "check" %}{% else %}{% icon "x" %}{% endif %} {% translate "Une explication par question (conseillé)" %}</li>
+        <li>{% icon "check" %} {% translate "Un seul quiz par niveau et par cours" %}</li>
+      </ul>
+    </section>
+  </aside>
+</div>
+{% endblock %}

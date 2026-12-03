@@ -1,0 +1,5 @@
+{% load i18n savoir_tags %}<ul class="activity-list">
+  {% for a in activities %}
+  <li>{% icon "check" %}<strong>{{ a.get_kind_display }}</strong><span class="muted">{{ a.label }}{% if a.detail %} · {{ a.detail }}{% endif %}</span><time datetime="{{ a.created_at|date:'c' }}">{{ a.created_at|ago }}</time></li>
+  {% empty %}<li style="display:block"><p class="muted mb-0">{% translate "Aucune activité enregistrée pour le moment." %}</p></li>{% endfor %}
+</ul>

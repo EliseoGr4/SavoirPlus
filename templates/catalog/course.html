@@ -1,0 +1,87 @@
+{% extends "layouts/learner.html" %}
+{% load i18n static savoir_tags %}
+{% block title %}{{ course.title }}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <span class="eyebrow">{% translate "Apprendre, un peu chaque jour" %}</span>
+  <h1>{{ course.title }}</h1>
+  <p class="crumbs"><a href="{% url 'catalog:browse' %}?branche={{ course.subject.domain.branch_id }}">{{ course.subject.domain.branch.name }}</a><span class="sep">/</span>{{ course.subject.domain.name }}<span class="sep">/</span><a href="{% url 'catalog:subject' course.subject_id %}">{{ course.subject.name }}</a><span class="sep">/</span>{% translate "Cours" %}</p>
+</div></div>
+{% if not course.is_published %}<div class="alert warning">{% translate "Ce cours n’est pas publié : il n’est visible que par les administrateurs." %}</div>{% endif %}
+
+<div class="split wide-side">
+  <div>
+    <div class="btn-row mb-2">
+      <a class="btn" href="{% url 'catalog:course_file' course.id 'cours' %}?telecharger=1">{% icon "download" "sm" %} {% translate "Cours PDF" %}</a>
+      {% if course.summary_pdf %}<a class="btn" href="{% url 'catalog:course_file' course.id 'resume' %}?telecharger=1">{% icon "download" "sm" %} {% translate "Résumé PDF" %}</a>{% endif %}
+      <button class="btn ghost" type="button" data-offline-save data-course="{{ course.id }}" data-title="{{ course.title }}"
+        data-urls='["{% url 'catalog:course' course.id %}", "{% url 'catalog:course_file' course.id 'cours' %}"{% if course.summary_pdf %}, "{% url 'catalog:course_file' course.id 'resume' %}"{% endif %}]'
+        data-label-save="{% translate 'Disponible hors ligne' %}" data-label-saved="{% translate 'Enregistré hors ligne ✓' %}">{% icon "offline" "sm" %} <span>{% translate "Disponible hors ligne" %}</span></button>
+    </div>
+    <p class="muted small">{% if course.published_at %}{% blocktranslate trimmed with date=course.published_at|date:"j F Y" author=course.created_by.full_name %}Publié le {{ date }} · {{ author }}{% endblocktranslate %}{% endif %}{% if rating.n %} · {{ rating.avg|stars }} <span class="muted">({{ rating.n }})</span>{% endif %}</p>
+
+    <nav class="tabs" aria-label="{% translate 'Sections du cours' %}">
+      <a href="?onglet=apercu" class="{% if tab == 'apercu' %}active{% endif %}">{% translate "Aperçu" %}</a>
+      <a href="?onglet=cours" class="{% if tab == 'cours' %}active{% endif %}">{% translate "Cours" %}</a>
+      {% if course.summary_pdf %}<a href="?onglet=resume" class="{% if tab == 'resume' %}active{% endif %}">{% translate "Résumé PDF" %}</a>{% endif %}
+      <a href="?onglet=avis#avis" class="{% if tab == 'avis' %}active{% endif %}">{% translate "Avis" %}{% if rating.n %} ({{ rating.n }}){% endif %}</a>
+    </nav>
+
+    {% if tab == 'cours' %}
+      {% include "catalog/_reader.html" with kind="cours" record=True %}
+    {% elif tab == 'resume' and course.summary_pdf %}
+      {% include "catalog/_reader.html" with kind="resume" record=False %}
+    {% elif tab == 'avis' %}
+      {% include "catalog/_reviews.html" %}
+    {% else %}
+      <div class="card">
+        <span class="tag pill">{{ course.subject.name }}</span>
+        <h2 class="serif mt-2" style="font-size:1.4rem">{{ course.title }}</h2>
+        <p>{{ course.description|default:_("Aucune description pour ce cours.")|linebreaksbr }}</p>
+        <dl class="kv" style="max-width:420px">
+          {% if course.page_count %}<dt>{% translate "Pages" %}</dt><dd>{{ course.page_count }}</dd>{% endif %}
+          <dt>{% translate "Votre lecture" %}</dt><dd>{% if reading %}{{ reading.percent }} %{% if reading.is_completed %} · {% translate "terminé" %}{% endif %}{% else %}{% translate "Pas encore commencée" %}{% endif %}</dd>
+          <dt>{% translate "Domaine" %}</dt><dd>{{ course.subject.domain.name }}</dd>
+        </dl>
+        <div class="btn-row mt-2"><a class="btn primary" href="?onglet=cours">{% if reading %}{% translate "Reprendre la lecture" %}{% else %}{% translate "Commencer la lecture" %}{% endif %} {% icon "arrow-right" "sm" %}</a></div>
+      </div>
+    {% endif %}
+  </div>
+
+  <aside class="stack">
+    <section class="card">
+      <h2 class="mb-0">{% translate "Prêt à vous tester ?" %}</h2>
+      <p class="muted small">{% translate "Un niveau, un nouveau défi." %}</p>
+      <div class="level-list">
+        {% for l in levels %}
+        <div class="level-item">
+          <h3>{{ l.difficulty.label }}</h3>
+          {% if l.quiz %}
+            <p>{% blocktranslate trimmed count n=l.question_count %}{{ n }} question{% plural %}{{ n }} questions{% endblocktranslate %} · {% if l.best %}{% translate "Meilleur score" %} {{ l.best.score|points }}/{{ l.total|points }}{% else %}{% translate "Pas encore tenté" %}{% endif %}{% if l.quiz.time_limit %} · {% icon "clock" "sm" %} {{ l.quiz.time_limit }} min{% endif %}</p>
+            <form method="post" action="{% url 'learning:start' l.quiz.id %}">{% csrf_token %}
+              <button class="link" type="submit">{% if l.unfinished %}{% translate "Reprendre" %}{% elif l.best %}{% translate "Refaire" %}{% else %}{% translate "Commencer" %}{% endif %} {% icon "arrow-right" "sm" %}</button>
+            </form>
+          {% else %}<p class="mb-0">{% translate "Quiz bientôt disponible." %}</p>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+    <section class="card teal">
+      <h2 class="serif" style="font-size:1.35rem;font-weight:400">{% translate "Pas encore de déclic ?" %}</h2>
+      <p class="muted small">{% translate "L’assistant vous explique ce cours à partir de son contenu, sans quitter la page." %}</p>
+      <button class="btn accent" type="button" data-open-drawer>{% translate "Ouvrir l’assistant" %} {% icon "arrow-up-right" "sm" %}</button>
+    </section>
+    {% if reading %}
+    <section class="card tight">
+      <div class="row between small"><strong>{% translate "Votre lecture" %}</strong><span data-reading-label>{{ reading.percent }} %</span></div>
+      <div class="meter mt-1"><i data-reading-meter style="width:{{ reading.percent }}%"></i></div>
+    </section>
+    {% endif %}
+  </aside>
+</div>
+{% include "assistant/_drawer.html" %}
+{% endblock %}
+{% block extra_js %}
+{% if tab == 'cours' or tab == 'resume' %}<script type="module" src="{% static 'js/reader.js' %}"></script>{% endif %}
+<script src="{% static 'js/assistant.js' %}" defer></script>
+{% endblock %}

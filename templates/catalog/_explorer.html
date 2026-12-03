@@ -1,0 +1,25 @@
+{% load i18n savoir_tags %}
+<nav class="branch-tabs" aria-label="{% translate 'Branches' %}">
+  {% for b in branches %}<a href="?branche={{ b.id }}" class="{% if b.id == branch_id %}active{% endif %}">{{ b.name }}</a>{% endfor %}
+</nav>
+{% for g in groups %}
+<section class="domain-block">
+  <h2>{{ g.domain.name }} <span class="muted small" style="font-weight:400">· {% blocktranslate trimmed count n=g.subjects|length %}{{ n }} matière{% plural %}{{ n }} matières{% endblocktranslate %}</span></h2>
+  <div class="subject-tiles">
+    {% for s in g.subjects %}
+    <a class="subject-tile{% if selected and s.subject.id == selected.id %} active{% endif %}" href="?branche={{ branch_id }}&matiere={{ s.subject.id }}#cours">
+      <strong>{{ s.subject.name }}</strong>
+      <span>{% blocktranslate trimmed count n=s.total %}{{ n }} cours{% plural %}{{ n }} cours{% endblocktranslate %}{% if user.is_authenticated and not public %} · {% if s.tried %}{{ s.percent }} %{% else %}{% translate "À découvrir" %}{% endif %}{% endif %}</span>
+      {% if user.is_authenticated and not public and s.tried %}<div class="meter"><i style="width:{{ s.percent }}%"></i></div>{% endif %}
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% empty %}<div class="empty card">{% icon "grid" %}<p>{% translate "Aucune matière dans cette branche pour le moment." %}</p></div>
+{% endfor %}
+{% if selected %}
+<section id="cours" class="mt-3">
+  <div class="card-head"><h2>{% blocktranslate trimmed with name=selected.name %}Les cours de {{ name }}{% endblocktranslate %}</h2></div>
+  {% include "catalog/_course_rows.html" %}
+</section>
+{% endif %}

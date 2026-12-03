@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load i18n savoir_tags %}
+{% block body %}
+<header class="public-header">
+  <div class="inner">
+    <a class="brand" href="{% url 'home' %}">savoir<span>+</span></a>
+    <nav class="public-nav" aria-label="{% translate 'Navigation principale' %}">
+      <a href="{% url 'catalog:public' %}">{% translate "Formations" %}</a>
+      <a href="{% url 'home' %}#comment">{% translate "Comment ça marche" %}</a>
+      <a href="{% url 'home' %}#assistant">{% translate "Assistant IA" %}</a>
+    </nav>
+    <div class="actions">
+      {% include "partials/topbar_tools.html" %}
+      {% if user.is_authenticated %}
+        <a class="btn primary" href="{% url 'home' %}">{% translate "Mon espace" %} {% icon "arrow-right" "sm" %}</a>
+      {% else %}
+        <a class="btn soft" href="{% url 'accounts:login' %}">{% translate "Se connecter" %}</a>
+        <a class="btn primary" href="{% url 'accounts:register' %}">{% translate "Commencer" %} {% icon "arrow-right" "sm" %}</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+<main id="contenu" tabindex="-1">
+  {% if messages %}<div class="wrap" style="padding-top:1rem">{% include "partials/messages.html" %}</div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="public-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="brand light" href="{% url 'home' %}">savoir<span>+</span></a><p class="mt-2">{% translate "Apprendre avec confiance." %}<br>{% translate "Progresser à son rythme." %}</p></div>
+      <div><h4>{% translate "Explorer" %}</h4><ul>
+        <li><a href="{% url 'catalog:public' %}">{% translate "Formations" %}</a></li>
+        <li><a href="{% url 'learning:progress' %}">{% translate "Progression" %}</a></li>
+        <li><a href="{% url 'learning:certifications' %}">{% translate "Certifications" %}</a></li></ul></div>
+      <div><h4>{% translate "Votre espace" %}</h4><ul>
+        <li><a href="{% url 'accounts:register' %}">{% translate "Créer un compte" %}</a></li>
+        <li><a href="{% url 'accounts:login' %}">{% translate "Se connecter" %}</a></li>
+        <li><a href="{% url 'assistant:home' %}">{% translate "Assistant pédagogique" %}</a></li>
+        <li><a href="{% url 'pages:help' %}">{% translate "Aide" %}</a></li></ul></div>
+    </div>
+    <div class="bottom"><span>© {% now "Y" %} {{ SITE_NAME }}</span><span><a href="{% url 'pages:privacy' %}">{% translate "Confidentialité" %}</a> · <a href="{% url 'pages:terms' %}">{% translate "Conditions d’utilisation" %}</a></span></div>
+  </div>
+</footer>
+{% endblock %}

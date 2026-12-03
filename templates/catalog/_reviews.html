@@ -1,0 +1,26 @@
+{% load i18n savoir_tags %}
+<section class="card" id="avis">
+  <div class="card-head"><h2>{% translate "Avis des apprenants" %}</h2>{% if rating.n %}<span>{{ rating.avg|stars }} <strong>{{ rating.avg|floatformat:1 }}</strong> <span class="muted small">({{ rating.n }})</span></span>{% endif %}</div>
+  {% if can_review %}
+  <form method="post" action="{% url 'catalog:review' course.id %}" class="mb-2">{% csrf_token %}
+    <fieldset style="border:0;padding:0;margin:0 0 .6rem">
+      <legend class="label">{% if my_review %}{% translate "Votre note" %}{% else %}{% translate "Notez ce cours" %}{% endif %}</legend>
+      <div class="rating-input">
+        {% for n in "54321" %}<input type="radio" id="rate-{{ n }}" name="rating" value="{{ n }}"{% if my_review.rating|stringformat:"s" == n %} checked{% endif %}><label for="rate-{{ n }}" title="{{ n }}/5">★</label>{% endfor %}
+      </div>
+    </fieldset>
+    <div class="field"><label for="review-comment">{% translate "Votre avis (facultatif)" %}</label><textarea id="review-comment" name="comment" maxlength="1500" rows="3" placeholder="{% translate 'Ce qui vous a aidé, ce qui pourrait être plus clair…' %}">{{ my_review.comment|default:'' }}</textarea></div>
+    <div class="btn-row"><button class="btn primary" type="submit">{% if my_review %}{% translate "Mettre à jour" %}{% else %}{% translate "Publier mon avis" %}{% endif %}</button>
+      {% if my_review %}<button class="btn danger-ghost" type="submit" name="delete" value="1" data-confirm="{% translate 'Supprimer votre avis ?' %}">{% translate "Supprimer" %}</button>{% endif %}</div>
+  </form>
+  {% endif %}
+  <div>
+    {% for r in reviews %}
+    <article class="review">
+      <div class="row between"><strong>{{ r.user.first_name }} {{ r.user.last_name|slice:":1" }}.</strong><span class="muted small">{{ r.updated_at|date:"j M Y" }}</span></div>
+      {{ r.rating|stars }}
+      {% if r.comment %}<p class="mt-1 mb-0">{{ r.comment|linebreaksbr }}</p>{% endif %}
+    </article>
+    {% empty %}<p class="muted mb-0">{% translate "Aucun avis pour le moment. Soyez le premier à donner le vôtre !" %}</p>{% endfor %}
+  </div>
+</section>

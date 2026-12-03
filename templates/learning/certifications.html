@@ -1,0 +1,57 @@
+{% extends "layouts/learner.html" %}
+{% load i18n savoir_tags %}
+{% block title %}{% translate "Mes certifications" %}{% endblock %}
+{% block content %}
+<div class="page-head"><div>
+  <span class="eyebrow">{% translate "Apprendre, un peu chaque jour" %}</span>
+  <h1>{% translate "Mes certifications" %}</h1>
+  <p>{% translate "Vos compétences méritent d’être reconnues." %}</p>
+</div></div>
+{% if obtained %}
+<p class="eyebrow">{% blocktranslate trimmed count n=obtained|length %}{{ n }} certification obtenue{% plural %}{{ n }} certifications obtenues{% endblocktranslate %}</p>
+<div class="stack">
+{% for c in obtained %}
+<div class="split">
+  <article class="certificate">
+    <div class="code">{% translate "CODE DE VÉRIFICATION" %}<strong>{{ c.certificate_code }}</strong></div>
+    <span class="brand">savoir<span>+</span></span>
+    <p class="eyebrow mt-2">{% translate "Certificat de réussite" %}</p>
+    <h2>{{ c.user.full_name }}</h2>
+    <p class="muted mb-0">{% translate "a validé avec succès le domaine" %}</p>
+    <p class="domain">{{ c.domain.name }}</p>
+    <p class="small mb-0">{% blocktranslate trimmed with avg=c.average_score|pct0 date=c.issued_at|date:"j F Y" %}Moyenne obtenue : {{ avg }} · Délivré le {{ date }}{% endblocktranslate %}</p>
+    <div class="row between mt-2" style="align-items:flex-end"><div class="qr" title="{% translate 'Scannez pour vérifier' %}">{{ c.qr|safe }}</div><span class="serif">{% translate "L’équipe Savoir+" %}</span></div>
+  </article>
+  <aside class="card stack">
+    <a class="btn primary block" href="{% url 'learning:certificate' c.id %}">{% icon "download" "sm" %} {% translate "Télécharger la certification PDF" %}</a>
+    <a class="btn block" href="{% url 'learning:certificate' c.id %}?voir=1" target="_blank" rel="noopener">{% icon "eye" "sm" %} {% translate "Consulter" %}</a>
+    <a class="btn block" href="{{ c.linkedin }}" target="_blank" rel="noopener">{% icon "share" "sm" %} {% translate "Ajouter à LinkedIn" %}</a>
+    <div class="field mb-0"><label for="verify-{{ c.id }}">{% translate "Lien de vérification public" %}</label><input id="verify-{{ c.id }}" type="text" readonly value="{{ c.verify_url }}" onclick="this.select()"></div>
+  </aside>
+</div>
+{% endfor %}
+</div>
+{% else %}
+<div class="card empty">{% icon "award" %}<p>{% translate "Pas encore de certification : validez tous les cours d’un domaine pour l’obtenir." %}</p></div>
+{% endif %}
+{% if others %}
+<h2 class="mt-3">{% translate "Vers vos prochaines certifications" %}</h2>
+<div class="grid cols-3">
+  {% for s in others %}
+  <div class="card">
+    <span class="badge {% if s.started %}warning{% else %}grey{% endif %} upper">{% if s.started %}{% translate "En cours" %}{% else %}{% translate "Non commencé" %}{% endif %}</span>
+    <h3 class="mt-1">{{ s.domain.name }}</h3>
+    {% if s.started %}
+      <p class="small mb-0"><strong>{{ s.average|pct0 }}</strong> {% blocktranslate trimmed with t=s.threshold|pct0 %}sur {{ t }} requis{% endblocktranslate %}</p>
+      <div class="meter big mt-1"><i style="width:{% if s.average > 100 %}100{% else %}{{ s.average|stringformat:'d' }}{% endif %}%"></i><b style="left:{{ s.threshold|stringformat:'d' }}%"></b></div>
+      <p class="muted small mt-1">{% if s.remaining %}{% blocktranslate trimmed count n=s.remaining %}{{ n }} cours reste à tenter.{% plural %}{{ n }} cours restent à tenter.{% endblocktranslate %}{% else %}{% translate "Tous les cours sont tentés : améliorez vos scores pour atteindre le seuil." %}{% endif %}</p>
+      <a class="link" href="{% url 'catalog:browse' %}?branche={{ s.domain.branch_id }}">{% translate "Voir les cours restants" %} {% icon "arrow-right" "sm" %}</a>
+    {% else %}
+      <p class="muted small">{% translate "Commencez par votre premier quiz." %}</p>
+      <a class="link" href="{% url 'catalog:browse' %}?branche={{ s.domain.branch_id }}">{% translate "Découvrir les cours" %} {% icon "arrow-right" "sm" %}</a>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

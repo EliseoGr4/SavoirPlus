@@ -1,0 +1,6 @@
+{% load i18n %}<svg class="chart" viewBox="{{ chart.vb }}" role="img" aria-label="{% translate 'Quiz passés par semaine' %}">
+  {% for g in chart.grid %}<line class="grid-line" x1="28" x2="{{ chart.width }}" y1="{{ g.y }}" y2="{{ g.y }}"/><text class="axis" x="0" y="{{ g.ty }}">{{ g.label }}</text>{% endfor %}
+  {% for b in chart.bars %}<rect class="bar{% if b.last %} last{% endif %}" x="{{ b.x }}" y="{{ b.y }}" width="{{ b.w }}" height="{{ b.h }}" rx="6"><title>{{ b.label }} : {{ b.v }}</title></rect>
+  <text class="val" x="{{ b.cx }}" y="{{ b.ty }}" text-anchor="middle">{{ b.v }}</text>
+  <text class="axis" x="{{ b.cx }}" y="{{ chart.base }}" text-anchor="middle">{{ b.label }}</text>{% endfor %}
+</svg>
