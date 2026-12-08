@@ -2,7 +2,8 @@
 
 **Savoir+** est une plateforme d’apprentissage en ligne (LMS) développée avec **Django 5.2** et **Python 3.12**. Elle permet de structurer des cours PDF, d’évaluer les apprenants par des quiz multi-niveaux, de suivre leur progression, de délivrer des certificats PDF vérifiables par QR code et d’interroger un assistant pédagogique basé sur le contenu des cours.
 
-> Pour les étapes détaillées d’installation et de lancement en local ou avec Docker, consultez le guide **[LANCEMENT.md](./LANCEMENT.md)**.
+> Pour les étapes détaillées d’installation et de lancement en local ou avec Docker, consultez le guide **[LANCEMENT.md](./LANCEMENT.md)**.  
+> Pour héberger gratuitement la plateforme (espace apprenant, administration et base de données), consultez **[HEBERGEMENT.md](./HEBERGEMENT.md)**.
 
 ---
 
@@ -14,7 +15,7 @@
   - Inscription avec validation du mot de passe (6 caractères minimum par défaut) et acceptation obligatoire des conditions d’utilisation (horodatée).
   - Option *« Se souvenir de moi »* (session de 30 jours par défaut) et bouton d’affichage du mot de passe.
   - Réinitialisation du mot de passe par e-mail (`/mot-de-passe/oublie/`, lien signé valable 3 jours).
-- **Connexion administrateur dédiée** (`/gestion/connexion/`) : accès réservé aux comptes ayant le rôle administrateur, avec journalisation des connexions.
+- **Connexion administrateur dédiée** (`/gestion/connexion/`) : accès réservé aux comptes ayant le rôle administrateur, avec journalisation des connexions et limitation des tentatives échouées (protection anti force brute, `LOGIN_MAX_ATTEMPTS`).
 - **Vérification publique des certificats** (`/verifier/<code>/`) : page publique cible des QR codes imprimés sur les certificats PDF (titulaire, domaine, moyenne, date).
 - **Pages légales et d’aide** : confidentialité, conditions d’utilisation, aide.
 

@@ -5,7 +5,7 @@ whitenoise>=6.6
 gunicorn>=22.0
 Pillow>=10.0
 pypdf>=4.0
-# Base PostgreSQL (optionnel) : décommenter
-# psycopg[binary]>=3.1
+# Base PostgreSQL (pour hébergement Render / Neon / Supabase / Docker)
+psycopg[binary]>=3.1
 # Base MySQL / MariaDB (optionnel) : décommenter
 # mysqlclient>=2.2

@@ -1,6 +1,7 @@
 """Tests des évolutions v2 (maquette mise à jour)."""
 import io
 import json
+import os
 from datetime import timedelta
 from decimal import Decimal
 
@@ -23,6 +24,11 @@ from .tests import Base, answer, make_course, make_quiz
 
 
 class AccountV2Tests(Base):
+    def setUp(self):
+        from django.core.cache import cache
+
+        cache.clear()
+
     def test_admin_login_refuses_learner(self):
         r = self.client.post(reverse("accounts:admin_login"), {"username": "l@x.fr", "password": "pass12345"})
         self.assertContains(r, "réservé aux administrateurs")
@@ -36,6 +42,27 @@ class AccountV2Tests(Base):
         self.client.logout()
         self.client.post(reverse("accounts:login"), {"username": "l@x.fr", "password": "pass12345", "remember": "on"})
         self.assertFalse(self.client.session.get_expire_at_browser_close())
+
+    def test_login_rate_limit(self):
+        url = reverse("accounts:login")
+        for _ in range(5):
+            r = self.client.post(url, {"username": "l@x.fr", "password": "wrong"})
+            self.assertEqual(r.status_code, 200)
+        locked = self.client.post(url, {"username": "l@x.fr", "password": "pass12345"})
+        self.assertEqual(locked.status_code, 429)
+        self.assertContains(locked, "Trop de tentatives", status_code=429)
+        # Un autre compte sur la même IP reste utilisable tant que le plafond IP global n'est pas atteint
+        ok = self.client.post(reverse("accounts:admin_login"), {"username": "a@x.fr", "password": "pass12345"})
+        self.assertRedirects(ok, reverse("backoffice:dashboard"))
+
+    def test_database_url_parsing(self):
+        from config.settings import _database_from_url
+
+        pg = _database_from_url("postgresql://user:pass%401@db.neon.tech:5432/savoir?sslmode=require")
+        self.assertEqual(pg["ENGINE"], "django.db.backends.postgresql")
+        self.assertEqual((pg["NAME"], pg["USER"], pg["PASSWORD"], pg["HOST"], pg["PORT"]),
+                         ("savoir", "user", "pass@1", "db.neon.tech", "5432"))
+        self.assertEqual(pg["OPTIONS"]["sslmode"], "require")
 
     def test_password_reset_email(self):
         r = self.client.post(reverse("accounts:password_reset"), {"email": "l@x.fr"})
@@ -175,7 +202,8 @@ class LearningV2Tests(Base):
         course = make_course(self.subject, "C1", self.admin)
         Progress.objects.create(user=self.learner, course=course, best_score=50, attempts_count=1,
                                 next_review_at=timezone.now() - timedelta(hours=1))
-        call_command("send_reminders", stdout=open("/dev/null", "w"))
+        with open(os.devnull, "w", encoding="utf-8") as devnull:
+            call_command("send_reminders", stdout=devnull)
         p = Progress.objects.get()
         self.assertEqual(p.review_step, 1)
         self.assertGreater(p.next_review_at, timezone.now() + timedelta(days=2))

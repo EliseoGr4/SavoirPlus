@@ -1,6 +1,7 @@
 """Configuration de Savoir+ (lue depuis les variables d'environnement ou le fichier .env)."""
 import os
 from pathlib import Path
+from urllib.parse import parse_qs, unquote, urlparse
 
 from django.core.exceptions import ImproperlyConfigured
 
@@ -46,12 +47,22 @@ if not SECRET_KEY:
 
 ALLOWED_HOSTS = env_list("ALLOWED_HOSTS", "localhost,127.0.0.1")
 CSRF_TRUSTED_ORIGINS = env_list("CSRF_TRUSTED_ORIGINS")
+_public_host = ""
+for _host_env in ("RENDER_EXTERNAL_HOSTNAME", "KOYEB_PUBLIC_DOMAIN", "RAILWAY_PUBLIC_DOMAIN"):
+    _host = env(_host_env)
+    if _host:
+        _public_host = _public_host or _host
+        if _host not in ALLOWED_HOSTS:
+            ALLOWED_HOSTS.append(_host)
+        _origin = f"https://{_host}"
+        if _origin not in CSRF_TRUSTED_ORIGINS:
+            CSRF_TRUSTED_ORIGINS.append(_origin)
 
 if not DEBUG:
     SESSION_COOKIE_SECURE = env_bool("SECURE_SSL_REDIRECT", False)
     CSRF_COOKIE_SECURE = env_bool("SECURE_SSL_REDIRECT", False)
     SECURE_SSL_REDIRECT = env_bool("SECURE_SSL_REDIRECT", False)
-if env_bool("BEHIND_PROXY", False):
+if env_bool("BEHIND_PROXY", False) or env("RENDER_EXTERNAL_HOSTNAME"):
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     USE_X_FORWARDED_HOST = True
 
@@ -106,12 +117,56 @@ TEMPLATES = [
 ]
 
 # --- Base de données ----------------------------------------------------
+def _database_from_url(url):
+    parsed = urlparse(url)
+    scheme = parsed.scheme.lower()
+    if scheme in {"postgres", "postgresql", "pgsql"}:
+        query = parse_qs(parsed.query)
+        options = {}
+        sslmode = env("DB_SSLMODE") or (query.get("sslmode") or [None])[0]
+        if sslmode:
+            options["sslmode"] = sslmode
+        cfg = {
+            "ENGINE": "django.db.backends.postgresql",
+            "NAME": unquote(parsed.path.lstrip("/")),
+            "USER": unquote(parsed.username or ""),
+            "PASSWORD": unquote(parsed.password or ""),
+            "HOST": parsed.hostname or "localhost",
+            "PORT": str(parsed.port or ""),
+            "CONN_MAX_AGE": 60,
+        }
+        if options:
+            cfg["OPTIONS"] = options
+        return cfg
+    if scheme == "mysql":
+        return {
+            "ENGINE": "django.db.backends.mysql",
+            "NAME": unquote(parsed.path.lstrip("/")),
+            "USER": unquote(parsed.username or ""),
+            "PASSWORD": unquote(parsed.password or ""),
+            "HOST": parsed.hostname or "localhost",
+            "PORT": str(parsed.port or ""),
+        }
+    if scheme == "sqlite":
+        db_path = unquote(parsed.path) if parsed.path else str(BASE_DIR / "db.sqlite3")
+        return {
+            "ENGINE": "django.db.backends.sqlite3",
+            "NAME": db_path,
+            "OPTIONS": {"timeout": 30},
+        }
+    raise ImproperlyConfigured(f"Schéma DATABASE_URL non pris en charge : {scheme}")
+
+
+DATABASE_URL = env("DATABASE_URL")
 DB_ENGINE = env("DB_ENGINE", "sqlite").lower()
-if DB_ENGINE == "sqlite":
+if DATABASE_URL:
+    DATABASES = {"default": _database_from_url(DATABASE_URL)}
+elif DB_ENGINE == "sqlite":
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
             "NAME": env("DB_NAME", str(BASE_DIR / "db.sqlite3")),
+            "OPTIONS": {"timeout": 30},
         }
     }
 elif DB_ENGINE in {"postgresql", "mysql"}:
@@ -138,6 +193,8 @@ LOGOUT_REDIRECT_URL = "home"
 # « Se souvenir de moi » : session de 30 jours ; sinon fermée avec le navigateur.
 REMEMBER_ME_DAYS = int(env("REMEMBER_ME_DAYS", "30"))
 PASSWORD_RESET_TIMEOUT = 60 * 60 * 24 * 3  # liens de réinitialisation et d'invitation valables 3 jours
+LOGIN_MAX_ATTEMPTS = int(env("LOGIN_MAX_ATTEMPTS", "5"))
+LOGIN_LOCKOUT_SECONDS = int(env("LOGIN_LOCKOUT_SECONDS", "900"))
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
@@ -187,7 +244,7 @@ EMAIL_BACKEND = env(
 )
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", "Savoir+ <no-reply@savoirplus.local>")
 # Adresse publique du site, utilisée dans les liens des e-mails et le QR code des certificats.
-SITE_URL = env("SITE_URL", "http://127.0.0.1:8000").rstrip("/")
+SITE_URL = env("SITE_URL", f"https://{_public_host}" if _public_host else "http://127.0.0.1:8000").rstrip("/")
 
 # --- Assistant pédagogique (modèle de langage) -----------------------------
 # AI_PROVIDER : anthropic, openai (ou toute API compatible : Mistral, Groq, Ollama…), ou local (sans API).

@@ -45,7 +45,8 @@ Les principaux réglages disponibles dans `.env` sont :
 - `SECRET_KEY` (obligatoire si `DEBUG=0`)
 - `ALLOWED_HOSTS` (`localhost,127.0.0.1` par défaut)
 - `SITE_URL` (`http://127.0.0.1:8000` par défaut, utilisé dans les liens d’e-mails et QR codes)
-- `DB_ENGINE` (`sqlite`, `postgresql` ou `mysql`)
+- **Base de données** : `DATABASE_URL` (PostgreSQL Neon/Supabase/Render, MySQL ou SQLite) ou `DB_ENGINE` (`sqlite`, `postgresql`, `mysql`)
+- **Sécurité connexion** : `LOGIN_MAX_ATTEMPTS` (`5` tentatives par défaut) et `LOGIN_LOCKOUT_SECONDS` (`900` secondes)
 - `AI_PROVIDER` (`local` par défaut, ou `anthropic` / `openai`)
 - `EMAIL_HOST`, `EMAIL_PORT`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` (laisser vide en local pour afficher les e-mails dans la console)
 
@@ -149,7 +150,13 @@ L’application est alors accessible sur http://localhost:8000/.
 
 ---
 
-## 6. Commandes utiles au quotidien
+## 6. Hébergement gratuit en ligne
+
+L’espace utilisateur et l’espace administrateur fonctionnent ensemble dans la même application Django et peuvent être hébergés gratuitement (avec **PythonAnywhere** ou **Render/Koyeb + PostgreSQL Neon/Supabase**). Voir le guide complet **[HEBERGEMENT.md](./HEBERGEMENT.md)**.
+
+---
+
+## 7. Commandes utiles au quotidien
 
 | Action | Commande |
 |--------|----------|

@@ -1,9 +1,12 @@
+import hashlib
+
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import login, update_session_auth_hash
 from django.contrib.auth import views as auth_views
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.tokens import default_token_generator
+from django.core.cache import cache
 from django.shortcuts import redirect, render
 from django.urls import reverse, reverse_lazy
 from django.utils import timezone, translation
@@ -36,6 +39,49 @@ def activate_language(response, request, code):
     return response
 
 
+def _client_ip(request):
+    if getattr(settings, "BEHIND_PROXY", False) or getattr(settings, "SECURE_PROXY_SSL_HEADER", None):
+        forwarded = request.META.get("HTTP_X_FORWARDED_FOR", "")
+        if forwarded:
+            return forwarded.split(",")[0].strip()
+    return request.META.get("REMOTE_ADDR", "")
+
+
+def _login_keys(request):
+    ip = _client_ip(request)
+    username = (request.POST.get("username") or "").strip().lower()
+    acct_hash = hashlib.sha256(f"{ip}:{username}".encode("utf-8")).hexdigest()
+    ip_hash = hashlib.sha256(ip.encode("utf-8")).hexdigest()
+    return f"login_fail:acct:{acct_hash}", f"login_fail:ip:{ip_hash}"
+
+
+def _is_login_locked(request):
+    max_attempts = getattr(settings, "LOGIN_MAX_ATTEMPTS", 5)
+    if max_attempts <= 0:
+        return False
+    acct_key, ip_key = _login_keys(request)
+    return cache.get(acct_key, 0) >= max_attempts or cache.get(ip_key, 0) >= max_attempts * 3
+
+
+def _record_login_failure(request):
+    max_attempts = getattr(settings, "LOGIN_MAX_ATTEMPTS", 5)
+    if max_attempts <= 0:
+        return
+    timeout = getattr(settings, "LOGIN_LOCKOUT_SECONDS", 900)
+    for key in _login_keys(request):
+        if cache.get(key) is None:
+            cache.add(key, 0, timeout=timeout)
+        try:
+            cache.incr(key)
+        except ValueError:
+            cache.set(key, 1, timeout=timeout)
+
+
+def _clear_login_failures(request):
+    acct_key, _ip_key = _login_keys(request)
+    cache.delete(acct_key)
+
+
 class SavoirLoginView(auth_views.LoginView):
     """Connexion apprenant (les administrateurs peuvent aussi l'utiliser)."""
 
@@ -44,10 +90,26 @@ class SavoirLoginView(auth_views.LoginView):
     redirect_authenticated_user = True
     admin_mode = False
 
+    def post(self, request, *args, **kwargs):
+        if _is_login_locked(request):
+            form = self.get_form()
+            minutes = max(1, (getattr(settings, "LOGIN_LOCKOUT_SECONDS", 900) + 59) // 60)
+            form.add_error(
+                None,
+                _("Trop de tentatives de connexion échouées. Réessayez dans %(m)s minute(s).") % {"m": minutes},
+            )
+            return self.render_to_response(self.get_context_data(form=form), status=429)
+        return super().post(request, *args, **kwargs)
+
     def get_default_redirect_url(self):
         return home_url_for(self.request.user)
 
+    def form_invalid(self, form):
+        _record_login_failure(self.request)
+        return super().form_invalid(form)
+
     def form_valid(self, form):
+        _clear_login_failures(self.request)
         response = super().form_valid(form)
         user = form.get_user()
         if form.cleaned_data.get("remember"):
