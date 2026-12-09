@@ -174,9 +174,18 @@ def course_detail(request, pk):
         if quiz:
             attempts = list(QuizAttempt.objects.filter(user=request.user, quiz=quiz, submitted_at__isnull=False, mode="full"))
             best = max(attempts, key=lambda a: a.score or 0, default=None)
+            total = (
+                services.attempt_total_points(best)
+                if best
+                else (
+                    services.quiz_total_points(quiz.id)
+                    if quiz.n <= quiz.target_question_count
+                    else sum(quiz.questions.values_list("points", flat=True)[: quiz.target_question_count], services.ZERO)
+                )
+            )
             item.update(
-                total=services.quiz_total_points(quiz.id),
-                question_count=quiz.n,
+                total=total,
+                question_count=min(quiz.n, quiz.target_question_count),
                 best=best,
                 attempts=len(attempts),
                 unfinished=QuizAttempt.objects.filter(user=request.user, quiz=quiz, submitted_at__isnull=True).exists(),

@@ -1,4 +1,4 @@
-"""Jeu de données réaliste : 4 branches, 20 cours (PDF + résumés), 239 questions, 2 administrateurs, 20 apprenants.
+"""Jeu de données réaliste : 4 branches, 20 cours (PDF + résumés), 700 questions (5 facile / 10 moyen / 20 difficile), 2 administrateurs, 20 apprenants.
 
     python manage.py seed_realistic                      # base vide (sinon, ajouter --reset)
     python manage.py seed_realistic --reset              # efface le contenu pédagogique et les comptes du jeu, puis recrée
@@ -32,6 +32,8 @@ from backoffice import importer
 from backoffice.realistic import people
 from backoffice.realistic.content_gestion_langues import COURSES as COURSES_B
 from backoffice.realistic.content_info_sciences import COURSES as COURSES_A
+from backoffice.realistic.extra_questions_a import EXTRA as EXTRA_A
+from backoffice.realistic.extra_questions_b import EXTRA as EXTRA_B
 from backoffice.realistic.pdf import course_pdf, summary_pdf
 from catalog.models import Branch, Course, Domain, Subject
 from learning import services
@@ -39,7 +41,11 @@ from learning.certificate import build_certificate_pdf
 from learning.models import (AttemptAnswer, Certification, CourseReading, CourseReview, Progress, QuestionImport, Quiz,
                              QuizAttempt)
 
-COURSES = COURSES_A + COURSES_B
+_EXTRA = {**EXTRA_A, **EXTRA_B}
+COURSES = [
+    {**c, **{lvl: list(c[lvl]) + list(_EXTRA.get(c["title"], {}).get(lvl, [])) for lvl in ("easy", "medium", "hard")}}
+    for c in (COURSES_A + COURSES_B)
+]
 LEVELS = [("easy", "facile"), ("medium", "moyen"), ("hard", "difficile")]
 PENALTY = {"easy": 0.0, "medium": 0.12, "hard": 0.24}
 
@@ -104,7 +110,7 @@ class NamedBytes(io.BytesIO):
 
 
 class Command(BaseCommand):
-    help = "Crée un jeu de données réaliste (4 branches, 20 cours, 239 questions, 22 comptes, activité et certifications)."
+    help = "Crée un jeu de données réaliste (4 branches, 20 cours, 700 questions, 22 comptes, activité et certifications)."
 
     def add_arguments(self, parser):
         parser.add_argument("--password", default="Savoir2026!", help="Mot de passe de tous les comptes créés.")
@@ -299,6 +305,7 @@ class Command(BaseCommand):
         attempt = QuizAttempt.objects.create(user=user, quiz=quiz)
         score = 0
         questions = list(quiz.questions.prefetch_related("choices"))
+        batch = []
         for question in questions:
             choices = list(question.choices.all())
             right = next(c for c in choices if c.is_correct)
@@ -309,7 +316,8 @@ class Command(BaseCommand):
                 choice, score = right, score + question.points
             else:
                 choice = rng.choice([c for c in choices if not c.is_correct])
-            AttemptAnswer.objects.create(attempt=attempt, question=question, choice=choice)
+            batch.append(AttemptAnswer(attempt=attempt, question=question, choice=choice))
+        AttemptAnswer.objects.bulk_create(batch)
         started = when - timedelta(minutes=rng.randint(4, 14))
         QuizAttempt.objects.filter(pk=attempt.pk).update(started_at=started, submitted_at=when, score=score)
         total = sum(q.points for q in questions)

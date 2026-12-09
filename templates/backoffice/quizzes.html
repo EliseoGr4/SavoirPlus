@@ -18,7 +18,7 @@
           {% for quiz in page %}
           <tr><td><span class="strong">{{ quiz.course.title }}</span><br><span class="muted small">{{ quiz.course.subject.name }}</span></td>
             <td><span class="chip {{ quiz.difficulty }}">{{ quiz.get_difficulty_display }}</span></td>
-            <td>{{ quiz.n_questions }}</td><td>{{ quiz.n_attempts }}</td>
+            <td>{{ quiz.n_questions }} / {{ quiz.target_question_count }}</td><td>{{ quiz.n_attempts }}</td>
             <td><span class="badge {% if quiz.status == 'published' %}success{% else %}warning{% endif %}">{{ quiz.get_status_display }}</span>{% if quiz.time_limit %} <span class="muted small">{% icon "clock" "sm" %} {{ quiz.time_limit }} min</span>{% endif %}</td>
             <td class="actions"><a class="link" href="{% url 'backoffice:quiz' quiz.id %}">{% translate "Gérer" %}</a></td></tr>
           {% empty %}<tr><td colspan="6" class="muted">{% translate "Aucun quiz." %}</td></tr>{% endfor %}
