@@ -59,17 +59,6 @@ Décisions appliquées : **D1** progression globale = moyenne des meilleurs scor
 
 Prérequis : Python 3.10 ou plus récent (3.12 recommandé).
 
-**Linux / macOS**
-```bash
-cd savoirplus
-python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env
-python manage.py migrate
-python manage.py seed_demo            # données d’exemple (facultatif)
-python manage.py runserver
-```
-
 **Windows (PowerShell)**
 ```powershell
 cd savoirplus
@@ -257,7 +246,7 @@ Après l’import de nombreux PDF ou un changement de cours : `python manage.py 
 
 Les textes de l’interface sont écrits en français dans les gabarits (`{% translate %}`) et le code (`_()`). La traduction anglaise est dans `locale/en/LC_MESSAGES/django.po` (compilée dans `django.mo`, fournie).
 
-Pour modifier une traduction : éditer `django.po`, puis compiler avec `python manage.py compilemessages` (nécessite GNU gettext : `apt install gettext` sous Linux ; sous Windows, installer « gettext for Windows »). Pour ajouter les nouveaux textes après une modification des gabarits : `python manage.py makemessages -l en`, compléter les `msgstr` vides, puis `compilemessages`.
+Pour modifier une traduction : éditer `django.po`, puis compiler avec `python manage.py compilemessages` (nécessite GNU gettext ; sous Windows, installer « gettext for Windows »). Pour ajouter les nouveaux textes après une modification des gabarits : `python manage.py makemessages -l en`, compléter les `msgstr` vides, puis `compilemessages`.
 
 Les contenus pédagogiques (titres de cours, PDF, questions) ne sont pas traduits : ils s’affichent dans la langue où ils ont été saisis.
 
@@ -287,7 +276,6 @@ Checklist : `DEBUG=0`, `SECRET_KEY`, `ALLOWED_HOSTS`, HTTPS + `SECURE_SSL_REDIRE
 Installation Gunicorn + Nginx : inchangée par rapport à la v1 (service systemd, `proxy_pass`, `client_max_body_size 30M;`). Les images déposées (`/media/subjects/`, `/media/avatars/`) sont servies par l’application ; vous pouvez les faire servir directement par Nginx (`location /media/subjects/ { alias <MEDIA_ROOT>/subjects/; }`, idem pour `avatars`). Les PDF ne sont **jamais** exposés publiquement.
 
 **Rappels de révision** : planifier une exécution quotidienne.
-- Linux (cron) : `0 8 * * * cd /home/savoir/app && .venv/bin/python manage.py send_reminders`
 - Windows : Planificateur de tâches → `python manage.py send_reminders` chaque jour.
 - Docker : le service `reminders` du `docker-compose.yml` s’en charge.
 
