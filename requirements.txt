@@ -1,11 +1,15 @@
-Django>=5.2,<5.3
-openpyxl>=3.1
-reportlab>=4.0
-whitenoise>=6.6
-gunicorn>=22.0
-Pillow>=10.0
-pypdf>=4.0
-# Base PostgreSQL (pour hébergement Render / Neon / Supabase / Docker)
-psycopg[binary]>=3.1
-# Base MySQL / MariaDB (optionnel) : décommenter
-# mysqlclient>=2.2
+asgiref==3.13.0
+charset-normalizer==3.5.3
+dj-database-url==3.1.2
+Django==5.2.20
+et_xmlfile==2.0.0
+gunicorn==27.0.1
+openpyxl==3.1.5
+pillow==13.0.0
+psycopg==3.3.10
+psycopg-binary==3.3.10
+pypdf==7.3.1
+reportlab==5.1.3
+sqlparse==0.6.1
+tzdata==2026.6
+whitenoise==6.12.0
