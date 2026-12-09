@@ -16,7 +16,7 @@
 </form>
 {% else %}
 <h2>{% translate "Invitation expirée" %}</h2>
-<div class="alert error">{% translate "Ce lien d’activation n’est plus valide. Demandez une nouvelle invitation à un administrateur." %}</div>
+<div class="alert error">{% translate "Ce lien d’activation n’est plus valide. Demandez une nouvelle invitation à un administrateur existant." %}</div>
 <a class="btn block" href="{% url 'accounts:login' %}">{% translate "Retour à la connexion" %}</a>
 {% endif %}
 {% endblock %}
