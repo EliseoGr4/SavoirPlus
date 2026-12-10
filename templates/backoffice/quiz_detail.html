@@ -63,6 +63,7 @@
         <li>{% if checks.two_choices %}{% icon "check" %}{% else %}{% icon "x" %}{% endif %} {% translate "Au moins deux choix" %}</li>
         <li>{% if checks.one_correct %}{% icon "check" %}{% else %}{% icon "x" %}{% endif %} {% translate "Une seule réponse correcte" %}</li>
         <li>{% if checks.explanations %}{% icon "check" %}{% else %}{% icon "x" %}{% endif %} {% translate "Une explication par question (conseillé)" %}</li>
+        <li>{% if checks.target_count %}{% icon "check" %}{% else %}{% icon "x" %}{% endif %} {% blocktranslate trimmed with level=quiz.get_difficulty_display n=questions|length target=quiz.target_question_count %}{{ level }} : {{ n }} / {{ target }} questions{% endblocktranslate %}</li>
         <li>{% icon "check" %} {% translate "Un seul quiz par niveau et par cours" %}</li>
       </ul>
     </section>

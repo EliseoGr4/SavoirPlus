@@ -13,6 +13,12 @@ class Quiz(models.Model):
         MEDIUM = "medium", _("Moyen")
         HARD = "hard", _("Difficile")
 
+    DIFFICULTY_QUESTION_TARGETS = {
+        Difficulty.EASY: 5,
+        Difficulty.MEDIUM: 10,
+        Difficulty.HARD: 20,
+    }
+
     class Status(models.TextChoices):
         DRAFT = "draft", _("Brouillon")
         PUBLISHED = "published", _("Publié")
@@ -40,6 +46,10 @@ class Quiz(models.Model):
     @property
     def is_published(self):
         return self.status == self.Status.PUBLISHED
+
+    @property
+    def target_question_count(self):
+        return self.DIFFICULTY_QUESTION_TARGETS.get(self.difficulty, 5)
 
 
 class QuestionImport(models.Model):

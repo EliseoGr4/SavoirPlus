@@ -176,6 +176,28 @@ class QuizV2Tests(Base):
         answer(self.client, QuizAttempt.objects.get(), ["ok", "ok", "ok"])
         self.assertTrue(Notification.objects.filter(user=self.learner, kind="result").exists())
 
+    def test_difficulty_question_targets(self):
+        self.assertEqual(Quiz.DIFFICULTY_QUESTION_TARGETS, {"easy": 5, "medium": 10, "hard": 20})
+        course = make_course(self.subject, "Niveaux", self.admin)
+        q_easy = make_quiz(course, difficulty="easy", n=8)
+        q_med = make_quiz(course, difficulty="medium", n=14)
+        q_hard = make_quiz(course, difficulty="hard", n=25)
+        self.assertEqual((q_easy.target_question_count, q_med.target_question_count, q_hard.target_question_count), (5, 10, 20))
+
+        for quiz, expected in ((q_easy, 5), (q_med, 10), (q_hard, 20)):
+            self.client.post(reverse("learning:start", args=[quiz.pk]))
+            attempt = QuizAttempt.objects.filter(quiz=quiz, submitted_at__isnull=True).get()
+            self.assertEqual(len(attempt.question_ids()), expected)
+            self.assertEqual(services.attempt_total_points(attempt), Decimal(expected))
+            answer(self.client, attempt, ["ok"] * expected)
+            attempt.refresh_from_db()
+            self.assertEqual(services.attempt_percent(attempt), Decimal("100.00"))
+
+        self.client.force_login(self.admin)
+        self.assertContains(self.client.get(reverse("backoffice:quiz", args=[q_easy.pk])), "8 / 5")
+        self.assertContains(self.client.get(reverse("backoffice:quiz", args=[q_med.pk])), "14 / 10")
+        self.assertContains(self.client.get(reverse("backoffice:quiz", args=[q_hard.pk])), "25 / 20")
+
 
 class LearningV2Tests(Base):
     def test_reading_progress_and_my_courses(self):
@@ -337,6 +359,8 @@ class RealisticDatasetTests(Base):
         self.assertEqual(Branch.objects.count(), 4)
         self.assertEqual(Course.objects.filter(status="published").count(), 20)
         self.assertEqual(Quiz.objects.filter(status="published").count(), 60)
+        for q in Quiz.objects.filter(status="published"):
+            self.assertEqual(q.questions.count(), q.target_question_count)
         self.assertEqual(User.objects.filter(role="admin", email__endswith="@exemple.fr").count(), 2)
         self.assertGreater(QuizAttempt.objects.count(), 150)
         self.assertGreaterEqual(Certification.objects.count(), 8)

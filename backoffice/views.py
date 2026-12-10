@@ -288,6 +288,13 @@ def quiz_edit(request, pk=None):
         saved = form.save()
         activity.log(request.user, ActivityLog.Kind.QUIZ_UPDATED, saved.title, saved.get_status_display())
         messages.success(request, _("Quiz enregistré."))
+        n_q = saved.questions.count()
+        if saved.is_published and n_q < saved.target_question_count:
+            messages.warning(
+                request,
+                _("Ce quiz %(level)s contient %(n)s question(s) sur les %(target)s recommandées.")
+                % {"level": saved.get_difficulty_display().lower(), "n": n_q, "target": saved.target_question_count},
+            )
         return redirect("backoffice:quiz", pk=saved.pk)
     if request.method == "POST":
         messages.error(request, _("Le quiz n’a pas pu être enregistré : corrigez les champs signalés."))
@@ -308,6 +315,7 @@ def quiz_detail(request, pk, quiz_form=None, question_form=None, question=None):
         "two_choices": all(q.choices.count() >= 2 for q in questions) if questions else False,
         "one_correct": all(sum(1 for c in q.choices.all() if c.is_correct) == 1 for q in questions) if questions else False,
         "explanations": all(q.explanation for q in questions) if questions else False,
+        "target_count": len(questions) >= quiz.target_question_count,
         "unique": True,
     }
     return render(request, "backoffice/quiz_detail.html", {

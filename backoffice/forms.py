@@ -178,8 +178,11 @@ class QuizForm(forms.ModelForm):
         fields = ["course", "difficulty", "status", "shuffle", "time_limit"]
         labels = {"course": _("Cours cible *"), "difficulty": _("Niveau *"), "status": _("Statut"),
                   "shuffle": _("Ordre aléatoire des questions et des choix"), "time_limit": _("Chronomètre (minutes, facultatif)")}
-        help_texts = {"time_limit": _("Laisser vide pour un quiz sans limite de temps."),
-                      "status": _("Un quiz brouillon est invisible pour les apprenants.")}
+        help_texts = {
+            "difficulty": _("Facile : 5 questions · Moyen : 10 questions · Difficile : 20 questions."),
+            "time_limit": _("Laisser vide pour un quiz sans limite de temps."),
+            "status": _("Un quiz brouillon est invisible pour les apprenants."),
+        }
         widgets = {"time_limit": forms.NumberInput(attrs={"min": 1, "max": 600, "placeholder": "—"})}
 
     def __init__(self, *args, **kwargs):

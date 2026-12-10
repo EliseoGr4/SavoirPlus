@@ -29,6 +29,7 @@ from .models import AttemptAnswer, Certification, CourseReading, Progress, Quest
 REVIEW_INTERVALS = [1, 3, 7, 14, 30]
 
 LEVELS = [Quiz.Difficulty.EASY, Quiz.Difficulty.MEDIUM, Quiz.Difficulty.HARD]
+DIFFICULTY_QUESTION_TARGETS = Quiz.DIFFICULTY_QUESTION_TARGETS
 LEVEL_ORDER = {level.value: i for i, level in enumerate(LEVELS)}
 ZERO = Decimal("0")
 CENT = Decimal("0.01")
@@ -50,6 +51,8 @@ def percent(score, total):
 
 
 def attempt_percent(attempt, totals=None):
+    if attempt.question_order:
+        return percent(attempt.score, attempt_total_points(attempt))
     totals = totals if totals is not None else {}
     if attempt.quiz_id not in totals:
         totals[attempt.quiz_id] = quiz_total_points(attempt.quiz_id)
@@ -102,8 +105,9 @@ def attempt_questions(attempt):
 
 
 def start_attempt(user, quiz, mode=QuizAttempt.Mode.FULL, source=None):
-    """Crée une tentative (ordre aléatoire et chronomètre selon le réglage du quiz)."""
+    """Crée une tentative (5/10/20 questions selon le niveau, ordre aléatoire et chronomètre selon le réglage)."""
     ids = list(quiz.questions.values_list("id", flat=True))
+    total_bank = len(ids)
     if mode == QuizAttempt.Mode.MISTAKES and source is not None:
         wrong = set(
             source.answers.filter(Q(choice__isnull=True) | Q(choice__is_correct=False)).values_list("question_id", flat=True)
@@ -113,6 +117,8 @@ def start_attempt(user, quiz, mode=QuizAttempt.Mode.FULL, source=None):
     if quiz.shuffle:
         seed = secrets.randbelow(2**31 - 1) + 1
         random.Random(seed).shuffle(ids)
+    if mode == QuizAttempt.Mode.FULL:
+        ids = ids[: quiz.target_question_count]
     deadline = None
     if quiz.time_limit and mode == QuizAttempt.Mode.FULL:
         deadline = timezone.now() + timedelta(minutes=quiz.time_limit)
@@ -121,7 +127,7 @@ def start_attempt(user, quiz, mode=QuizAttempt.Mode.FULL, source=None):
         quiz=quiz,
         mode=mode,
         source_attempt=source,
-        question_order=",".join(str(i) for i in ids) if (quiz.shuffle or mode == QuizAttempt.Mode.MISTAKES) else "",
+        question_order=",".join(str(i) for i in ids) if (quiz.shuffle or mode == QuizAttempt.Mode.MISTAKES or len(ids) < total_bank) else "",
         shuffle_seed=seed,
         deadline=deadline,
     )
@@ -129,7 +135,7 @@ def start_attempt(user, quiz, mode=QuizAttempt.Mode.FULL, source=None):
 
 def attempt_total_points(attempt):
     ids = attempt.question_ids()
-    if attempt.is_practice and ids:
+    if ids:
         return Question.objects.filter(id__in=ids).aggregate(t=Sum("points"))["t"] or ZERO
     return quiz_total_points(attempt.quiz_id)
 
@@ -161,7 +167,7 @@ def grade_attempt(attempt):
     from activity import services as activity
     from activity.models import ActivityLog, Notification
 
-    pct_value = percent(attempt.score, quiz_total_points(attempt.quiz_id))
+    pct_value = percent(attempt.score, attempt_total_points(attempt))
     activity.notify(
         attempt.user,
         Notification.Kind.RESULT,
