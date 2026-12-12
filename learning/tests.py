@@ -5,6 +5,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from django.urls import reverse
 from openpyxl import Workbook
+from pypdf import PdfReader
 
 from accounts.models import User
 from backoffice import importer
@@ -79,9 +80,14 @@ class GradingTests(Base):
         self.assertEqual(cert.average_score, Decimal("100.00"))
         self.assertRegex(cert.certificate_code, r"^SP-DON-\d{4}-\d{4}$")
         self.assertContains(self.client.get(resp.url), "Félicitations")
+        page = self.client.get(reverse("learning:certifications"))
+        self.assertContains(page, f'href="{reverse("learning:certificate", args=[cert.pk])}" download')
         pdf = self.client.get(reverse("learning:certificate", args=[cert.pk]))
         self.assertEqual(pdf["Content-Type"], "application/pdf")
+        self.assertIn("attachment", pdf["Content-Disposition"])
+        self.assertTrue(pdf["Content-Disposition"].endswith(".pdf\""))
         self.assertTrue(pdf.content.startswith(b"%PDF"))
+        self.assertEqual(len(PdfReader(io.BytesIO(pdf.content)).pages), 1)
         self.assertContains(self.client.get(reverse("learning:verify", args=[cert.certificate_code])), "authentique")
 
     def test_below_threshold_no_certification(self):

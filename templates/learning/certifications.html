@@ -23,7 +23,7 @@
     <div class="row between mt-2" style="align-items:flex-end"><div class="qr" title="{% translate 'Scannez pour vérifier' %}">{{ c.qr|safe }}</div><span class="serif">{% translate "L’équipe Savoir+" %}</span></div>
   </article>
   <aside class="card stack">
-    <a class="btn primary block" href="{% url 'learning:certificate' c.id %}">{% icon "download" "sm" %} {% translate "Télécharger la certification PDF" %}</a>
+    <a class="btn primary block" href="{% url 'learning:certificate' c.id %}" download>{% icon "download" "sm" %} {% translate "Télécharger la certification PDF" %}</a>
     <a class="btn block" href="{% url 'learning:certificate' c.id %}?voir=1" target="_blank" rel="noopener">{% icon "eye" "sm" %} {% translate "Consulter" %}</a>
     <a class="btn block" href="{{ c.linkedin }}" target="_blank" rel="noopener">{% icon "share" "sm" %} {% translate "Ajouter à LinkedIn" %}</a>
     <div class="field mb-0"><label for="verify-{{ c.id }}">{% translate "Lien de vérification public" %}</label><input id="verify-{{ c.id }}" type="text" readonly value="{{ c.verify_url }}" onclick="this.select()"></div>
